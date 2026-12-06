@@ -276,12 +276,12 @@ def load_script_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 INK = (42, 37, 31)
 CLAY = (172, 80, 54)
-LOGO_TAN = (214, 178, 108)
+
+LOGO_ORANGE = (255, 98, 0)
 
 LOGO_SVG = (
     '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-    '<path d="M18 48V30c0-7 6-12 14-12s12 5 12 12v18" fill="none" stroke="#ac5036" stroke-width="7.5" '
-    'stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="15" r="4" fill="#d6b26c"/></svg>'
+    '<path fill="#ff6200" fill-rule="evenodd" d="M40.229 7.935A28 28 0 1 0 56.065 23.771A11.5 11.5 0 0 1 40.229 7.935ZM16.75 21.75H25.25V26.5C27.2 23.6 30 21.75 33.2 21.75C39.3 21.75 43.25 26.3 43.25 33.5V48H34.75V34.5C34.75 31.6 33.2 30.25 30.6 30.25C27.6 30.25 25.25 32.3 25.25 36V48H16.75ZM50 5.5C50.7 10.6 53.4 13.3 58.5 14C53.4 14.7 50.7 17.4 50 22.5C49.3 17.4 46.6 14.7 41.5 14C46.6 13.3 49.3 10.6 50 5.5Z"/></svg>'
 )
 
 
@@ -297,25 +297,39 @@ def _bezier_points(p0: tuple[float, float], p1: tuple[float, float], p2: tuple[f
 
 
 def nunki_logo_rgba(size: int) -> Image.Image:
-    """n-logo gerasterd uit hetzelfde SVG-pad als op de site (geen hoekige PIL-benadering)."""
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    """Nunki-logo (cirkel, uitgespaarde n, ster op de rand) gerasterd uit dezelfde vorm als LOGO_SVG."""
+    k = 4  # groter tekenen en verkleinen geeft gladde randen
+    big = size * k
+    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    s = size / 64.0
-    w = max(2, round(7.5 * s))
+    s = big / 64.0
+    clear = (0, 0, 0, 0)
 
-    # M18 48 V30 c0-7 6-12 14-12 s12 5 12 12 v18
-    pts: list[tuple[float, float]] = [(18.0, 48.0), (18.0, 30.0)]
-    pts.extend(_bezier_points((18.0, 30.0), (18.0, 23.0), (24.0, 18.0), (32.0, 18.0))[1:])
-    pts.extend(_bezier_points((32.0, 18.0), (40.0, 18.0), (44.0, 23.0), (44.0, 30.0))[1:])
-    pts.append((44.0, 48.0))
+    def poly(points: list[tuple[float, float]], fill: tuple[int, ...]) -> None:
+        draw.polygon([(x * s, y * s) for x, y in points], fill=fill)
 
-    scaled = [(x * s, y * s) for x, y in pts]
-    for i in range(len(scaled) - 1):
-        draw.line([scaled[i], scaled[i + 1]], fill=CLAY, width=w, joint="curve")
+    draw.ellipse([2 * s, 6 * s, 58 * s, 62 * s], fill=LOGO_ORANGE)
+    draw.ellipse([38.5 * s, 2.5 * s, 61.5 * s, 25.5 * s], fill=clear)
 
-    cx, cy, r = 48.0 * s, 15.0 * s, 4.0 * s
-    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=LOGO_TAN)
-    return img
+    # de n: stok, inkeping, boog en rechterpoot
+    n: list[tuple[float, float]] = [(16.75, 48.0), (16.75, 21.75), (25.25, 21.75), (25.25, 26.5)]
+    n.extend(_bezier_points((25.25, 26.5), (27.2, 23.6), (30.0, 21.75), (33.2, 21.75))[1:])
+    n.extend(_bezier_points((33.2, 21.75), (39.3, 21.75), (43.25, 26.3), (43.25, 33.5))[1:])
+    n.extend([(43.25, 48.0), (34.75, 48.0), (34.75, 34.5)])
+    n.extend(_bezier_points((34.75, 34.5), (34.75, 31.6), (33.2, 30.25), (30.6, 30.25))[1:])
+    n.extend(_bezier_points((30.6, 30.25), (27.6, 30.25), (25.25, 32.3), (25.25, 36.0))[1:])
+    n.append((25.25, 48.0))
+    poly(n, clear)
+
+    # de ster: vier punten met holle zijden
+    star: list[tuple[float, float]] = [(50.0, 5.5)]
+    star.extend(_bezier_points((50.0, 5.5), (50.7, 10.6), (53.4, 13.3), (58.5, 14.0))[1:])
+    star.extend(_bezier_points((58.5, 14.0), (53.4, 14.7), (50.7, 17.4), (50.0, 22.5))[1:])
+    star.extend(_bezier_points((50.0, 22.5), (49.3, 17.4), (46.6, 14.7), (41.5, 14.0))[1:])
+    star.extend(_bezier_points((41.5, 14.0), (46.6, 13.3), (49.3, 10.6), (50.0, 5.5))[1:])
+    poly(star, LOGO_ORANGE + (255,))
+
+    return img.resize((size, size), Image.LANCZOS)
 
 
 def composite_wand_badge(img: Image.Image, title: str, *, x: int = 24, y: int = 18) -> Image.Image:
