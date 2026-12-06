@@ -22,7 +22,8 @@ scripts/
   taal.js            de getekende tekst van een wand in de gekozen taal (NUNKI_T); build.py zet het inline in elke wand met een vertaalbestand
   taal/<slug>.json   per wand: zin → vertaling, en regels voor zinnen met getallen
   i18n.json          site-teksten in NL en EN: navigatie, homepage-kaarten, label linksboven, en titels per wand
-  deploy.sh          build + rsync naar de VPS
+  deploy.sh          build + rsync naar de VPS (standaard een proef)
+  na-uitrol.sh       na de rsync: rechten van httpdocs en de versie voor het dashboard
   descriptions.json, seo.json   meta-beschrijving en SEO-tekst per wand, per taal ({nl, en})
   shots.json         screenshot-posities
 documentatie/        achtergrondmateriaal per wand (cel, film, one-6gmatrix, oude veld-wand)
@@ -63,7 +64,8 @@ Welke software waarvoor dient staat in [documentatie/software.md](documentatie/s
 ## Deployen
 
 ```sh
-scripts/deploy.sh
+scripts/deploy.sh               # proef: bouwen en tonen wat er zou veranderen
+scripts/deploy.sh --uitvoeren   # bouwen en echt versturen
 ```
 
-Draait de build en synchroniseert `httpdocs/` met `--delete` naar de VPS (`NUNKI_RSYNC_TARGET` en `NUNKI_RSYNC_PATH` overschrijven het doel). Dit publiceert direct, dus alleen draaien als je dat echt wilt.
+Draait de build en synchroniseert `httpdocs/` met `--delete` naar de VPS (`NUNKI_RSYNC_TARGET` en `NUNKI_RSYNC_PATH` overschrijven het doel). Zonder `--uitvoeren` wordt er niets verstuurd. Na een echte uitrol zet `scripts/na-uitrol.sh` de map `httpdocs` op de server terug op 750 en schrijft het `httpdocs/.deploy/versie`: de commit die live staat, voor dashboard.nunkistar.nl. Dat hulpscript is in elke site-repo hetzelfde; de uitleg staat in de nunkistar-repo (`Hosting/vps/README.md`, "De versie van een site met rsync").
