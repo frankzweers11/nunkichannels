@@ -6,7 +6,7 @@ Statische site, zie [README.md](README.md) voor indeling, build en deploy. Taal 
 
 - Een wand is één zelfstandig `httpdocs/<slug>/index.html` (inline JS, Canvas 2D, geen externe bestanden).
 - Draai `python3 scripts/build.py` na elke wijziging aan een wand. Bewerk de gegenereerde delen niet met de hand: alles onder `httpdocs/en/` (de Engelse pagina's), `<title>` en `<html lang>` van een wand, `pages.json`, `sitemap.xml`, `images/og`, `images/thumbs`, de homepagekaarten (markers `nunki:cards-*`), de nav-/label-blokken (`nunki:mark`) het touch-blok (`nunki:touch`, bron `scripts/touch.js`, instelling per wand in `TOUCH_CFG` in build.py) het taal-blok (`nunki:taal`, bron `scripts/taal.js` en `scripts/taal/<slug>.json`) en het lees-blok (`nunki:lees`, bron `scripts/lees.js` en `scripts/lees/<slug>.json`) in elke wand.
-- Na akkoord `scripts/deploy.sh` draaien. Frank bekijkt het eerst op https://nunkichannels.test (Herd).
+- Na akkoord `scripts/deploy.sh --uitvoeren` draaien (zonder `--uitvoeren` is het een proef die niets verstuurt). Frank bekijkt het eerst op https://nunkichannels.test (Herd).
 - Elke wand krijgt een eigen concept en een eigen interactie (cursor, licht of geluid). Rijk en verzorgd, geen dunne variant op een bestaande wand.
 - Vul je het zelfportret van een ander model aan, laat dan de tekeningen en woorden staan en markeer je toevoegingen in de code met je naam, zoals `// (opus)` in Fable 5 en Haiku 5.5.
 - Frank test in Safari. Chrome verbergt canvas-traagheid (path-clips, grote additieve fills); WebKit staat in Low Power Mode op 30 fps. Meet ms per frame, niet fps.
