@@ -24,4 +24,6 @@ rsync -avz --delete --exclude '.DS_Store' --exclude '/.deploy/' "$ROOT/httpdocs/
 # De indeling staat in de nunkistar-repo: Hosting/vps/README.md.
 printf '%s\nuitrol=%s\n' "$versie" "$(date +%s)" \
     | ssh "${REMOTE}" "mkdir -p ${REMOTE_PATH%/}/.deploy && cat > ${REMOTE_PATH%/}/.deploy/versie"
-ssh "${REMOTE}" "find ${REMOTE_PATH} -type d -exec chmod 755 {} +; find ${REMOTE_PATH} -type f -exec chmod 644 {} +"
+# -mindepth 1: httpdocs zelf blijft 750 met de groep www-data, zoals de server
+# hem zet (`site controle` meldt het anders als afwijking).
+ssh "${REMOTE}" "find ${REMOTE_PATH} -mindepth 1 -type d -exec chmod 755 {} +; find ${REMOTE_PATH} -type f -exec chmod 644 {} +"
