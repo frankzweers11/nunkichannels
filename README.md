@@ -8,6 +8,7 @@ Statische site (nunkichannels.nl): een verzameling scrollende "wanden", elk éé
 httpdocs/            wat live gaat (rsync-doel)
   <slug>/index.html  één wand (de bron, en de Nederlandse pagina op /<slug>/)
   index.html         homepage (kaarten worden door build.py ingevuld)
+  404.html           de pagina voor een adres dat niet bestaat; met de hand geschreven, één bestand, beide talen
   en/                gegenereerd: de Engelse homepage en wanden (/en/, /en/<slug>/)
   nav.js, nav.css    gedeelde navigatie onder elke wand
   site.json          naam en baseUrl
