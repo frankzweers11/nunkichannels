@@ -27,6 +27,8 @@ scripts/
   na-uitrol.sh       na de rsync: rechten van httpdocs en de versie voor het dashboard
   descriptions.json, seo.json   meta-beschrijving en SEO-tekst per wand, per taal ({nl, en})
   shots.json         screenshot-posities
+deploy/site.conf     wat bij deze site hoort: domein, doel op de VPS, build, preview en de paden om na te lopen
+.claude/skills/      rechtzetten en live-zetten: in elke site-repo gelijk, de bron staat in de nunkistar-repo
 documentatie/        achtergrondmateriaal per wand (cel, film, one-6gmatrix, oude veld-wand)
 ```
 
@@ -62,6 +64,18 @@ Welke software waarvoor dient staat in [documentatie/software.md](documentatie/s
 4. Voeg een beschrijving toe in `scripts/descriptions.json` en `scripts/seo.json` (`{"nl": …, "en": …}`), de titel in de andere taal in `scripts/i18n.json`, en een scrollpositie in `scripts/shots.json`. Getekende tekst vertaal je in `scripts/taal/<slug>.json`.
 5. `python3 scripts/build.py`.
 
+## Werkwijze
+
+Alleen `main` gaat live, en een merge zet niets live: uitrollen is een eigen stap.
+
+1. Werk op een branch, niet op `main`. Draai de build en commit ook wat de build wijzigt (de Engelse pagina's, OG-beelden, thumbs, `pages.json`, `sitemap.xml`).
+2. Frank bekijkt de branch op https://nunkichannels.test. Herd toont de hoofdmap op de Mac; die staat dan op de branch.
+3. Een PR naar `main`. Na akkoord samenvoegen op GitHub.
+4. De Mac rechtzetten met de skill `rechtzetten`: terug naar `main`, pullen, de gemergde branch opruimen, bouwen en de preview nalopen.
+5. Live zetten met de skill `live-zetten` (alleen Frank start die), of met de hand zoals hieronder.
+
+De twee skills staan in `.claude/skills/`. Ze zijn in elke site-repo gelijk: wijzig ze in de nunkistar-repo (`Hosting/skills/`), niet hier. Wat per site verschilt, lezen ze uit `deploy/site.conf`: het domein, het doel op de VPS, de build, de preview en de paden om na te lopen.
+
 ## Deployen
 
 ```sh
@@ -69,4 +83,11 @@ scripts/deploy.sh               # proef: bouwen en tonen wat er zou veranderen
 scripts/deploy.sh --uitvoeren   # bouwen en echt versturen
 ```
 
-Draait de build en synchroniseert `httpdocs/` met `--delete` naar de VPS (`NUNKI_RSYNC_TARGET` en `NUNKI_RSYNC_PATH` overschrijven het doel). Zonder `--uitvoeren` wordt er niets verstuurd. Na een echte uitrol zet `scripts/na-uitrol.sh` de map `httpdocs` op de server terug op 750 en schrijft het `httpdocs/.deploy/versie`: de commit die live staat, voor dashboard.nunkistar.nl. Dat hulpscript is in elke site-repo hetzelfde; de uitleg staat in de nunkistar-repo (`Hosting/vps/README.md`, "De versie van een site met rsync").
+Het script bouwt en synchroniseert `httpdocs/` met `--delete` naar de VPS: wat lokaal niet in `httpdocs/` staat, verdwijnt van de server. Het doel en de opdracht om te bouwen staan in `deploy/site.conf` (`NUNKI_RSYNC_TARGET` en `NUNKI_RSYNC_PATH` overschrijven het doel voor één keer).
+
+- **De proef** verstuurt niets en werkt altijd. Hij vergelijkt op inhoud (`--checksum`) en toont dus alleen wat echt anders is dan op de server. Staat de werkmap niet klaar voor een uitrol, dan zegt hij waarom.
+- **`--uitvoeren` eist `main`:** de werkmap staat op `main`, die is gelijk aan `main` op GitHub, en `git status` is leeg, ook na de build. Anders weigert het script. Zo is wat live staat altijd een commit van `main`, en klopt de commit die het dashboard toont.
+- **`--uitvoeren --toch`** rolt toch uit. Het dashboard toont dan de branch, en "+ los werk" als er bestanden buiten git bij zaten. Alleen voor een noodgeval.
+- **Rol uit vanuit de hoofdmap op de Mac.** De build bewaart de schermafbeeldingen van de wanden in `.cache/shots` (niet in git). In een verse kopie of een worktree ontbreekt die map: de build maakt dan nieuwe schermafbeeldingen, de OG-beelden en thumbs wijzigen, en het script weigert.
+
+Na een echte uitrol zet `scripts/na-uitrol.sh` de map `httpdocs` op de server terug op 750 en schrijft het `httpdocs/.deploy/versie`: de commit die live staat, voor dashboard.nunkistar.nl. Dat hulpscript is in elke site-repo hetzelfde; de bron staat in de nunkistar-repo (`Hosting/skills/`), de uitleg in `Hosting/vps/README.md`, "De versie van een site met rsync".

@@ -7,8 +7,9 @@
 #
 #   scripts/na-uitrol.sh nunkichannels-vps@nunkistar /var/www/vhosts/nunkichannels.nl/httpdocs httpdocs
 #
-# Dit bestand is in elke site-repo hetzelfde (nunkichannels, frankzweers.nl,
-# dj-aiam.nl, 6gmatrix). De uitleg staat in de nunkistar-repo:
+# Dit bestand is in elke site-repo met rsync hetzelfde. De bron staat in de
+# nunkistar-repo: Hosting/skills/na-uitrol.sh. Wijzig het daar, niet hier;
+# Hosting/skills/uitrollen.sh zet het in de site-repo's. De uitleg staat in
 # Hosting/vps/README.md, "De versie van een site met rsync".
 #
 # Rechten: rsync en een chmod over de hele map zetten ook httpdocs zelf op
