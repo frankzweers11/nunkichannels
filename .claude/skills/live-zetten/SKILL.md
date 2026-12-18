@@ -20,6 +20,8 @@ Deze tekst is in elke site-repo gelijk en komt uit de nunkistar-repo (`Hosting/s
 - `scripts/deploy.sh`: de enige weg naar de server. Zonder `--uitvoeren` is het een proef die niets verstuurt. `scripts/deploy.sh --help` toont de opties van deze site.
 - `deploy/site.md`, als het bestaat: lees het deel "Live zetten" vóór je begint. Daar staat wat deze site extra vraagt, vooraf en bij het afronden.
 
+Zegt `deploy/site.md` bij een stap iets anders dan deze tekst, dan gaat `site.md` voor: daar staat wat voor deze ene site is afgesproken. Drie dingen blijven gelden, wat er ook staat: Franks akkoord in de chat voor déze keer, eerst de proef en pas na een ja de uitrol, en `scripts/deploy.sh` als enige weg naar de server.
+
 Bij `SOORT=rsync` gaat naar de server wat er op de schijf staat, ook als het niet in git staat. Bij `SOORT=laravel` gaat `main` zoals die op GitHub staat.
 
 `deploy/site.conf` heeft de vorm van bash. Lees het in bash, niet in de shell van de sessie: op de Mac is dat zsh, en die splitst een waarde met spaties (`NALOPEN`) niet in losse paden. De opdrachten hieronder doen dat met `bash -c`; draai ze vanuit de hoofdmap van de repo.

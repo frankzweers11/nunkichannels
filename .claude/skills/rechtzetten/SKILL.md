@@ -18,6 +18,8 @@ Deze tekst is in elke site-repo gelijk en komt uit de nunkistar-repo (`Hosting/s
 - `deploy/site.conf`: de opdracht om te bouwen (`BOUWEN`), het adres van de lokale preview (`PREVIEW`), de paden om na te lopen (`NALOPEN`) en het workflow-bestand van CI (`CI`). Een lege waarde betekent: die stap is er bij deze site niet.
 - `deploy/site.md`, als het bestaat: lees het deel "Rechtzetten". Daar staat wat deze site extra vraagt, en bij welke stap.
 
+Zegt `deploy/site.md` bij een stap iets anders dan deze tekst, dan gaat `site.md` voor: daar staat wat voor deze ene site is afgesproken. Drie dingen blijven gelden, wat er ook staat: je doet dit niet uit jezelf (stap 0), je gooit nooit werk weg dat niet gepusht of niet gecommit is, en een remote branch verwijder je niet zonder Franks OK. Bouwuitvoer die in git staat en die `site.md` bij naam noemt, is geen werk: de build van stap 5 maakt haar opnieuw. Die zet je terug zoals `site.md` zegt, en alleen die.
+
 `deploy/site.conf` heeft de vorm van bash. Lees het in bash, niet in de shell van de sessie: op de Mac is dat zsh, en die splitst een waarde met spaties (`NALOPEN`) niet in losse paden. De opdrachten in stap 5 en 6 doen dat met `bash -c`; draai ze vanuit de hoofdmap van de repo.
 
 ## Stappen
