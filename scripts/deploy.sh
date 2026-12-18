@@ -13,7 +13,8 @@
 #
 # Met --delete: wat lokaal niet in httpdocs/ staat, verdwijnt van de server.
 # Het doel en de opdracht om te bouwen staan in deploy/site.conf. Voor één
-# keer is het doel te wijzigen met NUNKI_RSYNC_TARGET en NUNKI_RSYNC_PATH.
+# keer is het doel te wijzigen met NUNKI_RSYNC_TARGET en NUNKI_RSYNC_PATH; het
+# pad moet op /httpdocs eindigen.
 # Deze site heeft geen proefomgeving: --staging bestaat hier niet.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -33,10 +34,19 @@ for a in "$@"; do
         --uitvoeren) proef="" ;;
         --toch) toch=1 ;;
         --staging) echo "FOUT: $DOMEIN heeft geen proefomgeving" >&2; exit 1 ;;
-        -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
         *) echo "Onbekende optie: $a (zie --help)" >&2; exit 1 ;;
     esac
 done
+
+# --- Het doel op de server.
+# De rsync hieronder heeft --delete: met een leeg pad of met / zou hij alles
+# weghalen waar de gebruiker van de site bij kan. Dezelfde eis als in
+# scripts/na-uitrol.sh, maar hier vóór er iets verstuurd wordt.
+case "$REMOTE_PATH" in
+    /*/httpdocs) ;;
+    *) echo "FOUT: het doel op de server moet het volledige pad van httpdocs zijn, niet: '${REMOTE_PATH}' (PAD in deploy/site.conf of NUNKI_RSYNC_PATH). Niets verstuurd." >&2; exit 1 ;;
+esac
 
 # De build staat in deploy/site.conf (BOUWEN); die vraagt Pillow 12.3+:
 # python3 -m pip install -r requirements.txt
