@@ -369,6 +369,32 @@
       }
     },
     {
+      "slug": "zelfportret-opus-5-6",
+      "wallLang": "nl",
+      "path": "/zelfportret-opus-5-6/",
+      "title": "opus 5.6",
+      "subtitle": "van buiten geleerd",
+      "theme": "#22312b",
+      "ogImage": "/images/og/zelfportret-opus-5-6.jpg",
+      "thumb": "/images/thumbs/zelfportret-opus-5-6.jpg",
+      "languages": {
+        "nl": {
+          "path": "/zelfportret-opus-5-6/",
+          "title": "opus 5.6",
+          "subtitle": "van buiten geleerd",
+          "ogImage": "/images/og/zelfportret-opus-5-6.jpg",
+          "thumb": "/images/thumbs/zelfportret-opus-5-6.jpg"
+        },
+        "en": {
+          "path": "/en/zelfportret-opus-5-6/",
+          "title": "opus 5.6",
+          "subtitle": "learned by heart",
+          "ogImage": "/images/og/en/zelfportret-opus-5-6.jpg",
+          "thumb": "/images/thumbs/en/zelfportret-opus-5-6.jpg"
+        }
+      }
+    },
+    {
       "slug": "zelfportret-sonnet-5-5",
       "wallLang": "en",
       "path": "/zelfportret-sonnet-5-5/",

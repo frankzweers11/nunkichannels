@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -13,7 +13,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -238,6 +238,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/zelfportret-opus-5-5/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/zelfportret-opus-5-5/"/>
     <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nunkichannels.nl/zelfportret-opus-5-6/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/zelfportret-opus-5-6/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/zelfportret-opus-5-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/zelfportret-opus-5-6/"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nunkichannels.nl/en/zelfportret-opus-5-6/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/zelfportret-opus-5-6/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/zelfportret-opus-5-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/zelfportret-opus-5-6/"/>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

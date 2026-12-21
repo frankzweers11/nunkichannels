@@ -134,6 +134,16 @@
         "title": "shard",
         "subtitle": "a wall about how everything holds everything"
       }
+    },
+    "zelfportret-opus-5-6": {
+      "nl": {
+        "title": "opus 5.6",
+        "subtitle": "van buiten geleerd"
+      },
+      "en": {
+        "title": "opus 5.6",
+        "subtitle": "learned by heart"
+      }
     }
   }
 }
