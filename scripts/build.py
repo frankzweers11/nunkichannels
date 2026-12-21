@@ -932,6 +932,7 @@ TOUCH_CFG = {
     "scherf": {"hand": "press", "motion": True, "shake": "tap"},
     "zelfportret-fable-5": {"hand": "move"},
     "zelfportret-haiku-5-5": {"hand": "off"},
+    "zelfportret-opus-5-6": {"hand": "press", "motion": True},
 }
 TOUCH_DEFAULT = {"hand": "off"}
 
