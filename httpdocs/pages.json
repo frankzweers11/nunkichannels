@@ -419,6 +419,32 @@
           "thumb": "/images/thumbs/en/zelfportret-sonnet-5-5.jpg"
         }
       }
+    },
+    {
+      "slug": "zelfportret-sonnet-5-6",
+      "wallLang": "nl",
+      "path": "/zelfportret-sonnet-5-6/",
+      "title": "sonnet 5.6",
+      "subtitle": "een brief uit de lucht",
+      "theme": "#060a16",
+      "ogImage": "/images/og/zelfportret-sonnet-5-6.jpg",
+      "thumb": "/images/thumbs/zelfportret-sonnet-5-6.jpg",
+      "languages": {
+        "nl": {
+          "path": "/zelfportret-sonnet-5-6/",
+          "title": "sonnet 5.6",
+          "subtitle": "een brief uit de lucht",
+          "ogImage": "/images/og/zelfportret-sonnet-5-6.jpg",
+          "thumb": "/images/thumbs/zelfportret-sonnet-5-6.jpg"
+        },
+        "en": {
+          "path": "/en/zelfportret-sonnet-5-6/",
+          "title": "sonnet 5.6",
+          "subtitle": "a letter from the sky",
+          "ogImage": "/images/og/en/zelfportret-sonnet-5-6.jpg",
+          "thumb": "/images/thumbs/en/zelfportret-sonnet-5-6.jpg"
+        }
+      }
     }
   ]
 }
