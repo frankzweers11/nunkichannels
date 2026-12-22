@@ -1,0 +1,91 @@
+/* De zoeker: op de homepage en onder elke wand. Bron: scripts/site/zender.css. */
+@font-face{font-family:Archivo;src:url(__FONT__) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.zk{--st:130px;--rij:32px;--rand:48px;position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:560px;overflow:hidden;
+  background:var(--bg);color:var(--ink);font:400 18px/1.35 Archivo,"Helvetica Neue",Arial,sans-serif;text-align:left;letter-spacing:0;text-transform:none;
+  -webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.zk *{box-sizing:border-box}
+.zk a{color:inherit;text-decoration:none}
+.zk button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.zk a:focus-visible,.zk button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.zk [hidden]{display:none!important}
+
+.zk-beeld{position:relative;flex:1 1 0;min-height:120px;overflow:hidden;touch-action:pan-y;background:var(--bg)}
+.zk-beeld a,.zk-beeld canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.zk-beeld a:focus-visible{outline-offset:-6px}
+.zk-beeld img,.zk-beeld video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.zk-beeld video{opacity:0;transition:opacity .9s}
+.zk-beeld video.aan{opacity:1}
+.zk-beeld canvas{pointer-events:none;opacity:0}
+
+.zk-band{position:relative;flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:40px;row-gap:6px;padding:20px var(--rand) 14px}
+.zk-titel{flex:1 1 0;min-width:0}
+/* de naam past altijd op één regel: --n is het aantal letters */
+.zk-naam{margin:0;font-size:min(98px,calc((100vw - 474px)/(var(--n)*.63)));line-height:1.02;font-weight:650;letter-spacing:-.02em;white-space:nowrap;font-variation-settings:"wdth" 125}
+.zk-sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:12px;min-height:48px}
+.zk-sub p{margin:0;font-size:21px;line-height:1.35;font-weight:450;text-wrap:pretty}
+.zk-knop{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--bg)!important;font-size:18px;font-weight:600;white-space:nowrap}
+.zk-knop-2{margin-left:-12px;background:none;color:inherit!important;box-shadow:inset 0 0 0 2px currentColor}
+.zk-nav{display:flex;flex-direction:column;align-items:flex-end;font-weight:550}
+.zk-nav>*{display:inline-flex!important;align-items:center;min-height:34px}
+.zk-nav>:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.zk-nav .zk-thuis{font-weight:750}
+.zk-draai{position:relative;flex:none;width:136px;height:136px;border-radius:50%!important;background:var(--ink)!important;touch-action:none;cursor:grab!important}
+.zk-draai:active{cursor:grabbing!important}
+.zk-draai svg{display:block;width:100%;height:100%;transform:rotate(var(--hoek,0deg)) scale(.9);transform-origin:47.2% 52.8%}
+
+.zk-schaal{position:relative;flex:none;height:calc(50px + var(--rij)*var(--rijen));overflow:hidden;touch-action:pan-y;cursor:grab}
+.zk-schaal:active{cursor:grabbing}
+.zk-schaal input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.zk-schaal:has(input:focus-visible){outline:3px solid currentColor;outline-offset:-3px}
+.zk-spoor{position:absolute;z-index:1;left:50%;top:0;bottom:0;width:0;transform:translate3d(calc(var(--pos)*var(--st)*-1),0,0)}
+.zk-streep{position:absolute;top:24px;left:calc(var(--st)*-20);width:calc(var(--st)*(var(--max,21) + 40));height:18px;
+  background:linear-gradient(90deg,currentColor 2px,transparent 2px) 0 0/var(--st) 18px repeat-x}
+.zk-streep::after{content:"";position:absolute;inset:0 0 9px;opacity:.6;background:linear-gradient(90deg,currentColor 1px,transparent 1px) 0 0/calc(var(--st)/10) 9px repeat-x}
+.zk-maand span{position:absolute;top:0;left:calc(var(--i)*var(--st));padding-left:8px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+.zk-namen a{position:absolute;left:calc(var(--i)*var(--st));top:calc(46px + var(--r)*var(--rij));transform:translateX(-50%);display:flex;align-items:center;gap:7px;height:var(--rij);padding:0 10px;
+  font-weight:550;font-variation-settings:"wdth" 78;white-space:nowrap}
+.zk-namen i{font-style:normal;font-weight:450;font-variant-numeric:tabular-nums}
+.zk-namen .is{background:var(--ink);color:var(--bg);font-weight:700}
+.zk-naald{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:currentColor;pointer-events:none}
+.zk-series{position:absolute;z-index:2;inset:0;pointer-events:none}
+.zk-series span{position:absolute;left:0;top:calc(46px + var(--r)*var(--rij));height:var(--rij);padding:0 18px 0 var(--rand);display:flex;align-items:center;background:var(--bg);
+  font-size:17px;font-weight:750;font-variation-settings:"wdth" 78;pointer-events:none}
+
+.zk-balk{flex:none;display:flex;height:40px;padding-top:10px}
+.zk-balk a{flex:1 1 0;min-width:0;background:var(--k);transition:margin .18s}
+.zk-balk a:hover{margin-top:-6px}
+.zk-balk .is{margin-top:-10px;background:var(--ink)}
+.zk-balk a:focus-visible{outline-offset:-3px;margin-top:-10px}
+
+@media (max-width:759px){
+  .zk{--st:120px;--rand:20px}
+  .zk-band{padding:4px 20px 14px}
+  .zk-nav{order:1;flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between}
+  .zk-nav>*{min-height:44px}
+  .zk-titel{order:2;flex:1 1 100%}
+  .zk-naam{font-size:min(60px,calc((100vw - 40px)/(var(--n)*.63)))}
+  .zk-sub{margin-top:8px;min-height:108px;padding-right:124px;align-content:space-between}
+  .zk-sub p{order:-1;flex:1 1 100%;font-size:18px}
+  .zk-sub{column-gap:8px}
+  .zk-sub .zk-knop{padding:0 20px}
+  .zk-sub .zk-knop-2{margin:0;padding:0 12px}
+  .zk-sub .zk-knop:has(+.zk-knop-2:not([hidden])){padding:0 14px}
+  .zk-sub .zk-knop:has(+.zk-knop-2:not([hidden])),.zk-sub .zk-knop-2{font-size:16px}
+  .zk-draai{position:absolute;right:20px;bottom:12px;width:108px;height:108px}
+  .zk-namen a{font-size:17px}
+  .zk-series{display:none}
+  .zk-balk{height:38px}
+}
+@media (max-width:400px){.zk-nav{font-size:16.5px;letter-spacing:-.01em}}
+/* laag scherm, zoals een telefoon op zijn kant: de band wordt kleiner, het beeld blijft */
+@media (max-height:620px) and (min-width:760px){
+  .zk{min-height:340px}
+  .zk-band{padding-top:10px;padding-bottom:8px}
+  .zk-naam{font-size:min(56px,calc((100vw - 474px)/(var(--n)*.63)))}
+  .zk-sub{margin-top:6px}.zk-sub p{font-size:18px}.zk-knop{height:40px}
+  .zk-draai{width:104px;height:104px}
+  .zk-nav>*{min-height:27px}
+  .zk{--rij:26px}
+}
+@media (prefers-reduced-motion:reduce){.zk *{transition:none!important}}
+@media print{.zk canvas,.zk-schaal,.zk-balk{display:none}}

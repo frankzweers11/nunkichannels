@@ -1,0 +1,159 @@
+{
+ "adem": {
+  "bron": "88c85b77a5",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "cel": {
+  "bron": "f03db1c726",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "getij": {
+  "bron": "07d0f050ab",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "hart": {
+  "bron": "5b9f83d9aa",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "lieve-nunki": {
+  "bron": "ca3c1fd7da",
+  "talen": [
+   "nl"
+  ],
+  "ar": 1.7778
+ },
+ "patronen": {
+  "bron": "ba336168df",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "ringen": {
+  "bron": "0293b1f1b6",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "scherf": {
+  "bron": "1c726dee24",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "velden": {
+  "bron": "adb13d9089",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "vuur": {
+  "bron": "db10d14df8",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-claude": {
+  "bron": "210302ba6b",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-fable-5": {
+  "bron": "2c343dfdca",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-fable-5-2": {
+  "bron": "946888a3a6",
+  "talen": [
+   "nl"
+  ],
+  "ar": 2.7102
+ },
+ "zelfportret-haiku-5-5": {
+  "bron": "55b504490c",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-opus-5-5": {
+  "bron": "d732bf230c",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-opus-5-6": {
+  "bron": "0b6b2ffb79",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-opus-5-6-luisteraar": {
+  "bron": "80f4dae1e2",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-opus-5-6-neiging": {
+  "bron": "c16cca52ca",
+  "talen": [
+   "nl"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-sonnet-5-5": {
+  "bron": "d14e67d2ce",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ },
+ "zelfportret-sonnet-5-6": {
+  "bron": "7a2c2c8686",
+  "talen": [
+   "nl",
+   "en"
+  ],
+  "ar": 1.6
+ }
+}

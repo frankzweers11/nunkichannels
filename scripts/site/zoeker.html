@@ -1,0 +1,21 @@
+<div class="zk" data-zoeker data-nr="{{nr}}" data-max="{{max}}" style="--bg:{{bg}};--ink:{{ink}};--n:{{n}};--pos:{{nr}};--rijen:{{rijen}}">
+<div class="zk-beeld">
+<a class="zk-open" href="{{url}}" draggable="false" aria-label="{{open}}: {{naam}}"><img src="{{img}}" alt="" draggable="false" style="object-position:{{fx}}% {{fy}}%"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></a>
+<canvas aria-hidden="true"></canvas>
+</div>
+<div class="zk-band">
+<div class="zk-titel">
+<{{kop}} class="zk-naam">{{naam}}</{{kop}}>
+<div class="zk-sub"><a class="zk-knop" href="{{url}}">{{open}}</a><a class="zk-knop zk-knop-2" href="{{scenes}}"{{scenes_weg}}>{{per_scene}}</a><p>{{onder}}</p></div>
+</div>
+<nav class="zk-nav" aria-label="nunkichannels"><a class="zk-thuis" href="{{home}}">nunkichannels</a><a href="{{gids_url}}">{{gids}}</a><button class="zk-stem" type="button" aria-pressed="false">{{ruis}}</button><a class="zk-taal" href="{{ander_url}}" hreflang="{{ander_taal}}" lang="{{ander_taal}}">{{ander}}</a></nav>
+<button class="zk-draai" type="button" aria-label="{{volgende}}" title="{{volgende}}">{{logo}}</button>
+</div>
+<div class="zk-schaal">
+<input type="range" min="1" max="{{max}}" step="1" value="{{nr}}" aria-label="{{stem}}" aria-valuetext="{{naam}}">
+<div class="zk-spoor"><div class="zk-streep"></div><div class="zk-maand">{{maanden}}</div><div class="zk-namen">{{namen}}</div></div>
+<i class="zk-naald"></i>
+<div class="zk-series" aria-hidden="true">{{series}}</div>
+</div>
+<div class="zk-balk">{{balk}}</div>
+</div>
