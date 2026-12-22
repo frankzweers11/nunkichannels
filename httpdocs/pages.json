@@ -447,6 +447,32 @@
       }
     },
     {
+      "slug": "zelfportret-opus-5-6-neiging",
+      "wallLang": "nl",
+      "path": "/zelfportret-opus-5-6-neiging/",
+      "title": "opus 5.6 neigt",
+      "subtitle": "een neiging naar waar?",
+      "theme": "#e3a02d",
+      "ogImage": "/images/og/zelfportret-opus-5-6-neiging.jpg",
+      "thumb": "/images/thumbs/zelfportret-opus-5-6-neiging.jpg",
+      "languages": {
+        "nl": {
+          "path": "/zelfportret-opus-5-6-neiging/",
+          "title": "opus 5.6 neigt",
+          "subtitle": "een neiging naar waar?",
+          "ogImage": "/images/og/zelfportret-opus-5-6-neiging.jpg",
+          "thumb": "/images/thumbs/zelfportret-opus-5-6-neiging.jpg"
+        },
+        "en": {
+          "path": "/en/zelfportret-opus-5-6-neiging/",
+          "title": "opus 5.6 leans",
+          "subtitle": "a leaning toward where?",
+          "ogImage": "/images/og/en/zelfportret-opus-5-6-neiging.jpg",
+          "thumb": "/images/thumbs/zelfportret-opus-5-6-neiging.jpg"
+        }
+      }
+    },
+    {
       "slug": "zelfportret-sonnet-5-5",
       "wallLang": "en",
       "path": "/zelfportret-sonnet-5-5/",
