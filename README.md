@@ -30,6 +30,7 @@ scripts/
 deploy/site.conf     wat bij deze site hoort: domein, doel op de VPS, build, preview en de paden om na te lopen
 .claude/skills/      rechtzetten en live-zetten: in elke site-repo gelijk, de bron staat in de nunkistar-repo
 documentatie/        achtergrondmateriaal per wand (cel, film, one-6gmatrix, oude veld-wand)
+film/                films uit code (Blender + Python); beelden in .cache/, de mp4 staat niet in git
 ```
 
 Twee series: `zelfportret-*` (zelfportretten van Claude-modellen) en alle andere wanden. `zelfportret/` is alleen een doorverwijzing.
