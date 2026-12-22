@@ -14,6 +14,8 @@ Wat op deze Mac staat en waarvoor het dient. De site zelf heeft geen build-afhan
 | ffmpeg / ffprobe | film- en geluidsbestanden maken, knippen, analyseren (filmwand) | `brew install ffmpeg` |
 | ImageMagick (`magick`) | beelden bijwerken, formaten omzetten | `brew install imagemagick` |
 | sox | geluid meten en vergelijken (RMS, spectrogram), omdat Claude niet kan luisteren | `brew install sox` |
+| whisper-cli | opnames van een stem terug laten verstaan (model in `~/.local/share/whisper`) | `brew install whisper.cpp` |
+| ElevenLabs (`scripts/stem.mjs`) | de vaste menselijke stem, zie [stemmen.md](stemmen.md); sleutel in `.env` | account van Frank |
 | Blender 5.3 | films renderen uit Python-scripts (`film/`), zonder venster | `brew install --cask blender` |
 | three.js | 3D in de browser; geïnstalleerd voor proeven, nog niet gebruikt | `npm install` |
 | Lighthouse | SEO, toegankelijkheid en prestaties van een pagina | `npx lighthouse https://nunkichannels.test/<slug>/ --view` |

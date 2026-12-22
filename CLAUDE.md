@@ -24,6 +24,7 @@ Statische site, zie [README.md](README.md) voor indeling, build en deploy. Taal 
 - Zonder Xcode: `node scripts/test.mjs <slug> --shot|--prof|--phone` draait Playwright WebKit (of `--engine chrome`). Eenmalig `npm install && npx playwright-core install webkit`. Er is één node (Herd, v22); Homebrew-node is verwijderd.
 - Geef een wand een `?still`- of `?fast`-modus die synchroon tekent zonder rAF, anders hangt headless Chrome met `--virtual-time-budget`.
 - Geluid is niet hoorbaar in de sessie: meet het via `OfflineAudioContext` en `sox`. Patronen, Fable 5 en Haiku 5.5 hebben daar een testhaak voor (`window.__fable.offline(sec, script)`, `window.__haiku.offline(...)`): bouw de geluidsgraaf op een offline context, speel per frame wat de wand doet en lees dB per 250 ms. Ruis door een smal filter verliest veel energie, dus meet elk geluid los. Richtwaarden: bed rond −45 dB, tikken −25 tot −40.
+- Stemmen: er zijn twee vaste, `MOND` (uit code) en "Stralingsbewust stem" (ElevenLabs v4, `scripts/stem.mjs`). Welke wanneer, en hoe: [documentatie/stemmen.md](documentatie/stemmen.md). Opnemen kost tegoed, dus alleen als Frank erom vraagt. `.env` komt nooit in git: de repo is openbaar.
 - Overige software (ffmpeg, ImageMagick, sox, Lighthouse): zie [documentatie/software.md](documentatie/software.md).
 
 ## Documentatie
