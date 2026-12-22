@@ -1,0 +1,668 @@
+[
+ {
+  "f": "00-v2.mp3",
+  "i": 0,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "blue",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "00-v3.mp3",
+  "i": 0,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "blue",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "00-v4a.mp3",
+  "i": 0,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "blue",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "00-v4b.mp3",
+  "i": 0,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "blue",
+  "taal": "en",
+  "seed": 58
+ },
+ {
+  "f": "01-v2.mp3",
+  "i": 1,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "κυάνεος",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "01-v3.mp3",
+  "i": 1,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "κυάνεος",
+  "taal": "el",
+  "seed": 11
+ },
+ {
+  "f": "01-v4a.mp3",
+  "i": 1,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "κυάνεος",
+  "taal": "el",
+  "seed": 11
+ },
+ {
+  "f": "01-v4b.mp3",
+  "i": 1,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "κυάνεος",
+  "taal": "el",
+  "seed": 58
+ },
+ {
+  "f": "01-v4c.mp3",
+  "i": 1,
+  "v": "v4c",
+  "model": "eleven_v4",
+  "tekst": "κυάνεος.",
+  "taal": "el",
+  "seed": 102
+ },
+ {
+  "f": "02-v2.mp3",
+  "i": 2,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "あお",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "02-v3.mp3",
+  "i": 2,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "あお",
+  "taal": "ja",
+  "seed": 11
+ },
+ {
+  "f": "02-v4a.mp3",
+  "i": 2,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "あお",
+  "taal": "ja",
+  "seed": 11
+ },
+ {
+  "f": "02-v4b.mp3",
+  "i": 2,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "あお",
+  "taal": "ja",
+  "seed": 58
+ },
+ {
+  "f": "02-v4c.mp3",
+  "i": 2,
+  "v": "v4c",
+  "model": "eleven_v4",
+  "tekst": "青",
+  "taal": "ja",
+  "seed": 102
+ },
+ {
+  "f": "02-v4d.mp3",
+  "i": 2,
+  "v": "v4d",
+  "model": "eleven_v4",
+  "tekst": "青。",
+  "taal": "ja",
+  "seed": 11
+ },
+ {
+  "f": "03-v3.mp3",
+  "i": 3,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "glas",
+  "taal": "cy",
+  "seed": 11
+ },
+ {
+  "f": "03-v4a.mp3",
+  "i": 3,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "glas",
+  "taal": "cy",
+  "seed": 11
+ },
+ {
+  "f": "03-v4b.mp3",
+  "i": 3,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "glas",
+  "taal": "cy",
+  "seed": 58
+ },
+ {
+  "f": "03-v4c.mp3",
+  "i": 3,
+  "v": "v4c",
+  "model": "eleven_v4",
+  "tekst": "Glas.",
+  "taal": "cy",
+  "seed": 102
+ },
+ {
+  "f": "04-v2.mp3",
+  "i": 4,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "синий, голубой",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "04-v3.mp3",
+  "i": 4,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "синий, голубой",
+  "taal": "ru",
+  "seed": 11
+ },
+ {
+  "f": "04-v4a.mp3",
+  "i": 4,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "синий, голубой",
+  "taal": "ru",
+  "seed": 11
+ },
+ {
+  "f": "04-v4b.mp3",
+  "i": 4,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "синий, голубой",
+  "taal": "ru",
+  "seed": 58
+ },
+ {
+  "f": "05-v2.mp3",
+  "i": 5,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "azul",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "05-v3.mp3",
+  "i": 5,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "azul",
+  "taal": "es",
+  "seed": 11
+ },
+ {
+  "f": "05-v4a.mp3",
+  "i": 5,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "azul",
+  "taal": "es",
+  "seed": 11
+ },
+ {
+  "f": "05-v4b.mp3",
+  "i": 5,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "azul",
+  "taal": "es",
+  "seed": 58
+ },
+ {
+  "f": "06-v2.mp3",
+  "i": 6,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "blauw",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "06-v3.mp3",
+  "i": 6,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "blauw",
+  "taal": "nl",
+  "seed": 11
+ },
+ {
+  "f": "06-v4a.mp3",
+  "i": 6,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "blauw",
+  "taal": "nl",
+  "seed": 11
+ },
+ {
+  "f": "06-v4b.mp3",
+  "i": 6,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "blauw",
+  "taal": "nl",
+  "seed": 58
+ },
+ {
+  "f": "07-v2.mp3",
+  "i": 7,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "ultramarine",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "07-v3.mp3",
+  "i": 7,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "ultramarine",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "07-v4a.mp3",
+  "i": 7,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "ultramarine",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "07-v4b.mp3",
+  "i": 7,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "ultramarine",
+  "taal": "en",
+  "seed": 58
+ },
+ {
+  "f": "08-v2.mp3",
+  "i": 8,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "anil",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "08-v3.mp3",
+  "i": 8,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "anil",
+  "taal": "pt",
+  "seed": 11
+ },
+ {
+  "f": "08-v4a.mp3",
+  "i": 8,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "anil",
+  "taal": "pt",
+  "seed": 11
+ },
+ {
+  "f": "08-v4b.mp3",
+  "i": 8,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "anil",
+  "taal": "pt",
+  "seed": 58
+ },
+ {
+  "f": "09-v2.mp3",
+  "i": 9,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "mavi",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "09-v3.mp3",
+  "i": 9,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "mavi",
+  "taal": "tr",
+  "seed": 11
+ },
+ {
+  "f": "09-v4a.mp3",
+  "i": 9,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "mavi",
+  "taal": "tr",
+  "seed": 11
+ },
+ {
+  "f": "09-v4b.mp3",
+  "i": 9,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "mavi",
+  "taal": "tr",
+  "seed": 58
+ },
+ {
+  "f": "09-v4c.mp3",
+  "i": 9,
+  "v": "v4c",
+  "model": "eleven_v4",
+  "tekst": "Mavi.",
+  "taal": "tr",
+  "seed": 102
+ },
+ {
+  "f": "10-v2.mp3",
+  "i": 10,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "the blues",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "10-v3.mp3",
+  "i": 10,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "the blues",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "10-v4a.mp3",
+  "i": 10,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "the blues",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "10-v4b.mp3",
+  "i": 10,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "the blues",
+  "taal": "en",
+  "seed": 58
+ },
+ {
+  "f": "11-v2.mp3",
+  "i": 11,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "out of the blue",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "11-v3.mp3",
+  "i": 11,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "out of the blue",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "11-v4a.mp3",
+  "i": 11,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "out of the blue",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "11-v4b.mp3",
+  "i": 11,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "out of the blue",
+  "taal": "en",
+  "seed": 58
+ },
+ {
+  "f": "12-v2.mp3",
+  "i": 12,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "blueprint",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "12-v3.mp3",
+  "i": 12,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "blueprint",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "12-v4a.mp3",
+  "i": 12,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "blueprint",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "12-v4b.mp3",
+  "i": 12,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "blueprint",
+  "taal": "en",
+  "seed": 58
+ },
+ {
+  "f": "13-v2.mp3",
+  "i": 13,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "true blue",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "13-v3.mp3",
+  "i": 13,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "true blue",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "13-v4a.mp3",
+  "i": 13,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "true blue",
+  "taal": "en",
+  "seed": 11
+ },
+ {
+  "f": "13-v4b.mp3",
+  "i": 13,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "true blue",
+  "taal": "en",
+  "seed": 58
+ },
+ {
+  "f": "14-v2.mp3",
+  "i": 14,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "bleu",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "14-v3.mp3",
+  "i": 14,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "bleu",
+  "taal": "fr",
+  "seed": 11
+ },
+ {
+  "f": "14-v4a.mp3",
+  "i": 14,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "bleu",
+  "taal": "fr",
+  "seed": 11
+ },
+ {
+  "f": "14-v4b.mp3",
+  "i": 14,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "bleu",
+  "taal": "fr",
+  "seed": 58
+ },
+ {
+  "f": "15-v2.mp3",
+  "i": 15,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "blå",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "15-v3.mp3",
+  "i": 15,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "blå",
+  "taal": "sv",
+  "seed": 11
+ },
+ {
+  "f": "15-v4a.mp3",
+  "i": 15,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "blå",
+  "taal": "sv",
+  "seed": 11
+ },
+ {
+  "f": "15-v4b.mp3",
+  "i": 15,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "blå",
+  "taal": "sv",
+  "seed": 58
+ },
+ {
+  "f": "15-v4c.mp3",
+  "i": 15,
+  "v": "v4c",
+  "model": "eleven_v4",
+  "tekst": "Blå.",
+  "taal": "sv",
+  "seed": 102
+ },
+ {
+  "f": "16-v2.mp3",
+  "i": 16,
+  "v": "v2",
+  "model": "eleven_multilingual_v2",
+  "tekst": "κύανος",
+  "taal": null,
+  "seed": 11
+ },
+ {
+  "f": "16-v3.mp3",
+  "i": 16,
+  "v": "v3",
+  "model": "eleven_v3",
+  "tekst": "κύανος",
+  "taal": "el",
+  "seed": 11
+ },
+ {
+  "f": "16-v4a.mp3",
+  "i": 16,
+  "v": "v4a",
+  "model": "eleven_v4",
+  "tekst": "κύανος",
+  "taal": "el",
+  "seed": 11
+ },
+ {
+  "f": "16-v4b.mp3",
+  "i": 16,
+  "v": "v4b",
+  "model": "eleven_v4",
+  "tekst": "κύανος",
+  "taal": "el",
+  "seed": 58
+ },
+ {
+  "f": "16-v4c.mp3",
+  "i": 16,
+  "v": "v4c",
+  "model": "eleven_v4",
+  "tekst": "κύανος.",
+  "taal": "el",
+  "seed": 102
+ }
+]
