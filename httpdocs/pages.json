@@ -109,6 +109,32 @@
       }
     },
     {
+      "slug": "lieve-nunki",
+      "wallLang": "nl",
+      "path": "/lieve-nunki/",
+      "title": "lieve nunki",
+      "subtitle": "een film over een brief aan een ster",
+      "theme": "#050b14",
+      "ogImage": "/images/og/lieve-nunki.jpg",
+      "thumb": "/images/thumbs/lieve-nunki.jpg",
+      "languages": {
+        "nl": {
+          "path": "/lieve-nunki/",
+          "title": "lieve nunki",
+          "subtitle": "een film over een brief aan een ster",
+          "ogImage": "/images/og/lieve-nunki.jpg",
+          "thumb": "/images/thumbs/lieve-nunki.jpg"
+        },
+        "en": {
+          "path": "/en/lieve-nunki/",
+          "title": "dear nunki",
+          "subtitle": "a film about a letter to a star",
+          "ogImage": "/images/og/en/lieve-nunki.jpg",
+          "thumb": "/images/thumbs/lieve-nunki.jpg"
+        }
+      }
+    },
+    {
       "slug": "patronen",
       "wallLang": "nl",
       "path": "/patronen/",
