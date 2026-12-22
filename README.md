@@ -60,7 +60,7 @@ Welke software waarvoor dient staat in [documentatie/software.md](documentatie/s
 ## Een nieuwe wand toevoegen
 
 1. Maak `httpdocs/<slug>/index.html`. Zet `<title>naam · ondertitel</title>` (Nederlands; schrijf je de wand in het Engels, zet dan beide talen in `scripts/i18n.json`) en een `background:#hex` als themakleur.
-2. De pagina moet zonder externe bestanden werken (ook vanaf `file://`) en met `?fast` synchroon een goed still tonen.
+2. De pagina moet zonder externe bestanden werken (ook vanaf `file://`) en met `?fast` synchroon een goed still tonen. Eén uitzondering: `lieve-nunki` heeft een mp4 naast zich staan, die pas laadt als je de film start.
 3. Laat de linkerbovenhoek vrij: build.py plaatst daar het naamlabel.
 4. Voeg een beschrijving toe in `scripts/descriptions.json` en `scripts/seo.json` (`{"nl": …, "en": …}`), de titel in de andere taal in `scripts/i18n.json`, en een scrollpositie in `scripts/shots.json`. Getekende tekst vertaal je in `scripts/taal/<slug>.json`.
 5. `python3 scripts/build.py`.
