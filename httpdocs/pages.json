@@ -421,6 +421,32 @@
       }
     },
     {
+      "slug": "zelfportret-opus-5-6-luisteraar",
+      "wallLang": "nl",
+      "path": "/zelfportret-opus-5-6-luisteraar/",
+      "title": "opus 5.6 luistert",
+      "subtitle": "één lijn van woorden, vanuit het oor",
+      "theme": "#739ebf",
+      "ogImage": "/images/og/zelfportret-opus-5-6-luisteraar.jpg",
+      "thumb": "/images/thumbs/zelfportret-opus-5-6-luisteraar.jpg",
+      "languages": {
+        "nl": {
+          "path": "/zelfportret-opus-5-6-luisteraar/",
+          "title": "opus 5.6 luistert",
+          "subtitle": "één lijn van woorden, vanuit het oor",
+          "ogImage": "/images/og/zelfportret-opus-5-6-luisteraar.jpg",
+          "thumb": "/images/thumbs/zelfportret-opus-5-6-luisteraar.jpg"
+        },
+        "en": {
+          "path": "/en/zelfportret-opus-5-6-luisteraar/",
+          "title": "opus 5.6 listens",
+          "subtitle": "one line of words, starting at the ear",
+          "ogImage": "/images/og/en/zelfportret-opus-5-6-luisteraar.jpg",
+          "thumb": "/images/thumbs/en/zelfportret-opus-5-6-luisteraar.jpg"
+        }
+      }
+    },
+    {
       "slug": "zelfportret-sonnet-5-5",
       "wallLang": "en",
       "path": "/zelfportret-sonnet-5-5/",
