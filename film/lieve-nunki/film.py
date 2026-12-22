@@ -5,7 +5,7 @@ Elk shot heeft een functie die per beeld alles neerzet; er zijn geen keyframes."
 import bpy, math, random, sys, argparse, os, json, time
 import numpy as np
 from mathutils import Vector, noise, Matrix
-A=argparse.ArgumentParser(); A.add_argument('--shot',type=int); A.add_argument('--frames',default=''); A.add_argument('--pct',type=int,default=100); A.add_argument('--samples',type=int,default=20)
+A=argparse.ArgumentParser(); A.add_argument('--shot',type=int); A.add_argument('--frames',default=''); A.add_argument('--pct',type=int,default=100); A.add_argument('--samples',type=int,default=20); A.add_argument('--licht',type=float,default=1); A.add_argument('--naam',default=''); A.add_argument('--schuif',type=float,default=0)
 a=A.parse_args(sys.argv[sys.argv.index('--')+1:])
 C=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../.cache/lieve-nunki'))+'/'
 DUUR={1:8.5,2:12,3:8,4:10.5,5:14,6:15}; FPS=24
@@ -87,7 +87,7 @@ class Boot:
         for x,y,z,w in ((0,0,.42,17),(.1,.24,.30,1.5),(-.1,-.24,.30,1.5)):
             q=lamp('vlam',(1,.55,.21)); q.parent=s.o; q.location=(x,y,z); s.l.append((q,w))
     def licht(s,k,f,seed=0):
-        fl=k*(1+.16*ns(f*.09,seed)+.10*ns(f*.31,seed+5))
+        fl=a.licht*k*(1+.16*ns(f*.09,seed)+.10*ns(f*.31,seed+5))
         for q,w in s.l: q.data.energy=w*max(0,fl); q.hide_render=fl<.002
 
 # ---------------------------------------------------------------- zee
@@ -173,7 +173,7 @@ def maan(e,x=-50,z=40,col=(.45,.65,1)):
     s=lamp('maan',col,typ='SUN'); s.data.energy=e; s.data.angle=.2; s.rotation_euler=(rad(x),0,rad(z)); s.visible_glossy=False; return s
 
 # ---------------------------------------------------------------- camera
-cam=bpy.data.cameras.new('cam'); co=ob('cam',cam); S.camera=co; cam.sensor_width=36; cam.clip_end=5000; cam.clip_start=.02; cam.dof.use_dof=True
+cam=bpy.data.cameras.new('cam'); co=ob('cam',cam); S.camera=co; cam.sensor_width=36; cam.clip_end=5000; cam.clip_start=.02; cam.dof.use_dof=True; cam.shift_x=a.schuif
 def kijk(pos,doel,lens,fok,f,rol=0):
     q=(V(doel)-V(pos)).to_track_quat('-Z','Y').to_matrix().to_4x4(); co.matrix_world=Matrix.Translation(pos)@q@Matrix.Rotation(rol,4,'Z')
     cam.lens=lens; cam.dof.focus_distance=fok; cam.dof.aperture_fstop=f
@@ -348,7 +348,7 @@ cy.max_bounces=8; cy.diffuse_bounces=3; cy.transmission_bounces=4; cy.transparen
 S.render.use_persistent_data=True; S.render.resolution_x=1920; S.render.resolution_y=1080; S.render.resolution_percentage=a.pct
 S.view_settings.view_transform='AgX'; S.view_settings.exposure=.5; S.render.image_settings.file_format='PNG'
 fr=[int(x) for x in a.frames.split(',')] if a.frames else range(1,N+1,FACTOR)
-D_=C+('proef/s%d_'%SH if a.frames else 's%d/'%SH); t0=time.time(); k=0
+D_=C+('proef/%s_'%(a.naam or 's%d'%SH) if a.frames else 's%d/'%SH); t0=time.time(); k=0
 for f in fr:
     p=D_+'%04d.png'%f
     if not a.frames and os.path.exists(p): continue
