@@ -1049,7 +1049,12 @@ const geluid = (function () {
     hoor() { return ac; },
     build, ijs, ruis, tone,
   };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); setOn(!on); if (on) api.aantik(2093); });
+  // een fout in het geluid mag het beeld nooit stilzetten
+  for (const naam of ['setOn', 'setDepth', 'kristal', 'zaad', 'aantik', 'warm', 'woord', 'druppel', 'land']) {
+    const f = api[naam];
+    api[naam] = (...args) => { try { f(...args); } catch (e) { console.warn('geluid:', e); } };
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); api.setOn(!on); if (on) api.aantik(2093); });
   label();
   return api;
 })();
@@ -1122,10 +1127,10 @@ function grow(dt) {
     s.start = sim.maxRing; s.steps = 0; s.extra = 0;
     if (s.kind === 'warm') { sim.melt(3, 2); sim.melt(2, 3); dirty = true; if (s.i === cur) geluid.warm(); }
   }
-  const voorbij = s.i < deepest || s.flush;
+  const voorbij = s.kind !== 'eigen' && (s.i < deepest || s.flush);
   const target = Math.min(CAP, s.start + Math.round(s.b * (voorbij ? 0.56 : 1)) + s.extra);
   if (sim.maxRing >= target || s.steps > 11000 || sim.maxRing >= CAP) { queue.shift(); return true; }
-  const p = (weather && s.i === 4 && cur === 4) ? weather : s.p;
+  const p = (weather && s.i === 4 && (cur === 4 || s.kind === 'eigen')) ? weather : s.p;
   const rate = voorbij ? 110 : 12;
   const n = Math.max(1, Math.round(rate * dt * 60));
   const t0 = performance.now(), lim = voorbij ? 11 : 7;
@@ -1604,7 +1609,8 @@ function bewaar() {
       visit.custom = { t, h };
       const s = queue[0];
       if (s && s.i === 4) s.extra = s.start === undefined ? 9 : Math.min(22, Math.max(s.extra, sim.maxRing - s.start - s.b + 9));
-      else if (sim && sim.maxRing < CAP - 6 && deepest === 4) queue.push({ i: 4, kind: 'eigen', b: 9, p: weather, start: sim.maxRing, steps: 0, extra: 0 });
+      else if (sim && sim.maxRing < CAP - 2 && !queue.some((q) => q.kind === 'eigen')) queue.push({ i: 4, kind: 'eigen', b: 9, p: weather });
+      else if (sim && sim.maxRing >= CAP - 2) uit.textContent += L(' · dit kristal is uitgegroeid', ' · this crystal is fully grown');
     }
   }
   function at(e) { const r = pad.getBoundingClientRect(); zet((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true); }
@@ -1840,9 +1846,10 @@ function positie() {
 }
 
 /* ------------------------------------------------------------------ de lus */
-let last = performance.now(), running = true, chimeT = 0, landed = false, lastK = -1;
+let last = performance.now(), running = true, chimeT = 0, landed = false, lastK = -1, lus = 0;
 function frame(now) {
   if (!running) return;
+  lus = requestAnimationFrame(frame); // eerst: een fout verderop mag het kristal niet stilzetten
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
   const t = now / 1000;
   const { k, pos } = positie();
@@ -1887,12 +1894,11 @@ function frame(now) {
   if (k >= 9) maakGalerij();
   if (k === 12 && !briefNu && sim && !queue.length) { schrijfBrief(); briefNu = true; }
   else if (k < 12) briefNu = false;
-  requestAnimationFrame(frame);
 }
 let warmAcc = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { running = false; const c = geluid.hoor(); if (c && geluid.on) c.suspend(); }
-  else if (!running) { running = true; last = performance.now(); const c = geluid.hoor(); if (c && geluid.on) c.resume(); requestAnimationFrame(frame); }
+  if (document.hidden) { running = false; cancelAnimationFrame(lus); const c = geluid.hoor(); if (c && geluid.on) c.suspend(); }
+  else if (!running) { running = true; last = performance.now(); const c = geluid.hoor(); if (c && geluid.on) c.resume(); lus = requestAnimationFrame(frame); }
 });
 let tekenStil = null;
 addEventListener('resize', () => { layout(); if (tekenStil) tekenStil(); });
@@ -1947,7 +1953,7 @@ if (FAST) {
   }
   addEventListener('pagehide', () => { try { sessionStorage.setItem('sneeuw:v1', JSON.stringify({ seed, dwell, visit })); } catch (e) {} });
   makeMini();
-  requestAnimationFrame(frame);
+  lus = requestAnimationFrame(frame);
 }
 })();
 </script>
