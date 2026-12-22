@@ -934,6 +934,7 @@ TOUCH_CFG = {
     "zelfportret-haiku-5-5": {"hand": "off"},
     "zelfportret-opus-5-6": {"hand": "press", "motion": True},
     "zelfportret-opus-5-6-luisteraar": {"hand": "move"},
+    "zelfportret-opus-5-6-neiging": {"hand": "off", "sound": False},
     "zelfportret-sonnet-5-6": {"hand": "off", "sound": False},
     "lieve-nunki": {"hand": "off", "sound": False},
 }
