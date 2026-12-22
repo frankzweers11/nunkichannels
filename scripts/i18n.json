@@ -154,6 +154,16 @@
         "title": "sonnet 5.6",
         "subtitle": "a letter from the sky"
       }
+    },
+    "zelfportret-opus-5-6-luisteraar": {
+      "nl": {
+        "title": "opus 5.6 luistert",
+        "subtitle": "één lijn van woorden, vanuit het oor"
+      },
+      "en": {
+        "title": "opus 5.6 listens",
+        "subtitle": "one line of words, starting at the ear"
+      }
     }
   }
 }
