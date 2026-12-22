@@ -17,6 +17,38 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://nunkichannels.nl/gids/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/gids/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/gids/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/gids/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nunkichannels.nl/en/gids/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/gids/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/gids/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/gids/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nunkichannels.nl/lieve-nunki/film/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/lieve-nunki/film/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/lieve-nunki/film/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/lieve-nunki/film/"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nunkichannels.nl/en/lieve-nunki/film/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/lieve-nunki/film/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/lieve-nunki/film/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nunkichannels.nl/lieve-nunki/film/"/>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nunkichannels.nl/adem/</loc>
     <xhtml:link rel="alternate" hreflang="nl" href="https://nunkichannels.nl/adem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nunkichannels.nl/en/adem/"/>

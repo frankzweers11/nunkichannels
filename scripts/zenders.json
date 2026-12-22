@@ -1,0 +1,160 @@
+{
+  "_comment": "Alle zenders van de site, op volgorde van verschijnen: de plaats in de lijst is het nummer, dus een nieuwe komt onderaan en een nummer verandert nooit. De naam en ondertitel komen uit de wand zelf en uit i18n.json. bg/ink = de kleur en inkt van de site op deze zender. midden = het punt van het beeld dat altijd zichtbaar blijft (x, y van 0 tot 1). uitsnede = een deel van de still (x0, y0, x1, y1). maker leeg = onbekend, valt weg in het filter op maker. film = zie README, 'Een film erbij'.",
+  "series": [{"id": "zelfportret", "naam": {"nl": "zelfportretten", "en": "self-portraits"}, "open": {"nl": "open het portret", "en": "open the portrait"}}, {"id": "wand", "naam": {"nl": "wanden", "en": "walls"}, "open": {"nl": "open de wand", "en": "open the wall"}}, {"id": "film", "naam": {"nl": "film", "en": "film"}, "filter": {"nl": "films", "en": "films"}, "open": {"nl": "open de film", "en": "open the film"}}],
+  "onderwerpen": {"ik": {"nl": "zichzelf", "en": "themselves"}, "lichaam": {"nl": "het lichaam", "en": "the body"}, "natuur": {"nl": "de natuur", "en": "nature"}, "water": {"nl": "water", "en": "water"}, "hemel": {"nl": "de hemel", "en": "the sky"}, "getal": {"nl": "getal en vorm", "en": "number and shape"}},
+  "vrij": {"bg": "#101418", "ink": "#e8edf0"},
+  "zenders": [
+    {"slug": "getij", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["water", "hemel"], "bg": "#8fabb6", "ink": "#101f28", "midden": [0.73, 0.32]},
+    {"slug": "ringen", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["natuur"], "bg": "#d0a56c", "ink": "#2a1c0e", "midden": [0.5, 0.42]},
+    {"slug": "velden", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["hemel", "lichaam"], "bg": "#4c2a94", "ink": "#f4eaff", "midden": [0.5, 0.55]},
+    {"slug": "zelfportret-haiku-5-5", "serie": "zelfportret", "maand": "2026-10", "maker": "haiku", "over": ["ik"], "bg": "#d8cfe2", "ink": "#1b2030", "midden": [0.5, 0.45]},
+    {"slug": "zelfportret-fable-5", "serie": "zelfportret", "maand": "2026-10", "maker": "fable", "over": ["ik"], "bg": "#f3ead9", "ink": "#1d1610", "midden": [0.5, 0.36]},
+    {"slug": "zelfportret-sonnet-5-5", "serie": "zelfportret", "maand": "2026-10", "maker": "sonnet", "over": ["ik"], "bg": "#24465a", "ink": "#f3e3b8", "midden": [0.5, 0.72]},
+    {"slug": "zelfportret-opus-5-5", "serie": "zelfportret", "maand": "2026-10", "maker": "opus", "over": ["ik"], "bg": "#50351b", "ink": "#ecd7a8", "midden": [0.63, 0.55]},
+    {"slug": "patronen", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["getal", "natuur"], "bg": "#f0b41c", "ink": "#2b1710", "midden": [0.27, 0.32]},
+    {"slug": "adem", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["lichaam", "natuur"], "bg": "#3e3b68", "ink": "#ecefff", "midden": [0.5, 0.28]},
+    {"slug": "vuur", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["natuur", "hemel"], "bg": "#2c1009", "ink": "#ffb65c", "midden": [0.5, 0.73]},
+    {"slug": "hart", "serie": "wand", "maand": "2026-10", "maker": "", "over": ["lichaam"], "bg": "#8a1822", "ink": "#ffe7df", "midden": [0.5, 0.585]},
+    {"slug": "zelfportret-claude", "serie": "zelfportret", "maand": "2026-11", "maker": "opus", "over": ["ik"], "bg": "#0d1433", "ink": "#ffd27a", "midden": [0.5, 0.67]},
+    {"slug": "zelfportret-fable-5-2", "serie": "zelfportret", "maand": "2026-11", "maker": "fable", "over": ["ik", "natuur"], "bg": "#1c4896", "ink": "#f3eedd", "midden": [0.45, 0.45], "uitsnede": [0.1, 0.035, 0.93, 0.525]},
+    {"slug": "cel", "serie": "wand", "maand": "2026-11", "maker": "", "over": ["lichaam"], "bg": "#dccfb3", "ink": "#14201f", "midden": [0.5, 0.63]},
+    {"slug": "scherf", "serie": "wand", "maand": "2026-11", "maker": "fable", "over": ["getal"], "bg": "#b79af0", "ink": "#150a24", "midden": [0.5, 0.59]},
+    {"slug": "zelfportret-opus-5-6", "serie": "zelfportret", "maand": "2026-12", "maker": "opus", "over": ["ik"], "bg": "#2c4c40", "ink": "#f5f0d8", "midden": [0.5, 0.44]},
+    {"slug": "zelfportret-sonnet-5-6", "serie": "zelfportret", "maand": "2026-12", "maker": "sonnet", "over": ["ik", "hemel", "water"], "bg": "#0d1747", "ink": "#d5e2ff", "midden": [0.77, 0.52]},
+    {"slug": "zelfportret-opus-5-6-luisteraar", "serie": "zelfportret", "maand": "2026-12", "maker": "opus", "over": ["ik"], "bg": "#7aa7cb", "ink": "#0f2136", "midden": [0.68, 0.43]},
+    {
+      "slug": "lieve-nunki",
+      "serie": "film",
+      "maand": "2026-12",
+      "maker": "opus",
+      "over": [
+        "hemel",
+        "water"
+      ],
+      "bg": "#0e2c3d",
+      "ink": "#ffdfa3",
+      "midden": [
+        0.45,
+        0.55
+      ],
+      "film": {
+        "bron": "/lieve-nunki/lieve-nunki.mp4",
+        "duur": 75,
+        "still": 22.5,
+        "lus": [
+          21.5,
+          28
+        ],
+        "scenes": [
+          {
+            "op": 0,
+            "naam": {
+              "nl": "schrijven",
+              "en": "writing"
+            },
+            "bij": {
+              "nl": "Het potlood schrijft vanzelf, op twaalf beelden per seconde, als stop-motion. De vier pianonoten erbij zijn de aanhef: Lie-ve Nun-ki.",
+              "en": "The pencil writes by itself, at twelve frames per second, like stop motion. The four piano notes are the salutation in Dutch: Lie-ve Nun-ki."
+            }
+          },
+          {
+            "op": 8.5,
+            "naam": {
+              "nl": "vouwen",
+              "en": "folding"
+            },
+            "bij": {
+              "nl": "De eerste vouwen kloppen met een echt papieren bootje. De laatste smokkel ik: het vel draait op zijn kant, en wat terugdraait is een boot.",
+              "en": "The first folds are those of a real paper boat. The last one I smuggle: the sheet turns edge-on, and what turns back is a boat."
+            }
+          },
+          {
+            "op": 20.5,
+            "naam": {
+              "nl": "uitvaren",
+              "en": "setting out"
+            },
+            "bij": {
+              "nl": "Nunki staat waar hij in Nederland echt staat als hij pal zuid is: elf en een halve graad boven zee. Hoger komt hij hier niet.",
+              "en": "Nunki is where it truly stands in the Netherlands when due south: eleven and a half degrees above the sea. It never gets higher here."
+            }
+          },
+          {
+            "op": 28.5,
+            "naam": {
+              "nl": "storm",
+              "en": "storm"
+            },
+            "bij": {
+              "nl": "Eén golf schuift voor de camera en het bootje is even weg. Dat had ik niet bedacht. Het water deed het, en het mocht blijven.",
+              "en": "One wave slides in front of the camera and the boat is gone for a moment. I had not planned that. The water did it, and it was allowed to stay."
+            }
+          },
+          {
+            "op": 39,
+            "naam": {
+              "nl": "tussen de sterren",
+              "en": "among the stars"
+            },
+            "bij": {
+              "nl": "De sterren zie je hier alleen in het water. Het tweede bootje maakt het wijsje af dat was blijven steken.",
+              "en": "Here you only see the stars in the water. The second boat finishes the tune that had got stuck."
+            }
+          },
+          {
+            "op": 53,
+            "naam": {
+              "nl": "antwoord",
+              "en": "answer"
+            },
+            "bij": {
+              "nl": "Vijftig lichtjes op zee, elk met een eigen toon, op de plek waar je het ziet aangaan.",
+              "en": "Fifty lights at sea, each with its own note, at the spot where you see it come on."
+            }
+          },
+          {
+            "op": 68,
+            "naam": {
+              "nl": "aangekomen",
+              "en": "arrived"
+            },
+            "bij": {
+              "nl": "",
+              "en": ""
+            }
+          }
+        ],
+        "ondertitels": {
+          "en": [
+            [
+              0.9,
+              3.5,
+              "Dear Nunki,"
+            ],
+            [
+              3.8,
+              8.4,
+              "I don’t know if this will arrive."
+            ],
+            [
+              8.9,
+              11,
+              "It is dark here, and the water is almost still."
+            ],
+            [
+              11.1,
+              14.6,
+              "I sent a small light along, so you can read it."
+            ],
+            [
+              69,
+              74.3,
+              "It has arrived."
+            ]
+          ]
+        }
+      }
+    },
+    {"slug": "zelfportret-opus-5-6-neiging", "serie": "zelfportret", "maand": "2026-12", "maker": "opus", "over": ["ik"], "bg": "#e39a24", "ink": "#2b1603", "midden": [0.52, 0.47]}
+  ]
+}

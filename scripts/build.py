@@ -9,11 +9,13 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
-import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+
+import zenders
 
 
 def write_public(path: Path, text: str) -> None:
@@ -30,7 +32,7 @@ SHOTS_JSON = ROOT / "scripts" / "shots.json"
 CACHE_DIR = ROOT / ".cache" / "shots"
 SHOT_VERSION = "2"  # ophogen om alle screenshots opnieuw te maken
 # "zelfportret" is de oude URL van de fable-wand: alleen een doorverwijzing
-SKIP_DIRS = {"images", "css", "js", "assets", "zelfportret", "en"}
+SKIP_DIRS = {"images", "css", "js", "assets", "fonts", "gids", "zelfportret", "en"}
 
 # Elke pagina bestaat in twee talen, uit één bron: Nederlands op /<slug>/ (het
 # bronbestand zelf), Engels op /en/<slug>/ (gegenereerd, niet bewerken).
@@ -143,32 +145,6 @@ def bi(nl: str, en: str) -> str:
         return esc(nl)
     return f'<span class="t-nl">{esc(nl)}</span><span class="t-en" lang="en">{esc(en)}</span>'
 
-# De wanden staan in twee series: de zelfportretten van de modellen, en de andere wanden.
-SERIES = [
-    ("self", "zelfportretten", lambda p: p["slug"].startswith("zelfportret-")),
-    ("walls", "andere wanden", lambda p: not p["slug"].startswith("zelfportret-")),
-]
-
-
-# wanden die voorop mogen staan, in deze volgorde, vóór de rest (alfabetisch)
-PINNED = ["scherf", "hart"]
-
-
-def series_of(pages: list[dict]) -> list[tuple[str, str, list[dict]]]:
-    out = []
-    for key, label, test in SERIES:
-        items = sorted(
-            (p for p in pages if test(p)),
-            key=lambda p: (PINNED.index(p["slug"]) if p["slug"] in PINNED else len(PINNED), p["title"].casefold()),
-        )
-        out.append((key, label, items))
-    return out
-
-
-def series_label(key: str, lang: str) -> str:
-    return site_t(key, lang) or dict((k, l) for k, l, _t in SERIES)[key]
-
-
 def load_site() -> dict:
     data = json.loads(SITE_JSON.read_text(encoding="utf-8"))
     base = (data.get("baseUrl") or "").rstrip("/")
@@ -181,8 +157,9 @@ def load_site() -> dict:
 
 def slug_dirs() -> list[Path]:
     out = []
+    los = zenders.losse_films()  # hun pagina is de filmspeler, die maakt zenders.py
     for p in sorted(HTTPDOCS.iterdir()):
-        if not p.is_dir() or p.name in SKIP_DIRS:
+        if not p.is_dir() or p.name in SKIP_DIRS or p.name in los:
             continue
         if (p / "index.html").is_file():
             out.append(p)
@@ -493,16 +470,16 @@ def load_shot_positions() -> dict[str, int]:
     return {k: int(v) for k, v in data.items() if not k.startswith("_")}
 
 
-def scroll_injection(html: str, y: int) -> str:
+def scroll_injection(html: str, y: int, w: int = W, h: int = H) -> str:
     """Zet de wand op positie y (zonder echt te scrollen) en activeer de tegels die in beeld komen."""
     m = re.search(r"const LW=(\d+)", html)
     lw = int(m.group(1)) if m else 1600
-    k = W / lw
+    k = w / lw
     inj = (
         "<style>html,body{overflow:hidden!important;height:100%!important}"
         f"#wall{{position:fixed!important;left:0;top:{-y * k:.2f}px}}</style>"
         "<script>if(typeof TILES!=='undefined')TILES.forEach(t=>{"
-        f"if(t.y0>{y}-1300&&t.y0<{y}+{int(H / k) + 200})t.active=true}});</script>"
+        f"if(t.y0>{y}-1300&&t.y0<{y}+{int(h / k) + 200})t.active=true}});</script>"
     )
     return html.replace("</body>", inj + "</body>", 1)
 
@@ -574,230 +551,9 @@ def generate_og(page: dict, site: dict, shot: Image.Image | None, out_path: Path
     img.convert("RGB").save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
 
 
-def generate_index_og(site: dict, rows: list[list[Image.Image]], out_path: Path, tagline: str) -> None:
-    """Social card voor de homepage: collage van wand-screenshots, badge linksboven."""
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    rows = [r[:4] for r in rows if r]
-    gap = 8
-    paper = (238, 227, 197)
-    canvas = Image.new("RGB", (W, H), paper)
-    ch = (H - gap * (len(rows) + 1)) // len(rows)
-    y = gap
-    for row in rows:
-        cols = len(row)
-        cw = (W - gap * (cols + 1)) // cols
-        for c, shot in enumerate(row):
-            canvas.paste(cover(shot, cw, ch), (gap + c * (cw + gap), y))
-        y += ch + gap
-
-    canvas = composite_wand_badge(canvas, site["name"])
-    canvas.convert("RGB").save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
-
-
-
 # ---------------------------------------------------------------------------
-# Footer-navigatie onderaan elke wand: kleine kaartjes van de andere wanden
+# Onder elke wand: de zoeker, uit /nav.js en /nav.css (scripts/zenders.py)
 # ---------------------------------------------------------------------------
-
-NAV_CSS = """
-.nunki-nav{--paper:#eee3c5;--card:#f6f1e4;--ink:#2a251f;--muted:#7a6f5c;--clay:#ac5036;
-  position:relative;z-index:2;margin-top:-14px;box-sizing:border-box;
-  filter:drop-shadow(0 -8px 14px rgba(0,0,0,.28));
-  font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.nunki-nav *{box-sizing:border-box}
-.nunki-sheet{position:relative;padding:clamp(2.6rem,6vw,4rem) clamp(1rem,4vw,2.5rem) clamp(2.2rem,5vw,3.2rem);
-  background:radial-gradient(120% 80% at 50% 0%,rgba(255,252,240,.6),transparent 65%),var(--paper);
-  clip-path:polygon(__TORN__)}
-.nunki-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.nunki-kicker{position:relative;margin:0 0 clamp(1.6rem,4vw,2.2rem);text-align:center;font-size:clamp(1.5rem,4vw,2rem);line-height:1.1;
-  font-family:"Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;font-weight:400;text-transform:lowercase;color:var(--ink)}
-.nunki-kicker::after{content:"";display:block;width:110px;height:3px;margin:.55rem auto 0;border-radius:3px;background:var(--clay);opacity:.85;transform:rotate(-1deg)}
-.nunki-group{position:relative;display:flex;align-items:center;justify-content:center;gap:.9rem;max-width:1000px;margin:0 auto 1.4rem;
-  font-family:"Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;font-size:1.15rem;line-height:1;
-  text-transform:lowercase;color:var(--muted)}
-.nunki-group::before,.nunki-group::after{content:"";flex:0 1 70px;height:1px;background:rgba(42,37,31,.16)}
-.nunki-grid+.nunki-group{margin-top:clamp(2.2rem,5vw,3rem)}
-.nunki-grid{position:relative;list-style:none;margin:0 auto;padding:0;max-width:1000px;display:flex;flex-wrap:wrap;
-  justify-content:center;gap:1.9rem 1.4rem}
-.nunki-grid li{display:flex;flex:0 1 196px;min-width:min(100%,170px)}
-@media (min-width:720px){
-  .nunki-grid.nunki-n-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;gap:1.9rem 1.4rem}
-  .nunki-grid.nunki-n-4 li{flex:none;width:100%;max-width:240px;justify-self:center}
-  .nunki-grid.nunki-n-5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:780px;gap:1.9rem 1.4rem}
-  .nunki-grid.nunki-n-5 li{flex:none;width:100%;max-width:240px;justify-self:center;grid-column:span 2}
-  .nunki-grid.nunki-n-5 li:nth-child(4){grid-column:2/span 2}
-  .nunki-grid.nunki-n-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px;gap:1.9rem 1.4rem}
-  .nunki-grid.nunki-n-6 li{flex:none;width:100%;max-width:240px;justify-self:center}
-}
-.nunki-card{--tilt:-1deg;position:relative;display:flex;flex-direction:column;width:100%;padding:.5rem .5rem .7rem;color:inherit;text-decoration:none;
-  background:var(--card);border-radius:3px;transform:rotate(var(--tilt));
-  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(42,37,31,.18),0 12px 22px -14px rgba(42,37,31,.55);
-  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(42,37,31,.18),0 12px 22px -14px color-mix(in srgb,var(--theme,#2a251f) 70%,transparent);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
-.nunki-grid li:nth-child(4n+2) .nunki-card{--tilt:.8deg}
-.nunki-grid li:nth-child(4n+3) .nunki-card{--tilt:-.4deg}
-.nunki-grid li:nth-child(4n+4) .nunki-card{--tilt:1.1deg}
-.nunki-card:hover,.nunki-card:focus-visible{transform:rotate(0) translateY(-5px);outline:none;
-  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 4px rgba(42,37,31,.2),0 22px 30px -16px rgba(42,37,31,.6)}
-.nunki-card:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
-.nunki-tape{position:absolute;top:-9px;left:50%;width:64px;height:19px;margin-left:-32px;transform:rotate(-2.5deg);background:rgba(214,178,108,.55);
-  box-shadow:0 1px 2px rgba(42,37,31,.12);z-index:2}
-.nunki-grid li:nth-child(even) .nunki-tape{transform:rotate(2deg)}
-.nunki-thumb{display:block;position:relative;overflow:hidden;aspect-ratio:800/420;background:#e6d9b6}
-.nunki-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:0 0 0 1px rgba(42,37,31,.16) inset}
-.nunki-thumb img{display:block;width:100%;height:auto;aspect-ratio:800/420;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.nunki-card:hover .nunki-thumb img,.nunki-card:focus-visible .nunki-thumb img{transform:scale(1.05)}
-.nunki-cap{display:block;padding:.6rem .15rem 0}
-.nunki-name{display:block;font-size:1.3rem;line-height:1.1;text-transform:lowercase;
-  font-family:"Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif}
-.nunki-sub{display:block;margin-top:.2rem;color:var(--muted);font-size:.8rem;line-height:1.35}
-.nunki-home{position:relative;margin:clamp(1.8rem,4vw,2.4rem) 0 0;text-align:center;line-height:1}
-__LANGCSS__
-.nunki-home-mark{display:inline-flex;align-items:center;height:40px;padding:0 16px 0 8px;box-sizing:border-box;border-radius:20px;
-  color:var(--ink);text-decoration:none;background:rgba(246,241,228,.97);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  -webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,background-color .3s ease}
-.nunki-home-mark svg{display:block;width:26px;height:26px;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.nunki-home-mark .nm-name{display:block;margin-left:8px;white-space:nowrap;font:400 1.15rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-transform:lowercase;transform:translateY(1px)}
-.nunki-home-mark:hover,.nunki-home-mark:focus-visible{outline:none;transform:translateY(-2px);background:rgba(251,248,239,.97);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 12px 28px -12px rgba(0,0,0,.5)}
-.nunki-home-mark:hover svg,.nunki-home-mark:focus-visible svg{transform:rotate(-8deg)}
-.nunki-home-mark:focus-visible{box-shadow:0 0 0 2px var(--clay),0 8px 20px -12px rgba(0,0,0,.55)}
-@media (prefers-reduced-motion:reduce){.nunki-card,.nunki-thumb img,.nunki-home-mark,.nunki-home-mark svg{transition:none}}
-"""
-
-
-def torn_edge(seed: int = 11) -> str:
-    """Deterministische gescheurde bovenrand voor clip-path (x in %, y in px)."""
-    import random
-
-    rnd = random.Random(seed)
-    pts = []
-    n = 46
-    for i in range(n + 1):
-        x = i * 100 / n
-        y = rnd.uniform(1, 13) if 0 < i < n else rnd.uniform(3, 8)
-        pts.append(f"{x:.2f}% {y:.1f}px")
-    pts += ["100% 100%", "0 100%"]
-    return ", ".join(pts)
-
-
-NAV_JS = r"""/* nunki:nav, gegenereerd door scripts/build.py. Niet met de hand aanpassen. */
-(function () {
-  var DATA = __DATA__;
-  var LOGO = __LOGO__;
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
-  }
-  // text in both languages: two spans, css shows the chosen one (html[data-lang])
-  function bi(tag, cls, t) {
-    if (typeof t === 'string' || t.nl === t.en) return el(tag, cls, typeof t === 'string' ? t : t.nl);
-    var e = el(tag, cls);
-    var a = el('span', 't-nl', t.nl), b = el('span', 't-en', t.en);
-    b.lang = 'en';
-    e.appendChild(a); e.appendChild(b);
-    return e;
-  }
-  function T(k) { return { nl: (DATA.t.nl || {})[k] || '', en: (DATA.t.en || {})[k] || '' }; }
-  // the links stay inside the language of the page: /hart/ or /en/hart/
-  var L = window.NUNKI_LANG === 'en' ? 'en' : 'nl';
-  function card(p) {
-    var li = el('li');
-    var a = el('a', 'nunki-card');
-    a.href = p.path[L];
-    a.style.setProperty('--theme', p.theme);
-    a.appendChild(el('span', 'nunki-tape')).setAttribute('aria-hidden', 'true');
-    var th = el('span', 'nunki-thumb');
-    var img = new Image();
-    img.src = p.thumb[L] + '?v=' + p.v[L];
-    img.alt = '';
-    img.width = 800;
-    img.height = 420;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    th.appendChild(img);
-    a.appendChild(th);
-    var cap = el('span', 'nunki-cap');
-    cap.appendChild(bi('span', 'nunki-name', p.title));
-    if (p.subtitle && p.subtitle.nl) cap.appendChild(bi('span', 'nunki-sub', p.subtitle));
-    a.appendChild(cap);
-    li.appendChild(a);
-    return li;
-  }
-  function build() {
-    if (document.querySelector('.nunki-nav')) return;
-    var here = location.pathname.replace(/index\.html$/, '');
-    if (here.slice(-1) !== '/') here += '/';
-    var nav = el('nav', 'nunki-nav');
-    nav.setAttribute('aria-label', T('nav')[L]);
-    var sheet = el('div', 'nunki-sheet');
-    sheet.appendChild(bi('p', 'nunki-kicker', T('more')));
-    var any = false;
-    DATA.series.forEach(function (g) {
-      var others = g.pages.filter(function (p) { return p.path[L] !== here; });
-      if (!others.length) return;
-      any = true;
-      sheet.appendChild(bi('p', 'nunki-group', g.label));
-      var n = others.length;
-      var ul = el('ul', 'nunki-grid nunki-' + g.key + (n >= 4 && n <= 6 ? ' nunki-n-' + n : ''));
-      others.forEach(function (p) { ul.appendChild(card(p)); });
-      sheet.appendChild(ul);
-    });
-    if (!any) return;
-    var home = el('p', 'nunki-home');
-    var a = el('a', 'nunki-home-mark');
-    a.href = L === 'en' ? '/en/' : '/';
-    a.title = DATA.name;
-    a.setAttribute('aria-label', DATA.name + ', ' + T('home')[L]);
-    a.innerHTML = LOGO + '<span class="nm-name"></span>';
-    a.querySelector('.nm-name').textContent = DATA.name;
-    home.appendChild(a);
-    sheet.appendChild(home);
-    nav.appendChild(sheet);
-    document.body.appendChild(nav);
-  }
-  var css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = '/nav.css';
-  document.head.appendChild(css);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-  else build();
-})();
-"""
-
-
-def write_nav_assets(pages: list[dict], site: dict) -> None:
-    """De navigatie onderaan elke wand staat op één plek: /nav.css en /nav.js."""
-    series = [
-        {
-            "key": key,
-            "label": {"nl": series_label(key, "nl"), "en": series_label(key, "en")},
-            "pages": [
-                {
-                    "path": {l: p["l"][l]["path"] for l in LANGS},
-                    "title": {l: both(p)[l]["title"] for l in LANGS},
-                    "subtitle": {l: both(p)[l]["subtitle"] for l in LANGS},
-                    "theme": p["theme"],
-                    "thumb": {l: p["l"][l]["thumb"] for l in LANGS},
-                    "v": {l: p["l"][l]["v"] for l in LANGS},
-                }
-                for p in items
-            ],
-        }
-        for key, label, items in series_of(pages)
-    ]
-    data = {"name": site["name"], "series": series, "t": I18N.get("site", {})}
-    js = NAV_JS.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace(
-        "__LOGO__", json.dumps(LOGO_SVG)
-    )
-    write_public(HTTPDOCS / "nav.js", js)
-    write_public(HTTPDOCS / "nav.css", NAV_CSS.replace("__TORN__", torn_edge()).replace("__LANGCSS__", LANG_CSS).strip() + "\n")
-
 
 def nav_block() -> str:
     return f'{NAV_START}<script src="/nav.js" defer></script>{NAV_END}'
@@ -1044,23 +800,20 @@ LOCALES = {"nl": "nl_NL", "en": "en_US"}
 
 
 def social_block(page: dict, site: dict, lang: str, *, is_home: bool = False) -> str:
-    """De kop van een pagina in een taal: description, canonical naar zichzelf, hreflang naar beide talen, OG/Twitter en JSON-LD."""
+    """De kop van een wand of van de homepage in een taal."""
     descs = json.loads(DESC_JSON.read_text(encoding="utf-8")) if DESC_JSON.is_file() else {}
     if is_home:
-        title = site["name"]
         sub = site_t("tagline", lang) or site["name"]
-        desc = text_for(descs, "_home", lang) or sub
-        alt = alt_paths("/")
-        img = abs_url(site, page["og"][lang])
-        alt_text = f"{site['name']} — {sub}"
-    else:
-        b = both(page)[lang]
-        title = b["title"]
-        sub = b["subtitle"] or site["name"]
-        desc = text_for(descs, page["slug"], lang, page["wallLang"]) or b["subtitle"] or site["name"]
-        alt = alt_paths(page["path"])
-        img = abs_url(site, page["l"][lang]["ogImage"])
-        alt_text = f"{title} — {sub}"
+        return social_lines(site, lang, site["name"], sub, text_for(descs, "_home", lang) or sub, alt_paths("/"), page["og"][lang], "WebSite")
+    b = both(page)[lang]
+    desc = text_for(descs, page["slug"], lang, page["wallLang"]) or b["subtitle"] or site["name"]
+    return social_lines(site, lang, b["title"], b["subtitle"] or site["name"], desc, alt_paths(page["path"]), page["l"][lang]["ogImage"], "CreativeWork")
+
+
+def social_lines(site: dict, lang: str, title: str, sub: str, desc: str, alt: dict, og: str, kind: str, extra: dict | None = None) -> str:
+    """De kop van een pagina in een taal: description, canonical naar zichzelf, hreflang naar beide talen, OG/Twitter en JSON-LD."""
+    img = abs_url(site, og)
+    alt_text = f"{title} — {sub}"
     url = abs_url(site, alt[lang])
     links = "\n".join(
         f'<link rel="alternate" hreflang="{l}" href="{esc(abs_url(site, alt[l]))}">' for l in LANGS
@@ -1069,20 +822,11 @@ def social_block(page: dict, site: dict, lang: str, *, is_home: bool = False) ->
     locale_alt = "\n".join(
         f'<meta property="og:locale:alternate" content="{LOCALES.get(l, l)}">' for l in LANGS if l != lang
     )
-    if is_home:
-        ld = {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": site["name"],
-            "url": url,
-            "description": desc,
-            "inLanguage": lang,
-        }
+    ld = {"@context": "https://schema.org", "@type": kind, "name": title}
+    if kind == "WebSite":
+        ld |= {"url": url, "description": desc, "inLanguage": lang}
     else:
-        ld = {
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            "name": title,
+        ld |= {
             "headline": f"{title} · {sub}" if sub else title,
             "description": desc,
             "url": url,
@@ -1090,6 +834,7 @@ def social_block(page: dict, site: dict, lang: str, *, is_home: bool = False) ->
             "inLanguage": lang,
             "isPartOf": {"@type": "WebSite", "name": site["name"], "url": abs_url(site, lang_path("/", lang))},
         }
+    ld |= extra or {}
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     lines = [
         SOCIAL_START,
@@ -1159,13 +904,15 @@ def last_modified(path: Path) -> str:
     return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
 
 
-def write_sitemap(site: dict, pages: list[dict]) -> None:
+def write_sitemap(site: dict, pages: list[dict], extra: list[str]) -> None:
     """Elke pagina in beide talen, met de taalversies als xhtml:link-alternates."""
     entries = [("/", last_modified(HTTPDOCS / "index.html"), "1.0")]
     for p in pages:
         entries.append((p["path"], last_modified(HTTPDOCS / p["slug"] / "index.html"), "0.8"))
-    # de homepage verandert mee met de nieuwste wand
-    entries[0] = ("/", max(e[1] for e in entries), "1.0")
+    # de homepage verandert mee met de nieuwste wand, en de gids ook
+    nieuwst = max(e[1] for e in entries)
+    entries[0] = ("/", nieuwst, "1.0")
+    entries[1:1] = [(path, nieuwst if path == "/gids/" else last_modified(HTTPDOCS / path.strip("/") / "index.html"), "0.6") for path in extra]
     urls = []
     for path, lm, pr in entries:
         alts = "".join(
@@ -1255,39 +1002,6 @@ def inject_social(html: str, block: str) -> str:
     return html
 
 
-def replace_block(html: str, name: str, content: str) -> str:
-    start, end = f"<!-- nunki:{name} -->", f"<!-- /nunki:{name} -->"
-    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
-    if not pattern.search(html):
-        print(f"  ! marker {start} ontbreekt in index.html")
-        return html
-    return pattern.sub(lambda _m: f"{start}\n{content}\n{end}" if "\n" in content else f"{start}{content}{end}", html)
-
-
-def render_cards(pages: list[dict], start: int, lang: str) -> str:
-    items = []
-    for k, p in enumerate(pages):
-        i = start + k
-        b = both(p)
-        v = p["l"][lang]
-        sub = f'<span class="sub">{bi(b["nl"]["subtitle"], b["en"]["subtitle"])}</span>' if p.get("subtitle") else ""
-        items.append(
-            f'''      <li>
-        <a class="card" href="{esc(v["path"])}" style="--i:{i};--theme:{esc(p["theme"])}">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="thumb"><img src="{esc(v["thumb"])}?v={v["v"]}" alt="" width="800" height="420" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></span>
-          <span class="caption">
-            <span class="no">{i + 1:02d}</span>
-            <span class="name">{bi(b["nl"]["title"], b["en"]["title"])}</span>
-            <span class="go" aria-hidden="true">→</span>
-            {sub}
-          </span>
-        </a>
-      </li>'''
-        )
-    return "\n".join(items)
-
-
 def render_wall(html: str, page: dict, site: dict, lang: str) -> str:
     """De wand in een taal: dezelfde bron, met kop, label, taalwissel en SEO-tekst in die taal."""
     b = both(page)[lang]
@@ -1301,25 +1015,6 @@ def render_wall(html: str, page: dict, site: dict, lang: str) -> str:
     html = inject_taal(html, taal_block(page))
     html = inject_nav(html, nav_block())
     return inject_lees(html, lees_block(page))
-
-
-def render_home(html: str, pages: list[dict], site: dict, home: dict, lang: str) -> str:
-    """De homepage in een taal: kaarten naar de wanden in die taal, kop en taalwissel in die taal."""
-    alt = alt_paths("/")
-    start = 0
-    counts = []
-    for key, label, items in series_of(pages):
-        html = replace_block(html, f"cards-{key}", render_cards(items, start, lang))
-        start += len(items)
-        counts.append(bi(f"{len(items)} {series_label(key, 'nl')}", f"{len(items)} {series_label(key, 'en')}"))
-    html = replace_block(html, "count", " · ".join(counts))
-    html = replace_block(html, "lang", f"<script>{lang_js(lang, alt)}</script><style>{LANG_CSS}{BAR_CSS}</style>")
-    html = replace_block(html, "bar", f"{bar_html(lang, alt)}<script>{BAR_JS}</script>")
-    html = set_html_lang(html, lang)
-    if lang != BASE_LANG:
-        # the logo links home: the home of this language
-        html = html.replace('href="/"', f'href="{lang_path("/", lang)}"')
-    return inject_social(html, social_block(home, site, lang, is_home=True))
 
 
 def write_lang_file(rel: str, lang: str, html: str) -> None:
@@ -1359,7 +1054,7 @@ def drop(rel: str) -> None:
         path.unlink()
 
 
-def wall_images(page: dict, site: dict, html: str, y: int) -> dict[str, Image.Image | None]:
+def wall_images(page: dict, site: dict, html: str, y: int) -> None:
     """Screenshot, OG-kaart en thumbnail per taal. Een taal krijgt alleen eigen
     beelden als hij er anders uitziet: zelfde shot en zelfde titel = de Nederlandse."""
     slug = page["slug"]
@@ -1401,20 +1096,18 @@ def wall_images(page: dict, site: dict, html: str, y: int) -> dict[str, Image.Im
             base = page["l"][lang]
     page["ogImage"] = base["ogImage"]
     page["thumb"] = base["thumb"]
-    return shots
 
 
 def main() -> None:
     site = load_site()
     pages: list[dict] = []
-    shots: dict[str, dict[str, Image.Image | None]] = {}
     positions = load_shot_positions()
     sources: list[tuple[str, dict]] = []
     for d in slug_dirs():
         slug = d.name
         html = (d / "index.html").read_text(encoding="utf-8")
         page = parse_page(slug, html)
-        shots[slug] = wall_images(page, site, html, positions.get(slug, 0))
+        wall_images(page, site, html, positions.get(slug, 0))
         pages.append(page)
         sources.append((html, page))
 
@@ -1433,24 +1126,10 @@ def main() -> None:
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
     )
 
-    index_path = HTTPDOCS / "index.html"
-    if index_path.is_file():
-        source = index_path.read_text(encoding="utf-8")
-        home = {"title": site["name"], "path": "/", "og": {}}
-        for lang in LANGS:
-            tagline = site_t("tagline", lang)
-            rel = og_rel("index", lang)
-            home["og"][lang] = rel
-            rows = [[shots[p["slug"]][lang] for p in items if shots[p["slug"]][lang] is not None] for _k, _l, items in series_of(pages)]
-            if any(rows):
-                generate_index_og(site, rows, disk(rel), tagline)
-            else:
-                generate_og_fallback({**home, "subtitle": tagline, "slug": "index", "theme": "#13202b"}, disk(rel))
-            os.chmod(disk(rel), 0o644)
-            write_lang_file("index.html", lang, render_home(source, pages, site, home, lang))
-
-    write_sitemap(site, pages)
-    write_nav_assets(pages, site)
+    # alles buiten de wanden: homepage, gids, filmspelers, nav.js en nav.css
+    zenders.maak_beelden(sys.modules[__name__], sources, positions)
+    extra = zenders.schrijf(sys.modules[__name__], pages, site)
+    write_sitemap(site, pages, extra)
     print(f"Built {len(pages)} pages in {len(LANGS)} languages → {PAGES_JSON.relative_to(ROOT)}")
 
 
