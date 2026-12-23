@@ -1,0 +1,140 @@
+{
+ "adem": {
+  "sleutel": "82fd17f73c",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "cel": {
+  "sleutel": "0f2c16c061",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "getij": {
+  "sleutel": "d9cb72eb5b",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "hart": {
+  "sleutel": "e261ddc715",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "lieve-nunki": {
+  "sleutel": "73ca2374b5",
+  "talen": [
+   "nl"
+  ]
+ },
+ "patronen": {
+  "sleutel": "2d257e1572",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "ringen": {
+  "sleutel": "1ec85004f4",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "scherf": {
+  "sleutel": "e0d01de575",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "velden": {
+  "sleutel": "604929daef",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "vuur": {
+  "sleutel": "c87900d192",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-claude": {
+  "sleutel": "35d59e9df3",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-fable-5": {
+  "sleutel": "bdd0974591",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-fable-5-2": {
+  "sleutel": "987d1d1ce6",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-haiku-5-5": {
+  "sleutel": "79e00c646d",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-opus-5-5": {
+  "sleutel": "ea8e831abc",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-opus-5-6": {
+  "sleutel": "0d912bbaa5",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-opus-5-6-luisteraar": {
+  "sleutel": "a929d3daef",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-opus-5-6-neiging": {
+  "sleutel": "7db0645494",
+  "talen": [
+   "nl"
+  ]
+ },
+ "zelfportret-sonnet-5-5": {
+  "sleutel": "208ac938c0",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ },
+ "zelfportret-sonnet-5-6": {
+  "sleutel": "2d38f377d4",
+  "talen": [
+   "nl",
+   "en"
+  ]
+ }
+}
