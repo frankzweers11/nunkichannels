@@ -87,7 +87,7 @@ const delen = {
   },
   // het geluid loopt mee met het beeld, op elke zender, en houdt niet op als de lus rond is
   async meeloop() {
-    const lijst = Z.map((z, i) => [i + 1, z.slug]).filter(([, s]) => s !== 'zelfportret-opus-5-6-neiging'), scheef = [], mis = [];
+    const lijst = Z.map((z, i) => [i + 1, z.slug]), scheef = [], mis = [];
     await Promise.all([0, 1, 2, 3].map(async deel => {
       const p = await blad('/'); await p.mouse.click(700, 720); await p.waitForTimeout(400);
       for (const [i, s] of lijst.filter((_, k) => k % 4 === deel)) {
@@ -148,7 +148,7 @@ const delen = {
   },
   // 'open de wand' is de klik die het geluid start (scripts/site/openen.js), op elke wand hetzelfde
   async geluid() {
-    const stil = ['zelfportret-opus-5-6-neiging', 'lieve-nunki'], rij = Z.filter(z => !z.naam).map(z => z.slug);
+    const stil = ['lieve-nunki'], rij = Z.filter(z => !z.naam).map(z => z.slug);
     const venster = p => p.frames().find(f => f !== p.mainFrame());
     const klank = f => f.evaluate(() => ({ knop: (k => k && !k.hidden ? k.textContent : '')(document.querySelector('.nunki-snd')), loopt: NUNKI.ctx.some(k => k.c.state === 'running') }));
     // hoe hard het in twee seconden hoogstens klinkt, in dB, achter de volumeknop van de site. blijft het stil,
@@ -159,7 +159,7 @@ const delen = {
         const p = await blad('/#' + s); await p.locator('.zk-knop:not(.zk-knop-2)').click(); await p.waitForTimeout(3500);
         const f = venster(p), hier = p.url().endsWith('/' + s + '/');
         if (stil.includes(s)) { zeg('zonder geluid: ' + s, hier && !f && !p.fouten.length, p.fouten.join(' | ')); await foto(p, 'wand-' + s); await p.context().close(); continue; }
-        let k = await klank(f); const open = hier && k.loopt && k.knop === 'geluid uit', titel = await p.title() === await f.title(); const meet = sterkte(f);
+        let k = await klank(f); const open = hier && k.loopt && k.knop === 'geluid uit', titel = await p.title() === await f.title(); if (s === 'zelfportret-opus-5-6-neiging') await f.locator('[data-naar=zien]').click(); const meet = sterkte(f); // daar klinkt alleen een vraag en een antwoord
         // adem en haiku 5.5 klinken pas als je beweegt of bladert
         for (let i = 0; i < 12; i++) await p.mouse.move(700 + 260 * Math.cos(i), 420 + 160 * Math.sin(i), { steps: 4 });
         await p.keyboard.press('ArrowRight'); const db = await meet; await foto(p, 'wand-' + s);
@@ -202,7 +202,7 @@ const delen = {
     }, async () => {
       let p = await blad('/gids/'); await p.locator('.thuis').click(); let k = await radio(p, Z[N - 1].slug, false); zeg('vanuit de gids', k.pos === N && k.stem === 'geluid uit' && k.url === '/', JSON.stringify(k)); await p.goBack(); await p.waitForTimeout(700); zeg('en terug naar de gids', p.url().endsWith('/gids/') && !venster(p) && !p.fouten.length, p.fouten.join(' | ')); await p.context().close();
       p = await blad('/lieve-nunki/film/'); await p.locator('.speel').click(); await p.waitForTimeout(1200); await p.locator('.zk-thuis').click(); k = await radio(p, 'lieve-nunki'); meld('vanuit de film, en die stopt', k, await p.evaluate(() => document.querySelector('video').paused) && !p.fouten.length); await p.context().close();
-      p = await blad('/zelfportret-opus-5-6-neiging/'); await label(p); k = await radio(p, 'zelfportret-opus-5-6-neiging', false); zeg('vanaf een wand zonder geluid', k.pos === N && k.stem === 'geluid uit' && !p.fouten.length, JSON.stringify(k) + p.fouten.join(' | ')); await p.context().close();
+      p = await blad('/lieve-nunki/'); await label(p); k = await radio(p, 'lieve-nunki', false); zeg('vanaf een wand zonder geluid', k.pos === nr('lieve-nunki') && k.stem === 'geluid uit' && !p.fouten.length, JSON.stringify(k) + p.fouten.join(' | ')); await p.context().close();
     }].map(f => f()));
   },
   // van wand naar wand, de taal, uit blijft uit, en naar huis

@@ -575,7 +575,7 @@ def inject_touch(html: str, block: str) -> str:
 
 
 # Wanden zonder geluid: geen geluidsknop, en ze openen als gewone pagina.
-ZONDER_GELUID = {"zelfportret-opus-5-6-neiging", "lieve-nunki"}
+ZONDER_GELUID = {"lieve-nunki"}
 
 
 def klank_block(page: dict, lang: str) -> str:

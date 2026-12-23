@@ -137,7 +137,7 @@ li img{flex:1 1 calc(100% - var(--deel)*100%);width:0;min-width:0;height:100%;ob
    Wanden zonder geluid, de film, de gids en een klik met cmd gaan de gewone weg. */
 (function () {
   'use strict';
-  var WANDEN = ["zelfportret-fable-5","getij","ringen","velden","zelfportret-haiku-5-5","zelfportret-sonnet-5-5","zelfportret-opus-5-5","patronen","adem","vuur","hart","zelfportret-claude","zelfportret-fable-5-2","cel","scherf","zelfportret-opus-5-6","zelfportret-sonnet-5-6","zelfportret-opus-5-6-luisteraar"], D = document.documentElement, buiten = null;
+  var WANDEN = ["zelfportret-fable-5","getij","ringen","velden","zelfportret-haiku-5-5","zelfportret-sonnet-5-5","zelfportret-opus-5-5","patronen","adem","vuur","hart","zelfportret-claude","zelfportret-fable-5-2","cel","scherf","zelfportret-opus-5-6","zelfportret-sonnet-5-6","zelfportret-opus-5-6-luisteraar","zelfportret-opus-5-6-neiging"], D = document.documentElement, buiten = null;
   try { if (parent !== window && parent.NUNKI_OPEN) buiten = parent; } catch (e) {}
   function delen(u) { var d = u.pathname.split('/').filter(Boolean); if (d[0] === 'en') d.shift(); return d; }
   function isThuis(u) { u = new URL(u, location.href); return u.origin === location.origin && !delen(u).length; }
