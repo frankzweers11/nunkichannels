@@ -28,6 +28,8 @@ SITE_JSON = HTTPDOCS / "site.json"
 PAGES_JSON = HTTPDOCS / "pages.json"
 OG_DIR = HTTPDOCS / "images" / "og"
 THUMB_DIR = HTTPDOCS / "images" / "thumbs"
+THUMB = (800, 420, 84)  # breedte, hoogte, jpeg-kwaliteit
+THUMB_SLEUTELS = ROOT / "scripts" / "thumbs.json"  # uit welke versie van de wand elke thumbnail komt
 SHOTS_JSON = ROOT / "scripts" / "shots.json"
 CACHE_DIR = ROOT / ".cache" / "shots"
 SHOT_VERSION = "2"  # ophogen om alle screenshots opnieuw te maken
@@ -949,27 +951,37 @@ def drop(rel: str) -> None:
         path.unlink()
 
 
-def wall_images(page: dict, html: str, y: int) -> None:
+def wall_images(page: dict, html: str, y: int, sleutels: dict) -> None:
     """Naam, adres en thumbnail per taal. Een taal krijgt alleen een eigen thumbnail als de
-    wand er in die taal anders uitziet. De OG-kaart maakt zenders.maak_kaarten()."""
+    wand er in die taal anders uitziet. De OG-kaart maakt zenders.maak_kaarten().
+
+    Een thumbnail blijft staan zolang de wand niet verandert (sleutels, uit thumbs.json). Twee
+    foto's van dezelfde wand zijn namelijk nooit precies gelijk: het hart klopt, het water
+    beweegt. Zonder dit wijzigt de build bestanden die in git staan en weigert deploy.sh."""
     slug = page["slug"]
+    sleutel = hashlib.sha1(f"{SHOT_VERSION}|{y}|{THUMB}|{clean_for_shot(html)}".encode("utf-8")).hexdigest()[:10]
+    was = sleutels.get(slug, {})
+    blijft = was.get("sleutel") == sleutel and all(disk(thumb_rel(slug, l)).is_file() for l in was["talen"])
     shots: dict[str, Image.Image | None] = {}
     page["l"] = {}
     base = None
     for lang in LANGS:
-        shot = capture_page(slug, html, y, lang)
+        shot = None if blijft else capture_page(slug, html, y, lang)
         shots[lang] = shot
         b = both(page)[lang]
         same_shot = base is not None and shot is not None and shots[BASE_LANG] is not None and same_image(shot, shots[BASE_LANG])
         og, th = og_rel(slug, lang), thumb_rel(slug, lang)
-        if shot is None:
+        if blijft:
+            if lang not in was["talen"]:
+                th = base["thumb"]
+        elif shot is None:
             drop(th)
             th = og
         elif same_shot:
             drop(th)
             th = base["thumb"]
         else:
-            save_jpeg(cover(shot, 800, 420), disk(th), 84)
+            save_jpeg(cover(shot, *THUMB[:2]), disk(th), THUMB[2])
         page["l"][lang] = {
             "path": lang_path(page["path"], lang),
             "title": b["title"],
@@ -981,20 +993,27 @@ def wall_images(page: dict, html: str, y: int) -> None:
             base = page["l"][lang]
     page["ogImage"] = base["ogImage"]
     page["thumb"] = base["thumb"]
+    if not blijft:
+        sleutels.pop(slug, None)
+        if None not in shots.values():
+            sleutels[slug] = {"sleutel": sleutel, "talen": [l for l in LANGS if page["l"][l]["thumb"] == thumb_rel(slug, l)]}
 
 
 def main() -> None:
     site = load_site()
     pages: list[dict] = []
     positions = load_shot_positions()
+    thumb_sleutels = json.loads(THUMB_SLEUTELS.read_text(encoding="utf-8")) if THUMB_SLEUTELS.is_file() else {}
     sources: list[tuple[str, dict]] = []
     for d in slug_dirs():
         slug = d.name
         html = (d / "index.html").read_text(encoding="utf-8")
         page = parse_page(slug, html)
-        wall_images(page, html, positions.get(slug, 0))
+        wall_images(page, html, positions.get(slug, 0), thumb_sleutels)
         pages.append(page)
         sources.append((html, page))
+    thumb_sleutels = {p["slug"]: thumb_sleutels[p["slug"]] for p in pages if p["slug"] in thumb_sleutels}
+    THUMB_SLEUTELS.write_text(json.dumps(thumb_sleutels, indent=1) + "\n", encoding="utf-8")
 
     # het nummer en de kleur van elke wand op de schaal
     per_slug = {z["slug"]: z for z in zenders.zenders(sys.modules[__name__], pages)}
