@@ -63,7 +63,7 @@ body{margin:0;height:100vh;height:100svh}
 <div class="zk-band">
 <div class="zk-titel"><h1 class="zk-naam">{{naam}}</h1>
 <div class="zk-sub"><button class="zk-knop speel" type="button">{{speel}}</button><p><span class="klok-nu">0:00</span><span class="bij"></span></p></div></div>
-<nav class="zk-nav" aria-label="nunkichannels"><a class="zk-thuis" href="{{terug_url}}">{{terug}}</a><a href="{{eigen}}"{{eigen_weg}}>{{filmpagina}}</a><button class="geluid" type="button" aria-pressed="true">{{geluid_aan}}</button><button class="vol" type="button">{{vol}}</button></nav>
+<nav class="zk-nav" aria-label="nunkichannels"><a class="zk-thuis" href="{{terug_url}}">{{terug}}</a><a href="{{eigen}}"{{eigen_weg}}>{{filmpagina}}</a><button class="geluid" type="button">{{geluid_uit}}</button><button class="vol" type="button">{{vol}}</button></nav>
 <button class="zk-draai" type="button" aria-label="{{knop_film}}" title="{{knop_film}}">{{logo}}</button>
 </div>
 <div class="zk-schaal">
@@ -127,7 +127,7 @@ addEventListener('DOMContentLoaded', function () {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     var p = v.play(); if (p) p.catch(function () { stand(); });
   }
-  function stand() { speel.textContent = v.paused ? T.speel : T.pauze; geluid.textContent = v.muted ? T.geluid_uit : T.geluid_aan; geluid.setAttribute('aria-pressed', !v.muted); }
+  function stand() { speel.textContent = v.paused ? T.speel : T.pauze; geluid.textContent = v.muted ? T.geluid_aan : T.geluid_uit; }
   v.addEventListener('play', function () { stand(); cancelAnimationFrame(raf); lus(); wek(); });
   v.addEventListener('pause', function () { stand(); wek(); });
   v.addEventListener('volumechange', stand);

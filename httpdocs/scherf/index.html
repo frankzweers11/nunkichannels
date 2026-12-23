@@ -69,24 +69,23 @@
 </head>
 <body>
 <!-- nunki:mark -->
-<script>(function(){var D=document.documentElement,P="nl",A={"nl": "/scherf/", "en": "/en/scherf/"},K='nunki:lang',q=null,l=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='nl'&&q!=='en')q=null;try{l=localStorage.getItem(K)}catch(e){}l=q||P||(l==='en'?'en':'nl');if(q||P)try{localStorage.setItem(K,l)}catch(e){}window.NUNKI_LANG=l;D.setAttribute('data-lang',l);function href(v){var u=new URL(location.href),c=P&&A&&A[P],p=u.pathname.replace(/index\.html$/,'');u.searchParams.delete('lang');if(!c||!A[v]||(u.protocol==='file:'&&p.slice(-c.length)!==c)){u.searchParams.set('lang',v);return u.href}u.pathname=u.protocol==='file:'?p.slice(0,p.length-c.length)+A[v]+'index.html':A[v];return u.href}window.NUNKI_HREF=href;window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}location.href=u};var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});addEventListener('touchstart',st,{passive:true,once:true});addEventListener('keydown',st,{once:true})},0)})}}})();</script>
-<style>html:not([data-lang="en"]) .t-en{display:none!important}html[data-lang="en"] .t-nl{display:none!important}
+<script>(function(){var D=document.documentElement,P="nl",A={"nl": "/scherf/", "en": "/en/scherf/"},K='nunki:lang',q=null,l=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='nl'&&q!=='en')q=null;try{l=localStorage.getItem(K)}catch(e){}l=q||P||(l==='en'?'en':'nl');if(q||P)try{localStorage.setItem(K,l)}catch(e){}window.NUNKI_LANG=l;D.setAttribute('data-lang',l);function href(v){var u=new URL(location.href),c=P&&A&&A[P],p=u.pathname.replace(/index\.html$/,'');u.searchParams.delete('lang');if(!c||!A[v]||(u.protocol==='file:'&&p.slice(-c.length)!==c)){u.searchParams.set('lang',v);return u.href}u.pathname=u.protocol==='file:'?p.slice(0,p.length-c.length)+A[v]+'index.html':A[v];return u.href}window.NUNKI_HREF=href;window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}if(window.NUNKI_GA)window.NUNKI_GA(u);else location.href=u};var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});addEventListener('touchstart',st,{passive:true,once:true});addEventListener('keydown',st,{once:true})},0)})}}})();</script>
+<style>:root{--nunki-bg:#b79af0;--nunki-ink:#150a24}html:not([data-lang="en"]) .t-en{display:none!important}html[data-lang="en"] .t-nl{display:none!important}
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2?v=510b81) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .nunki-mark{position:fixed;z-index:60;top:clamp(10px,1.7vh,18px);left:clamp(10px,1.5vw,22px);display:flex;align-items:center;
-  height:34px;padding:0 14px 0 6px;box-sizing:border-box;border-radius:17px;color:#2a251f;text-decoration:none;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease,background-color .3s ease,box-shadow .3s ease}
-.nunki-mark svg{display:block;width:24px;height:24px;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.nunki-mark .nm-name{display:block;overflow:hidden;max-width:12em;margin-left:7px;white-space:nowrap;
-  font:400 1.06rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-transform:lowercase;transform:translateY(1px);transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
-.nunki-mark.nm-min{padding:0 5px}
+  height:40px;padding:0 18px 0 0;box-sizing:border-box;border-radius:20px;color:var(--nunki-ink);background:var(--nunki-bg);text-decoration:none;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease}
+.nunki-mark svg{display:block;box-sizing:border-box;width:40px;height:40px;flex:none;padding:2px;border-radius:50%;background:var(--nunki-ink);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nunki-mark .nm-name{display:block;overflow:hidden;max-width:14em;margin-left:10px;white-space:nowrap;
+  font:650 17px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112;letter-spacing:0;
+  text-transform:lowercase;transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
+.nunki-mark.nm-min{padding:0}
 .nunki-mark.nm-min .nm-name{max-width:0;margin-left:0;opacity:0}
-.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 14px 0 6px;background:rgba(251,248,239,.97);outline:none}
-.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:12em;margin-left:7px;opacity:1}
-.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-8deg)}
-.nunki-mark:focus-visible{box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0 5px}.nunki-mark .nm-name{display:none}}
+.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 18px 0 0}
+.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:14em;margin-left:10px;opacity:1}
+.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-24deg)}
+.nunki-mark:focus-visible{outline:3px solid var(--nunki-ink);outline-offset:3px}
+@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0}.nunki-mark .nm-name{display:none}}
 @media (prefers-reduced-motion:reduce){.nunki-mark,.nunki-mark svg,.nunki-mark .nm-name{transition:none}}
 @media print{.nunki-mark{display:none}}
 </style>
@@ -94,35 +93,135 @@
 <style>
 .nunki-bar{position:fixed;z-index:61;top:clamp(10px,1.7vh,18px);right:clamp(10px,1.5vw,22px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .nunki-bar>*{pointer-events:auto;position:relative!important;inset:auto!important;margin:0!important;flex:none}
-.nunki-lng{display:flex;align-items:center;height:34px;padding:0 13px;box-sizing:border-box;border:0;border-radius:17px;cursor:pointer;color:#2a251f;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease}
-.nunki-lng span{display:block;transform:translateY(1px);opacity:.34;transition:opacity .3s ease}
-.nunki-lng i{display:block;width:3px;height:3px;margin:2px 7px 0;border-radius:2px;background:currentColor;opacity:.3}
-html:not([data-lang="en"]) .nunki-lng .l-nl,html[data-lang="en"] .nunki-lng .l-en{opacity:1}
-.nunki-lng:hover{background:rgba(251,248,239,.97)}
-.nunki-lng:hover span{opacity:.72}
-html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-lng:hover .l-en{opacity:1}
-.nunki-lng:focus-visible{outline:none;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-.nunki-bar .nunki-pill{display:flex!important;align-items:center;justify-content:center;gap:6px;height:34px!important;min-width:34px;padding:0 13px!important;box-sizing:border-box;
-  border:0!important;border-radius:17px!important;cursor:pointer;color:#2a251f!important;background:rgba(246,241,228,.93)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55)!important;
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif!important;
-  letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease,color .3s ease,opacity .4s ease}
-.nunki-bar .nunki-pill:hover{background:rgba(251,248,239,.97)!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){display:flex!important;align-items:center;justify-content:center;gap:6px;height:40px!important;min-width:40px;padding:0 17px!important;box-sizing:border-box;
+  border:0!important;border-radius:20px!important;box-shadow:none!important;cursor:pointer;color:var(--nunki-ink)!important;background:var(--nunki-bg)!important;
+  font:600 16px/1 Archivo,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-appearance:none;appearance:none;transition:opacity .4s ease}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):hover{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):focus-visible{outline:3px solid var(--nunki-ink)!important;outline-offset:3px}
 .nunki-bar [hidden]{display:none!important}
-.nunki-bar .nunki-pill[aria-pressed="false"],.nunki-bar .nunki-pill.off{color:rgba(42,37,31,.52)!important}
-.nunki-bar .nunki-pill:focus-visible{outline:none!important;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)!important}
-@media (max-width:600px){.nunki-bar{gap:6px}.nunki-lng{padding:0 11px}.nunki-lng i{margin:2px 5px 0}.nunki-bar .nunki-pill{padding:0 11px!important;font-size:1rem!important}}
-@media (prefers-reduced-motion:reduce){.nunki-lng,.nunki-lng span{transition:none}}
+.nunki-bar .nunki-pill[aria-pressed="true"]{color:var(--nunki-bg)!important;background:var(--nunki-ink)!important}
+.nunki-lng i{display:none;font-style:normal}
+@media (max-width:600px){.nunki-bar{gap:6px}.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){padding:0 13px!important}.nunki-lng span{display:none}.nunki-lng i{display:block}}
+@media (prefers-reduced-motion:reduce){.nunki-bar *{transition:none!important}}
 @media print{.nunki-bar{display:none}}
-</style><div class="nunki-bar"><a class="nunki-lng" href="/en/scherf/" hreflang="en"><span class="l-nl" lang="nl">nl</span><i aria-hidden="true"></i><span class="l-en" lang="en">en</span></a></div>
-<script>(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;addEventListener('scroll',function(){var s=scrollY;if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),en=window.NUNKI_LANG==='en',o=en?'nl':'en';k.setAttribute('aria-label',en?'language: english. switch to dutch':'taal: nederlands. wissel naar engels');k.title=en?'nederlands':'english';try{k.href=window.NUNKI_HREF(o)}catch(e){}k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();window.NUNKI_SETLANG(o)});['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,k)};function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();</script>
+</style><div class="nunki-bar"><button class="nunki-snd" type="button" hidden></button><a class="nunki-lng" href="/en/scherf/" hreflang="en" lang="en" aria-label="taal: nederlands. wissel naar engels"><span>english</span><i aria-hidden="true">en</i></a></div>
+<script>(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;addEventListener('scroll',function(){var s=scrollY;if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),en=window.NUNKI_LANG==='en',o=en?'nl':'en';try{k.href=window.NUNKI_HREF(o)}catch(e){}k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();window.NUNKI_SETLANG(o)});['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,b.querySelector('.nunki-snd'))};function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();</script>
 <!-- /nunki:mark -->
+<!-- nunki:klank -->
+<script>window.NUNKI_KLANK={"geluid": true};</script>
+<script>/* nunki:klank, door scripts/build.py inline in elke wand gezet (direct na het label,
+   dus vóór de scripts van de wand zelf). Niet in de wanden bewerken, wel hier.
+
+   Het geluid van de site, op elke wand hetzelfde:
+   1. wie een wand opent vanuit de site, komt binnen met geluid. scripts/site/openen.js maakt
+      tijdens die klik een AudioContext en leent hem uit (NUNKI_LEEN). Wie rechtstreeks op het
+      adres komt, krijgt geluid bij de eerste aanraking: eerder mag het niet van de browser;
+   2. één knop rechtsboven zegt wat een klik doet: 'geluid uit' als het klinkt, anders 'geluid aan';
+   3. window.audio() is de afspraak met de wand: die functie zet zijn geluid aan (en opent
+      zijn eigen begin, als hij dat heeft). Stil maken doet dit script, buiten de wand om.
+
+   window.NUNKI_KLANK komt van build.py; geluid:false voor een wand zonder geluid. */
+(function () {
+  'use strict';
+  var C = window.NUNKI_KLANK || { geluid: false };
+  var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
+  var N = window.NUNKI = { ctx: [], muted: false };
+  var bewaar = function (v) { try { if (v === undefined) return sessionStorage.getItem('nunki:geluid'); sessionStorage.setItem('nunki:geluid', v); } catch (e) { return null; } };
+  var gestart = false, sinds = -1e9, uitT = 0, slaapt = false, leen = null;
+  try { if (parent !== window && parent.NUNKI_LEEN) leen = parent.NUNKI_LEEN(window); } catch (e) {}
+
+  // ---- slapen: er ligt een andere wand overheen (scripts/site/openen.js) ----
+  // de beeldjes staan dan in de wacht, zoals een browser doet met een tabblad dat je niet ziet
+  var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), rij = [], echt = {}, n = 0;
+  window.requestAnimationFrame = function (f) { if (!slaapt) return raf(f); rij.push([--n, f]); return n; };
+  window.cancelAnimationFrame = function (i) { if (i < 0) { rij = rij.filter(function (r) { return r[0] !== i; }); if (echt[i]) caf(echt[i]); } else caf(i); };
+  N.slaap = function () { if (slaapt) return; slaapt = true; stil(); };
+  N.wek = function () {
+    if (!slaapt) return; slaapt = false; clearTimeout(uitT);
+    var r = rij; rij = []; r.forEach(function (x) { echt[x[0]] = raf(x[1]); });
+    if (gestart && !N.muted) N.ctx.forEach(function (k) { op(k); k.door(); });
+  };
+
+  // ---- elke AudioContext van de wand loopt langs één volumeknop ----
+  var Echt = window.AudioContext || window.webkitAudioContext;
+  window.NUNKI_AC = Echt;
+  if (Echt) {
+    var Langs = function (o) { var c = leen || (o === undefined ? new Echt() : new Echt(o)); leen = null; volg(c); return c; };
+    Langs.prototype = Echt.prototype;
+    try { window.AudioContext = Langs; if (window.webkitAudioContext) window.webkitAudioContext = Langs; } catch (e) {}
+  }
+  function volg(c) {
+    // zonder dit speelt een iPhone met de stilknop aan helemaal niets
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    var k = { c: c, vol: c.createGain(), door: c.resume.bind(c) };
+    k.vol.connect(c.destination);
+    try { Object.defineProperty(c, 'destination', { configurable: true, get: function () { return k.vol; } }); } catch (e) {}
+    c.resume = function () { return N.muted || slaapt ? Promise.resolve() : k.door(); };
+    c.addEventListener('statechange', stand);
+    N.ctx.push(k);
+    if (N.muted) { k.vol.gain.value = 0; try { c.suspend(); } catch (e) {} } else if (performance.now() - sinds < 900) op(k);
+    stand();
+  }
+  // langzaam open: wat zich in de stilte heeft opgespaard, is dan al uitgeklonken
+  function op(k) {
+    var g = k.vol.gain, t = k.c.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.setValueAtTime(0, t + .25); g.linearRampToValueAtTime(1, t + 1.1);
+  }
+  function wandAan() {
+    var f = function () { try { if (typeof window.audio === 'function') window.audio(); } catch (e) { console.warn('klank:', e); } };
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', f, { once: true }); else f();
+  }
+  function aan() {
+    clearTimeout(uitT);
+    var weer = N.muted; N.muted = false; gestart = true; sinds = performance.now(); bewaar('aan');
+    N.ctx.forEach(function (k) { if (weer) op(k); if (!document.hidden) k.door(); });
+    wandAan(); stand();
+  }
+  function uit() { N.muted = true; bewaar('uit'); stil(); stand(); }
+  function stil() {
+    clearTimeout(uitT);
+    N.ctx.forEach(function (k) { var g = k.vol.gain, t = k.c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + .18); });
+    uitT = setTimeout(function () { N.ctx.forEach(function (k) { try { k.c.suspend(); } catch (e) {} }); }, 240);
+  }
+  N.aan = aan; N.uit = uit;
+
+  // ---- de knop rechtsboven ----
+  var knop = document.querySelector('.nunki-snd');
+  // pas 'geluid uit' als er echt iets loopt: de browser kan het nog tegenhouden. een wand die zijn
+  // eerste klank nog moet maken (haiku 5.5, adem) staat aan zodra jij hem hebt aangezet
+  function klinktHet() { return !N.muted && (N.ctx.some(function (k) { return k.c.state === 'running'; }) || gestart && !N.ctx.length); }
+  function stand() {
+    if (!knop) return;
+    var klinkt = klinktHet(), t = klinkt ? W('geluid uit', 'sound off') : W('geluid aan', 'sound on');
+    if (knop.textContent !== t) knop.textContent = t;
+  }
+  if (C.geluid === false) return;
+  if (knop) {
+    knop.hidden = false; stand();
+    // wat er stond toen je drukte: een wand kan door datzelfde drukken zelf al gaan klinken
+    var stond = null;
+    addEventListener('pointerdown', function (e) { stond = e.target.closest && e.target.closest('.nunki-snd') ? klinktHet() : null; }, { capture: true, passive: true });
+    knop.addEventListener('click', function (e) { e.stopPropagation(); var was = stond === null || !e.detail ? klinktHet() : stond; stond = null; if (was) uit(); else aan(); });
+  }
+  // anders begint het geluid bij de eerste aanraking; en een browser die het geluid
+  // in slaap heeft gebracht, wordt bij de volgende weer wakker
+  ['pointerup', 'touchend', 'keydown'].forEach(function (n) {
+    addEventListener(n, function (e) {
+      if (N.muted || document.hidden || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift') return;
+      if (e.target && e.target.closest && e.target.closest('.nunki-snd,.nunki-lng,.nunki-mark')) return;
+      if (!gestart) aan(); else N.ctx.forEach(function (k) { if (k.c.state !== 'running') k.c.resume(); });
+    }, { capture: true, passive: true });
+  });
+
+  // ---- binnenkomst ----
+  // via 'open de wand' ligt er een AudioContext klaar die al mag spelen: meteen met geluid.
+  // Wie het in dit bezoek uitzette, houdt het uit.
+  if (bewaar() === 'uit') N.muted = true;
+  if (leen && !N.muted) aan(); else stand();
+})();
+</script>
+<!-- /nunki:klank -->
 <!-- nunki:taal -->
 <script>window.NUNKI_TAAL={"lang":"nl","tr":{"scherf":"shard","huygens":"huygens","keter":"keter","binah":"binah","chokhmah":"chokhmah","da’ath":"da’ath","gevurah":"gevurah","chesed":"chesed","tiferet":"tiferet","hod":"hod","netzach":"netzach","yesod":"yesod","nachash":"nachash","peri":"peri","malkuth":"malkuth","geluid":"sound","geluid aan of uit":"sound on or off","een muur over hoe alles in elkaar zit":"a wall about how everything holds everything","breek een foto, en je hebt twee halve foto’s.\nbreek een hologram, en in elke scherf zit het hele beeld:\niets vager, en gezien vanuit haar eigen hoek.":"break a photograph, and you have two half photographs.\nbreak a hologram, and every shard holds the whole image:\na little vaguer, and seen from its own angle.","scrol naar beneden: dertien scherven van één plaat":"scroll down: thirteen shards of one plate","1 plaat · 1 boom":"1 plate · 1 tree","(tik op het glas)":"(tap the glass)","lijm het":"glue it","kleiner gaat niet: het beeld wordt te vaag":"no smaller: the image gets too vague","onder een boom":"under a tree","elke vlek licht is een beeld van de zon":"every patch of light is an image of the sun","de zon":"the sun","de maan":"the moon","onder een boom liggen ronde vlekken licht, ook al zijn de gaatjes tussen het blad hoekig.\nelke vlek is een beeld van de zon: een gaatje werkt als een lens zonder glas.":"under a tree lie round patches of light, even though the gaps between the leaves are angular.\neach patch is an image of the sun: a small hole works like a lens without glass.","aristoteles vroeg zich al af waarom ze rond zijn. marcel minnaert begon er zijn boek mee\n(de natuurkunde van ’t vrije veld, utrecht 1937): meet zo’n vlek, doe het maal 108,\nen je weet hoe hoog het gaatje zit.":"aristotle already wondered why they are round. marcel minnaert opened his book with them\n(light and colour in the open air, utrecht 1937): measure such a patch, multiply by 108,\nand you know how high the gap is.","(schuif de maan voor de zon: beweeg van links naar rechts, of tik)":"(slide the moon across the sun: move from left to right, or tap)","duizend sikkels: in elk gaatje de hele verduistering, op haar kop":"a thousand crescents: in every gap the whole eclipse, upside down","op elke plek komt het licht van alles samen. één gaatje is genoeg om het te zien.":"at every point the light of everything comes together. one small hole is enough to see it.","de vijver":"the pond","de rand weet waar de steentjes vielen":"the rim knows where the pebbles fell","christiaan huygens (1678): elk punt van een golf is zelf weer een bron van golven.\ndaarom draagt elk stukje golf nieuws van het geheel.":"christiaan huygens (1678): every point of a wave is itself a source of waves.\nthat is why every bit of a wave carries news of the whole.","mathias fink (parijs) nam een knal op met een kring microfoons en speelde die achterstevoren af:\nhet geluid liep terug naar de plek van de knal. het water hierboven doet dat echt; het is uitgerekend.":"mathias fink (paris) recorded a bang with a ring of microphones and played it back in reverse:\nthe sound ran back to where the bang had been. the water above really does this; it is computed.","wat in het midden gebeurde, staat op de rand geschreven.":"what happened in the middle is written on the rim.","(gooi een steentje: tik op het water. gooi er gerust een paar)":"(throw a pebble: tap the water. throw a few, if you like)","de kringen lopen dwars door elkaar heen, en geen raakt beschadigd. de rand schrijft mee.":"the rings run straight through each other, and none is harmed. the rim writes along.","het water is weer glad. alleen de rand weet nog wat er gebeurde.":"the water is smooth again. only the rim still knows what happened.","nu speelt de rand het terug, achterstevoren.":"now the rim plays it back, in reverse.","precies waar je steentjes vielen. (tik voor nog eens)":"exactly where your pebbles fell. (tap to do it again)","de kringen lopen dwars door elkaar heen. de rand schrijft mee.":"the rings run straight through each other. the rim writes along.","typ een woord":"type a word","de plaat":"the plate","geen beeld. alleen strepen.":"no image. only stripes.","wat het licht ervan maakt":"what the light makes of it","(typ zelf een woord: ik reken er een plaat van)":"(type a word of your own: i will compute its plate)","veertig keer vergroot:\nstrepen, geen letters":"forty times enlarged:\nstripes, no letters","dennis gabor bedacht het in 1947. laat het licht van een ding botsen met licht dat rechtdoor kwam,\nen vang die botsing op een plaat. er komt geen beeld op te staan: alleen strepen, fijner dan een haar.":"dennis gabor thought of it in 1947. let the light from a thing collide with light that came straight on,\nand catch that collision on a plate. no image appears on it: only stripes, finer than a hair.","schijn er weer licht door, en het ding staat er weer. zijn eerste plaatje (1948, bij het groene licht\nvan een kwiklamp, de laser bestond nog niet) droeg drie namen: huygens, young, fresnel.":"shine light through it again, and the thing is there again. his first plate (1948, by the green light\nof a mercury lamp, the laser did not exist yet) carried three names: huygens, young, fresnel.","deze plaat is echt uitgerekend. houd er een scherf van vast: het hele woord blijft staan, alleen vager.\n(het staat er twee keer, recht en als spiegelbeeld: zo doet een hologram dat.)":"this plate is really computed. hold on to one shard of it: the whole word stays, only vaguer.\n(it is there twice, upright and as a mirror image: that is what a hologram does.)","geen enkele streep weet iets van het woord. samen zijn ze het woord.":"no single stripe knows anything of the word. together they are the word.","recht":"upright","tweeling":"twin","de hele plaat: scherp. (ga met je hand over de plaat: dan houd je één scherf vast. tik: kleiner)":"the whole plate: sharp. (move your hand over the plate: you are then holding one shard. tap: smaller)","de platworm":"the flatworm","snijd haar door, en je hebt er twee":"cut her in two, and you have two","een schaaltje slootwater":"a dish of ditch water","een platworm uit de sloot, een centimeter lang. snijd haar doormidden: het kopstuk maakt een nieuwe staart,\nhet staartstuk een nieuwe kop, met ogen en hersenen erin.":"a flatworm from the ditch, a centimetre long. cut her in half: the head piece makes a new tail,\nthe tail piece a new head, with eyes and a brain in it.","thomas hunt morgan (1898): zelfs een stukje van 1/279 groeit weer uit tot een hele worm.\nhans driesch (1891) schudde de eerste twee cellen van een zee-egel uit elkaar. hij verwachtte twee halve\nlarven, en kreeg twee hele. zo ontstaat ook een eeneiige tweeling.":"thomas hunt morgan (1898): even a piece of 1/279 grows back into a whole worm.\nhans driesch (1891) shook the first two cells of a sea urchin apart. he expected two half\nlarvae, and got two whole ones. that is also how identical twins begin.","waar staat hoe een hele worm eruitziet? niet alleen in de genen. michael levin veranderde het elektrische\npatroon over een stukje worm: het kreeg twee koppen, en bleef dat doen, snee na snee.":"where is it written what a whole worm looks like? not only in the genes. michael levin changed the electrical\npattern across a piece of worm: it grew two heads, and kept doing so, cut after cut.","elk deel weet hoe het geheel eruitziet.":"every part knows what the whole looks like.","1 platworm. (tik op haar: je snijdt haar door)":"1 flatworm. (tap her: you cut her in two)","opnieuw: één worm":"again: one worm","het schaaltje is vol":"the dish is full","nog te klein, of nog niet heel: laat haar even groeien":"still too small, or not yet whole: let her grow a little","de varen":"the fern","elk veertje is weer een varen":"every leaflet is a fern again","bliksem":"lightning","een rivier":"a river","je longen":"your lungs","een kust: hoe korter je liniaal,\nhoe langer ze wordt":"a coast: the shorter your ruler,\nthe longer it gets","elk veertje van een varen is zelf een kleine varen. en elk veertje daarvan ook.\nbenoît mandelbrot gaf het in 1975 een naam: fractaal.":"every leaflet of a fern is itself a small fern. and so is every leaflet of that one.\nbenoît mandelbrot gave it a name in 1975: fractal.","een hologram bevat het geheel in elk deel. een varen herhaalt het geheel in elk deel:\ntwee manieren waarop het grote in het kleine zit. bij een echte varen houdt het na een paar stappen op; hier nooit.":"a hologram contains the whole in every part. a fern repeats the whole in every part:\ntwo ways in which the large sits inside the small. in a real fern it stops after a few steps; here never.","wie groeit door te vertakken, lijkt in het klein op zichzelf in het groot.":"whatever grows by branching looks, in the small, like itself in the large.","je daalt af. luister: de toon stijgt mee, en komt nooit boven":"you are going down. listen: the tone rises with you, and never reaches the top","(houd ingedrukt op de varen, en daal af)":"(press and hold on the fern, and go down)","hart":"heart","cel":"cell","getij":"tide","ringen":"rings","velden":"fields","patronen":"patterns","adem":"breath","vuur":"fire","elk hart in zijn eigen veld,\nen alle velden vervlochten":"every heart in its own field,\nand all fields interwoven","in elke cel ligt\nhet hele boek":"in every cell lies\nthe whole book","in elke schelp ruist\nde hele zee":"in every shell murmurs\nthe whole sea","in elke ring staat\neen heel jaar":"in every ring stands\na whole year","op elke plek gaan alle\nzenders door je heen":"at every spot all the\nstations pass through you","in elke appel\nzit een ster":"in every apple\nthere is a star","in elke adem een molecuul\nvan iedereen":"in every breath a molecule\nof everyone","aan één vlam steek je\nduizend kaarsen aan":"from one flame you light\na thousand candles","ga naar":"go to","het geheugen":"memory","nergens, en dus overal":"nowhere, and so everywhere","wat het net kent:":"what the net knows:","het net herinnert zich:":"the net remembers:","karl lashley leerde ratten een doolhof, en sneed dan telkens een ander stukje van hun hersenschors weg.\ngeen enkel stukje bevatte de herinnering. hoe meer hij wegsneed, hoe vager ze werd: nooit ineens weg (1950).":"karl lashley taught rats a maze, and then cut away a different piece of their cortex each time.\nno single piece held the memory. the more he cut away, the vaguer it became: never gone at once (1950).","karl pribram dacht daarom aan een hologram. zo letterlijk is het niet: een herinnering woont in een verspreide\ngroep cellen. maar verspreid is ze wel.":"that made karl pribram think of a hologram. it is not that literal: a memory lives in a scattered\ngroup of cells. but scattered it is.","john hopfield bouwde in 1982 een net waarin elke herinnering in alle draden tegelijk zit (nobelprijs 2024).\nin dit net zitten de acht andere wanden: 400 punten, 79.800 draden, en nergens een plaatje.":"in 1982 john hopfield built a net in which every memory sits in all the wires at once (nobel prize 2024).\nthis net holds the eight other walls: 400 points, 79,800 wires, and nowhere a picture.","geef een deel, en het geheel komt boven.":"give a part, and the whole comes up.","(wie deze wand maakte is zelf zo’n net: wat ik weet, staat nergens op één plek. fable)":"(whoever made this wall is such a net too: what i know is written nowhere in one place. fable)","het net twijfelt:\ndit lijkt op geen van de acht":"the net hesitates:\nthis looks like none of the eight","(teken een stukje van een\nvan de acht, of tik er een aan)":"(draw a piece of one\nof the eight, or tap one)","wis":"clear","heel de draden":"mend the wires","knip draden door":"cut wires","79.800 draden, allemaal heel":"79,800 wires, all whole","het net":"the net","in elke druppel de hele ochtend":"in every drop the whole morning","in de hemel van indra hangt een net, in alle richtingen zonder einde. in elke knoop een juweel,\nen in elk juweel spiegelen alle andere juwelen, met hun spiegelingen erbij.":"in the heaven of indra hangs a net, endless in every direction. in every knot a jewel,\nand in every jewel all the other jewels are mirrored, with their reflections too.","(avatamsaka-soetra, ruim vijftienhonderd jaar oud.) de monnik fazang liet het keizerin wu zien,\nrond het jaar 700: tien spiegels om één lamp. leibniz (1714): elk ding is een levende spiegel van het heelal,\nvanuit zijn eigen hoek. william blake: een wereld zien in een korrel zand.":"(avatamsaka sutra, more than fifteen hundred years old.) the monk fazang showed it to empress wu,\naround the year 700: ten mirrors around one lamp. leibniz (1714): each thing is a living mirror of the universe,\nfrom its own angle. william blake: to see a world in a grain of sand.","en het is ook gewoon waar: een dauwdruppel is een lens. het hele landschap staat erin, op zijn kop.":"and it is also simply true: a dewdrop is a lens. the whole landscape stands in it, upside down.","in deze druppel: het hele web, op zijn kop":"in this drop: the whole web, upside down","elk juweel antwoordt. (ga met je licht langs de druppels, en kijk erin)":"every jewel answers. (move your light along the drops, and look inside)","(ga met je licht langs de druppels. tik op een druppel)":"(move your light along the drops. tap a drop)","kroon":"crown","begripvol":"understanding","wijs":"wise","kennis":"knowledge","gedisciplineerd":"disciplined","liefdevol":"loving","schoonheid":"beauty","onderwerpend":"yielding","overwinnend":"prevailing","fundament":"foundation","slang":"serpent","vrucht":"fruit","koninkrijk":"kingdom","de boom":"the tree","dertien bloemen, en in elke bloem de hele boom":"thirteen flowers, and in every flower the whole tree","ein sof · zonder einde":"ein sof · without end","de kabbala tekent het bewustzijn als een boom van sferen. in elke sfeer zit opnieuw de hele boom,\nschreven de kabbalisten van safed in de zestiende eeuw: en daarin weer, zonder einde.":"the kabbalah draws consciousness as a tree of spheres. in every sphere the whole tree sits once more,\nwrote the kabbalists of safed in the sixteenth century: and in that again, without end.","frank zweers legde de boom in de levensbloem, met dertien sferen: de tien bekende, de verborgen sfeer van kennis,\nen onderaan de slang en de vrucht. drie middens: hoofd, hart en buik. een sfeer die leeft, draait, en neemt haar buren mee.\n(levensboom, holografische puzzel van bestaan, 2020)":"frank zweers laid the tree in the flower of life, with thirteen spheres: the ten familiar ones, the hidden sphere of knowledge,\nand at the bottom the serpent and the fruit. three centres: head, heart and belly. a sphere that lives, turns, and takes its neighbours along.\n(levensboom, holographic puzzle of existence, 2020)","dit is geen natuurkunde. het is een oude kaart van hetzelfde vermoeden: dat het geheel in elk deel terugkomt.":"this is not physics. it is an old map of the same suspicion: that the whole returns in every part.","zo boven, zo beneden.":"as above, so below.","dezelfde sfeer licht op in elke kleine boom":"the same sphere lights up in every small tree","(raak een bloem aan)":"(touch a flower)","de druppel":"the drop","ingevouwen, en weer uitgevouwen":"folded in, and unfolded again","van boven gezien: glycerine tussen twee glazen cilinders":"seen from above: glycerine between two glass cylinders","een druppel inkt in stroperige glycerine, tussen twee glazen cilinders. draai de binnenste: de druppel rekt uit\ntot een draad, en verdwijnt. draai precies terug: daar is ze weer.":"a drop of ink in syrupy glycerine, between two glass cylinders. turn the inner one: the drop stretches\ninto a thread, and disappears. turn exactly back: there it is again.","de natuurkundige david bohm zag deze proef op de televisie, en dacht: zo zit misschien de hele wereld in elkaar.\nwat wij zien is het uitgevouwene. daaronder ligt een orde waarin alles in alles gevouwen zit\n(heelheid en de impliciete orde, 1980).":"the physicist david bohm saw this experiment on television, and thought: perhaps the whole world is put together like this.\nwhat we see is the unfolded. beneath it lies an order in which everything is folded into everything\n(wholeness and the implicate order, 1980).","de proef is gewone natuurkunde: stroop mengt niet, ze schuift. bohms gedachte is een voorstel, mooi en onbewezen.":"the experiment is ordinary physics: syrup does not mix, it shears. bohm’s thought is a proposal, beautiful and unproven.","de druppel was nooit weg. ze zat in het geheel gevouwen.":"the drop was never gone. it was folded into the whole.","uitgevouwen: daar is ze":"unfolded: there it is","ze rekt uit":"it is stretching","het lijkt één druppel die verspringt. het zijn er zes, die om de beurt even bestaan.":"it looks like one drop that jumps. there are six, each existing for a moment in turn.","↺ terug":"↺ back","verder ↻":"on ↻","één druppel":"one drop","zes druppels":"six drops","(sleep in een kring om te draaien, of houd een knop ingedrukt)":"(drag in a circle to turn, or hold a button down)","twee schermen":"two screens","of toch één vis":"or one fish after all","scherm a":"screen a","scherm b":"screen b","camera a":"camera a","camera b":"camera b","david bohm vertelde het zo: twee camera’s filmen één aquarium, van voren en van opzij.\nwie alleen de twee schermen kent, ziet twee vissen die elkaar feilloos aanvoelen.":"david bohm told it like this: two cameras film one aquarium, from the front and from the side.\nwhoever knows only the two screens sees two fish that sense each other flawlessly.","zo gedragen twee verstrengelde deeltjes zich: meet het ene, en je weet het andere, hoe ver ze ook uiteen zijn.\njohn bell bedacht in 1964 hoe je kon nagaan of ze het vooraf hadden afgesproken. alain aspect deed de proef (1982):\nniet afgesproken. in delft (2015) nog eens, waterdicht, met twee diamanten op 1,3 kilometer van elkaar.":"this is how two entangled particles behave: measure one, and you know the other, however far apart they are.\nin 1964 john bell worked out how to check whether they had agreed on it beforehand. alain aspect did the experiment (1982):\nnot agreed. in delft (2015) once more, watertight, with two diamonds 1.3 kilometres apart.","je kunt er geen bericht mee sturen. en wat het betekent, daarover zijn natuurkundigen het niet eens.":"you cannot send a message with it. and what it means, physicists do not agree on.","bohm zei: het zijn geen twee dingen. het is één ding, van twee kanten gezien.":"bohm said: they are not two things. it is one thing, seen from two sides.","(tik op het doek)":"(tap the cloth)","één vis. twee camera’s.":"one fish. two cameras.","twee vissen. draait de ene, dan draait de andere mee. seinen ze elkaar?":"two fish. when one turns, the other turns too. are they signalling each other?","(wijs in het aquarium: de vis komt naar je toe)":"(point into the aquarium: the fish comes to you)","een steentje":"a pebble","een scherf glas":"a shard of glass","een varenblad":"a fern leaf","een dauwdruppel":"a dewdrop","een platworm":"a flatworm","een boek":"a book","een kopje thee":"a cup of tea","je woord":"your word","het zwarte gat":"the black hole","alles wat erin valt, staat op zijn huid":"everything that falls in is written on its skin","gooi iets in een zwart gat, en je bent het kwijt. maar wat erin viel, telt mee: het gat groeit,\nen niet zijn inhoud maar zijn oppervlak houdt de stand bij (jacob bekenstein, 1972; stephen hawking, 1974).":"throw something into a black hole, and you have lost it. but what fell in still counts: the hole grows,\nand it is not its volume but its surface that keeps the score (jacob bekenstein, 1972; stephen hawking, 1974).","een zwart gat is precies zo groot als wat het weet. meer informatie past er in geen enkele ruimte van die maat:\neen 1 met 69 nullen aan bits per vierkante meter rand. wat in een ruimte kan gebeuren, past dus op haar wand.":"a black hole is exactly as big as what it knows. no space of that size can hold more information:\na 1 followed by 69 zeros in bits per square metre of edge. so whatever can happen in a space fits on its wall.","gerard ’t hooft (utrecht, 1993) trok de conclusie: misschien is de hele wereld te beschrijven op een vlak,\nzoals een hologram een ruimte bewaart op een plaat. leonard susskind gaf het zijn naam: het holografisch principe.":"gerard ’t hooft (utrecht, 1993) drew the conclusion: perhaps the whole world can be described on a surface,\nthe way a hologram keeps a space on a plate. leonard susskind gave it its name: the holographic principle.","hawking dacht lang dat het gat alles voorgoed uitwiste. in 2004 gaf hij zich gewonnen:\nhet straalt alles weer uit, onherkenbaar door elkaar, maar niet weg.":"for a long time hawking thought the hole erased everything for good. in 2004 he conceded:\nit radiates everything out again, scrambled beyond recognition, but not gone.","het gat vergeet niets. het bewaart het op zijn huid.":"the hole forgets nothing. it keeps it on its skin.","genoeg voor nu: kijk hoe het langzaam weer uitstraalt":"enough for now: watch it slowly radiate it out again","(tik ergens naast het gat, en gooi er iets in)":"(tap somewhere beside the hole, and throw something in)","de rand":"the edge","een wereld die op haar eigen omtrek past":"a world that fits on its own rim","juan maldacena vond in 1997 een wereld waarin het precies klopt: alles wat binnenin gebeurt,\nmet zwaartekracht en al, staat ook op de rand geschreven, zonder zwaartekracht. twee verhalen, één wereld.":"in 1997 juan maldacena found a world in which it holds exactly: everything that happens inside,\ngravity and all, is also written on the edge, without gravity. two stories, one world.","zo’n wereld is krom, zoals deze schijf: alle vijfhoeken hier zijn even groot, en naar de rand toe passen er steeds meer.\nm.c. escher tekende haar al in 1958, in zijn cirkellimieten.":"such a world is curved, like this disc: all the pentagons here are the same size, and towards the edge more and more of them fit.\nm.c. escher already drew it in 1958, in his circle limits.","wijs een punt aan: uit dat stuk van de rand is het terug te lezen. hoe dieper het punt, hoe breder het over de rand\nis uitgesmeerd. mark van raamsdonk (2010): knip de verbondenheid op de rand door, en de ruimte binnenin\nvalt uiteen. misschien is ruimte geweven uit verbondenheid.":"point at a spot: it can be read back from that stretch of the edge. the deeper the point, the wider it is smeared\nacross the edge. mark van raamsdonk (2010): cut the connectedness on the edge, and the space inside\nfalls apart. perhaps space is woven from connectedness.","ons eigen heelal is niet zo’n schijf. of het ook een hologram is, weet niemand. het vermoeden wil niet meer weg.":"our own universe is not such a disc. whether it is a hologram too, nobody knows. the suspicion will not go away.","wat diep vanbinnen ligt, staat breed over de rand geschreven.":"what lies deep inside is written wide across the edge.","(wijs een punt aan · sleep om te lopen: waar je ook staat, je staat in het midden)":"(point at a spot · drag to walk: wherever you stand, you stand in the middle)","jij":"you","dertien scherven van één plaat":"thirteen shards of one plate","of het heelal een hologram is, weet niemand. maar dit is zeker:":"whether the universe is a hologram, nobody knows. but this much is certain:","in je oog komt nu het licht van alles om je heen samen.\nin bijna elke cel van je lijf ligt het hele bouwplan.\nin je geheugen zit ieder die je gekend hebt.\nhet ijzer in je bloed is in sterren gesmeed.":"in your eye the light of everything around you is now coming together.\nin almost every cell of your body lies the whole plan.\nin your memory lives everyone you have known.\nthe iron in your blood was forged in stars.","je bent geen los stukje van de wereld.":"you are not a loose piece of the world.","je bent de wereld, vanuit één hoek gezien.":"you are the world, seen from one angle.","en ergens hangt een druppel dauw aan een web, met de hele ochtend erin.":"and somewhere a drop of dew hangs on a web, with the whole morning in it.","alle dertien gezien. de boom op het eerste vel draagt nu al haar vruchten.":"all thirteen seen. the tree on the first sheet now bears all its fruit.","(tik op een scherf om er weer heen te gaan. de dertien plekken zijn die van franks levensboom)":"(tap a shard to go back to it. the thirteen places are those of frank’s tree of life)","zonder licht staat er niets. het woord zit alleen in de strepen.":"without light there is nothing. the word lives only in the stripes.","een kruimel voer":"a crumb of food","het net droomt":"the net is dreaming","binnenstebuiten gedroomd":"dreamt inside out","een droom: iets van allemaal,\nniets van één":"a dream: something of all,\nnothing of one","het gat galmt na, als een bel die is aangeslagen":"the hole rings on, like a bell that has been struck","de verbondenheid op de rand doorgeknipt: de ruimte valt uiteen":"the connectedness on the edge cut: space falls apart"},"re":[["^scherf (\\d+)$","shard $1"],["^(.+) · (.+) · (do|re|mi|fa|sol|la|si)$","$1 · $2 · $3"],["^(\\d+) scherven · (\\d+) hele bomen$","$1 shards · $2 whole trees"],["^een scherf van 1/(\\d+) van de plaat: het hele woord, alleen vager$","a shard of 1/$1 of the plate: the whole word, only vaguer"],["^1 platworm · 1 groeit nog bij$","1 flatworm · 1 still growing"],["^(\\d+) platwormen · (\\d+) groei(?:t|en) nog bij$","$1 flatworms · $2 still growing"],["^(\\d+) platwormen · allemaal heel$","$1 flatworms · all whole"],["^1 veertje diep · (.+) keer vergroot · nog steeds dezelfde varen$","1 leaflet deep · enlarged $1 times · still the same fern"],["^(\\d+) veertjes diep · (.+) keer vergroot · nog steeds dezelfde varen$","$1 leaflets deep · enlarged $2 times · still the same fern"],["^([\\d.,]+) van de 79\\.800 draden over: het weet het nog, alleen trager en vager$","$1 of the 79,800 wires left: it still knows, only slower and vaguer"],["^([\\d.,]+) slagen ingevouwen$","folded in $1 turns"],["^([\\d.,]+) slagen ingevouwen: zie je haar nog\\?$","folded in $1 turns: can you still see it?"],["^([\\d.,]+) slagen de andere kant op ingevouwen$","folded in $1 turns the other way"],["^([\\d.,]+) slagen de andere kant op ingevouwen: zie je haar nog\\?$","folded in $1 turns the other way: can you still see it?"],["^op de huid: ([\\d.,]+) lichtjes\\. het gat is precies zo groot als wat het weet\\.$","on its skin: $1 small lights. the hole is exactly as big as what it knows."],["^dit punt is terug te lezen uit (\\d+)% van de rand$","this point can be read back from $1% of the edge"],["^1 tegel gelopen, en de rand is nog even ver$","walked 1 tile, and the edge is as far away as ever"],["^([\\d.,]+) tegels gelopen, en de rand is nog even ver$","walked $1 tiles, and the edge is as far away as ever"],["^(\\d+) van de dertien scherven gezien\\. in elke scherf: wat je er deed\\.$","$1 of the thirteen shards seen. in every shard: what you did there."],["^liniaal van (\\d+)$","ruler of $1"],["^liniaal van (\\d+): (\\d+) lang$","ruler of $1: $2 long"]]};</script>
 <script>/* nunki:taal, door scripts/build.py direct na het label gezet in elke wand die
@@ -170,14 +269,12 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
 <script>/* nunki:touch, door scripts/build.py inline in elke wand gezet (direct na <body>,
    dus vóór de scripts van de wand zelf). Niet in de wanden bewerken, wel hier.
 
-   Zorgt dat geluid en aanraking ook op telefoon en iPad overkomen:
-   1. geluid klinkt ook als de stilknop van de iPhone aan staat (Audio Session 'playback');
-   2. op touch-schermen een luidsprekertje: tik voor geluid, nog eens voor stil;
-   3. vinger even stilhouden en dan bewegen: je vinger is dan de hand (de muis) op
+   Zorgt dat aanraking ook op telefoon en iPad overkomt (het geluid staat in klank.js):
+   1. vinger even stilhouden en dan bewegen: je vinger is dan de hand (de muis) op
       de wand, en de pagina scrolt niet. loslaten en vegen scrolt weer gewoon;
-   4. kantelen, schudden en het kompas: NUNKI.tilt {x,y}, het event 'nunki:shake',
-      NUNKI.heading. pas na een eerste tik, en iOS vraagt eerst toestemming;
-   5. NUNKI.buzz(ms): een tik voelbaar maken waar het toestel dat kan.
+   2. kantelen, schudden en het kompas: NUNKI.tilt {x,y}, het event 'nunki:shake',
+      NUNKI.heading. pas na een eerste tik op de wand, en iOS vraagt eerst toestemming;
+   3. NUNKI.buzz(ms): een tik voelbaar maken waar het toestel dat kan.
 
    De wand kiest via window.NUNKI_CFG (ook door build.py gezet):
    hand: 'move' (de vinger beweegt de muis), 'press' (ook ingedrukt, voor tekenen), 'off'
@@ -189,30 +286,12 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   // the words, in the language chosen for the site (set by the mark block, nunki:lang)
   var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
   var C = window.NUNKI_CFG || {};
-  var N = window.NUNKI = { tilt: { x: 0, y: 0, on: false }, heading: null, muted: false, ctx: [], hand: false, buzz: buzz, motion: motionOn };
+  var N = window.NUNKI = Object.assign(window.NUNKI || {}, { tilt: { x: 0, y: 0, on: false }, heading: null, hand: false, buzz: buzz, motion: motionOn });
   var coarse = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && 'ontouchstart' in window);
   N.touch = coarse;
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
-  // ---- 1. sound that is heard, and that stays off when you turned it off ----
-  var Orig = window.AudioContext || window.webkitAudioContext;
-  if (Orig) {
-    var Wrapped = function (o) { var c = o === undefined ? new Orig() : new Orig(o); track(c); return c; };
-    Wrapped.prototype = Orig.prototype;
-    try { window.AudioContext = Wrapped; if (window.webkitAudioContext) window.webkitAudioContext = Wrapped; } catch (e) {}
-  }
-  function track(c) {
-    // without this an iPhone with its silent switch on plays nothing at all
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-    var resume = c.resume.bind(c);
-    c.resume = function () { return N.muted ? Promise.resolve() : resume(); };
-    c._nunkiResume = resume;
-    N.ctx.push(c);
-    if (N.muted) try { c.suspend(); } catch (e) {}
-  }
-  var playing = function () { for (var i = 0; i < N.ctx.length; i++) if (N.ctx[i].state === 'running') return true; return false; };
-
-  // ---- 5. a tap you can feel ----
+  // ---- 3. a tap you can feel ----
   var sw = null;
   function buzz(ms) {
     try {
@@ -237,74 +316,35 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   var css = document.createElement('style');
   css.textContent =
     'html{touch-action:manipulation}body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
-    '.nunki-snd{position:fixed;z-index:61;right:clamp(10px,1.5vw,22px);bottom:max(12px,env(safe-area-inset-bottom));width:42px;height:42px;border:0;border-radius:21px;padding:0;' +
-    'display:flex;align-items:center;justify-content:center;color:#2a251f;background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);' +
-    'box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent;transition:opacity .4s}' +
-    '.nunki-snd svg{width:22px;height:22px}.nunki-snd .w{opacity:0;transition:opacity .3s}.nunki-snd.on .w{opacity:1}.nunki-snd.on .x{opacity:0}.nunki-snd .x{transition:opacity .3s}' +
-    '.nunki-tip{position:fixed;z-index:61;right:calc(clamp(10px,1.5vw,22px) + 50px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 6px);max-width:min(68vw,330px);padding:7px 12px;border-radius:15px;' +
-    'font:400 .92rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next",Helvetica,sans-serif;color:#2a251f;background:rgba(246,241,228,.95);' +
-    'box-shadow:0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}' +
+    '.nunki-tip{position:fixed;z-index:61;right:clamp(10px,1.5vw,22px);bottom:max(14px,env(safe-area-inset-bottom));max-width:min(78vw,340px);padding:10px 18px;border-radius:22px;' +
+    'font:500 16px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--nunki-ink);background:var(--nunki-bg);' +
+    'opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}' +
     '.nunki-tip.on{opacity:1;transform:none}' +
     '.nunki-hand{position:fixed;z-index:59;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;' +
     'box-shadow:0 0 0 2px rgba(255,248,228,.75),0 0 24px 6px rgba(255,226,160,.35),inset 0 0 18px rgba(255,236,190,.35)}' +
     '.nunki-hand.on{opacity:1;transform:scale(1)}' +
-    '@media print{.nunki-snd,.nunki-tip,.nunki-hand{display:none}}';
+    '@media print{.nunki-tip,.nunki-hand{display:none}}';
   document.head.appendChild(css);
 
-  // ---- 2. the little speaker ----
-  var btn = null, tip = null;
-  if (C.sound !== false) {
-    btn = document.createElement('button');
-    btn.className = 'nunki-snd';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', W('geluid aan of uit', 'sound on or off'));
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" fill-opacity=".12"/>' +
-      '<g class="w"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></g>' +
-      '<g class="x"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>';
-    document.body.appendChild(btn);
-    tip = document.createElement('div'); tip.className = 'nunki-tip'; tip.setAttribute('aria-live', 'polite');
-    document.body.appendChild(tip);
-    var sync = function () { btn.classList.toggle('on', !N.muted && playing()); };
-    setInterval(sync, 600);
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (N.muted) {
-        N.muted = false;
-        N.ctx.forEach(function (c) { c._nunkiResume(); });
-      } else if (playing()) {
-        N.muted = true;
-        N.ctx.forEach(function (c) { try { c.suspend(); } catch (x) {} });
-      } else {
-        if (typeof window.audio === 'function') { try { window.audio(); } catch (x) {} }
-        N.ctx.forEach(function (c) { c._nunkiResume(); });
-        if (!N.ctx.length) say(W('tik op de wand, dan klinkt hij', 'tap the wall, and it sounds'), 3500);
-      }
-      buzz(8);
-      motionOn();
-      setTimeout(sync, 80);
-    });
-  }
-  var tipT = 0;
-  function say(t, ms) {
-    if (!tip) return;
-    tip.textContent = t; tip.classList.add('on');
-    clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove('on'); }, ms || 4000);
-  }
-  // the first two visits: say once what the speaker and a still finger do
+  // ---- the first two visits: say once what a still finger does ----
   var seen = +(store('nunki:touchtip') || 0);
-  if (seen < 2 && btn) {
-    store('nunki:touchtip', String(seen + 1));
-    setTimeout(function () { if (!playing()) say(W('tik voor geluid', 'tap for sound'), 3800); }, 2200);
-    if (C.hand && C.hand !== 'off') setTimeout(function () { say(W('houd je vinger even stil en beweeg: dan voelt de wand je hand', 'hold your finger still for a moment, then move: the wall feels your hand'), 5200); }, 6800);
+  if (seen < 2 && C.hand && C.hand !== 'off') {
+    var say = function () {
+      store('nunki:touchtip', String(seen + 1));
+      var tip = document.createElement('div'); tip.className = 'nunki-tip'; tip.setAttribute('aria-live', 'polite'); document.body.appendChild(tip);
+      tip.textContent = W('houd je vinger even stil en beweeg: dan voelt de wand je hand', 'hold your finger still for a moment, then move: the wall feels your hand');
+      setTimeout(function () { tip.classList.add('on'); }, 60);
+      setTimeout(function () { tip.classList.remove('on'); setTimeout(function () { tip.remove(); }, 600); }, 5200);
+    };
+    setTimeout(say, 6000);
   }
 
-  // ---- 3. a finger that is held still becomes the hand ----
+  // ---- 1. a finger that is held still becomes the hand ----
   var mode = C.hand || 'off';
   if (mode !== 'off') {
     var ring = document.createElement('div'); ring.className = 'nunki-hand'; document.body.appendChild(ring);
     var st = null, timer = 0, last = null;
-    var skip = function (el) { return el && el.closest && el.closest('a,button,nav,input,label,select,textarea,summary,.nunki-snd'); };
+    var skip = function (el) { return el && el.closest && el.closest('a,button,nav,input,label,select,textarea,summary'); };
     var fire = function (type, x, y, buttons) {
       var el = document.elementFromPoint(x, y) || document.body, o = { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y, screenX: x, screenY: y, button: type === 'pointermove' ? -1 : 0, buttons: buttons };
       try { el.dispatchEvent(new PointerEvent(type, Object.assign({ pointerType: 'mouse', pointerId: 1, isPrimary: true }, o))); } catch (e) {}
@@ -350,7 +390,7 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
     addEventListener('scroll', function () { if (st && !st.on) end(); }, { passive: true });
   }
 
-  // ---- 4. tilt, shake, compass ----
+  // ---- 2. tilt, shake, compass ----
   var asked = false;
   function motionOn() {
     if (asked || !C.motion) return;
@@ -401,7 +441,7 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   }, { passive: true });
   // the first real tap on the wall may ask for motion (it has to come from a finger)
   if (C.motion) addEventListener('touchend', function f(e) {
-    if (e.target && e.target.closest && e.target.closest('a,nav,.nunki-snd')) return;
+    if (e.target && e.target.closest && e.target.closest('a,nav,.nunki-bar')) return;
     removeEventListener('touchend', f);
     motionOn();
   }, { passive: true });
@@ -413,7 +453,6 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
 <!-- /nunki:seo -->
 <div id="wall"><div id="foil"><canvas></canvas><i></i></div></div>
 <div id="veil"></div>
-<button id="snd" class="nunki-pill" data-nunki-bar type="button" aria-label="geluid aan of uit">geluid</button>
 <script>
 // ---------------------------------------------------------------------------
 // scherf — een muur over hoe alles in elkaar zit.
@@ -556,7 +595,7 @@ function shine(c,s,t){const q=(t-s.shine)/1.5;if(!(q>=0&&q<1))return;const k=s.t
   c.font=k.sz+'px '+FF;c.textAlign='center';c.textBaseline='alphabetic';let f=k.sz;const w=c.measureText(TRL(k.s)).width;if(w>860){f=k.sz*860/w;c.font=f+'px '+FF}c.fillStyle=g;c.fillText(TRL(k.s),800,k.y)}
 
 // ---------------- geluid: pas na een tik ----------------
-let AC=null,MAS=null,NB=null,BED=null,MUTE=false,TOFF=0;const NOW=()=>AC.currentTime+TOFF;try{MUTE=localStorage.getItem('nunki:scherf:snd')==='0'}catch(e){}
+let AC=null,MAS=null,NB=null,BED=null,MUTE=false,TOFF=0;const NOW=()=>AC.currentTime+TOFF;
 const VOL=.5,SHP=[],DRONE=.021;
 // elke scherf heeft een eigen grondtoon: een trap die blijft dalen (d, c, a, g, f, en weer d)
 const STEP=[0,2,5,7,9], semi=i=>-STEP[((i%5)+5)%5]-12*Math.floor(i/5), PENT=[0,3,5,7,10];
@@ -624,11 +663,7 @@ const DR={};
 function drone(k,f,v,type){if(!AC||MUTE)return;let d=DR[k];
   if(!d){if(v<=0)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=0;o.connect(g);g.connect(MAS);o.start();d=DR[k]={o,g}}
   const n=NOW();d.o.frequency.setTargetAtTime(f,n,.05);d.g.gain.setTargetAtTime(v,n,.09)}
-const sndB=document.getElementById('snd');
-function sndLabel(){sndB.classList.toggle('off',MUTE);sndB.textContent=TRL('geluid');sndB.setAttribute('aria-label',TRL('geluid aan of uit'))}
-sndB.addEventListener('click',()=>{MUTE=!MUTE;try{localStorage.setItem('nunki:scherf:snd',MUTE?'0':'1')}catch(e){}
-  if(MUTE){if(MAS)MAS.gain.setTargetAtTime(0,AC.currentTime,.05)}else{au();if(MAS)MAS.gain.setTargetAtTime(VOL,AC.currentTime,.05)}sndLabel()});
-sndLabel();if(FAST)sndB.style.display='none';
+window.audio=au;   // het geluid van de site (scripts/klank.js)
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(!MUTE)AC.resume()});
 
 // ---------------- wat de wand van je onthoudt ----------------
