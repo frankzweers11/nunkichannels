@@ -1,5 +1,5 @@
 {
- "_flitsen": "1beecf5a4b",
+ "_flitsen": "f670652681",
  "adem": {
   "bron": "88c85b77a5",
   "talen": [
@@ -282,8 +282,12 @@
    "en": "4f9752b204"
   },
   "klank": {
-   "sleutel": "2c98272ba5",
-   "duur": 8
+   "sleutel": "e6da9fd008",
+   "duur": 8,
+   "talen": [
+    "nl",
+    "en"
+   ]
   }
  },
  "zelfportret-opus-5-6-neiging": {

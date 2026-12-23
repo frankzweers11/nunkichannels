@@ -77,6 +77,7 @@ const REGIE = {
   'zelfportret-opus-5-6-neiging': { vraag: '', duur: 7, voor: 12, schaal: 1.5, crf: 32, lap: [['*(1-.6*luwte)', ''], ['windtijd>1.8&&', 'false&&']], vooraf: h => h.js('neiging.wind()') },
 };
 // Wat er voor het geluid anders moet dan in de regie (vier spaties inspringen: zo houdt zenders.py ze uit elkaar)
+//   stem: true  de opnames uit scripts/stem/<slug>.json horen erbij, en elke taal krijgt een eigen spoor
 const KLANK = {
     // de wind waait alleen als de wand echt loopt
     'zelfportret-sonnet-5-5': { vraag: '', voor: 14, lap: [], tempo: 1 },
@@ -84,6 +85,9 @@ const KLANK = {
     'zelfportret-opus-5-5': { vraag: '', voor: 15, lap: [], rond: false, doe: null },
     // in de wind klinkt niets; op de radio zegt het veld wat je ziet: zoals jij de wind ziet
     'zelfportret-opus-5-6-neiging': { doe: (t, h) => h.een('zeg', t >= .7) && h.js("neiging.zeg('wind')") },
+    // je gaat het oor in, en daar staat de eerste zin. van veraf mompelt de lijn, dan zegt de opgenomen stem hem, net als op
+    // de wand, en daarna mompelt ze verder. hij duurt tot 7,4 seconden, dus de weg erheen begint net voor de lus
+    'zelfportret-opus-5-6-luisteraar': { stem: true, vooraf: h => h.js('setTimeout(()=>scrollTo(0,__luister.stand().zit[0].a),1800)'), doe: (t, h) => t > 2 && h.js('__luister.stand().spreekt||scrollTo(0,0)') },
 };
 const NAAD = .6; // zoveel klinkt het eind van het geluid door in het begin
 const STANDAARD = { tempo: 1, vraag: '?fast', duur: 6, voor: 8, naad: 1, schaal: 1, kaart: true, crf: 25 };
@@ -121,6 +125,10 @@ async function neem(slug, taal, bron, uit, y, los, klank) {
   let html = fs.readFileSync(bron, 'utf8');
   for (const [a, b] of r.lap || []) { if (!html.includes(a)) throw new Error(`lap past niet meer op ${slug}: ${a}`); html = html.replace(a, () => b); }
   html = html.replace('</head>', () => `<style>.t-${taal === 'nl' ? 'en' : 'nl'}{display:none!important}${r.css || ''}</style></head>`);
+  if (r.stem) {
+    const zinnen = JSON.parse(fs.readFileSync(new URL(`stem/${slug}.json`, import.meta.url), 'utf8'))[taal], i = html.lastIndexOf('</body>');
+    html = html.slice(0, i) + `<script type="application/json" id="nunki-stem">${JSON.stringify({ taal, zinnen }).replace(/<\//g, '<\\/')}</script>` + html.slice(i);
+  }
   const kopie = uit + '.html'; fs.writeFileSync(kopie, html);
   const chrome = process.env.NUNKI_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const lang = Math.round((r.duur + r.naad + (klank ? NAAD : 0)) * BEELD), aanloop = Math.round(r.voor * BEELD), duurt = i => Math.round((i + 1) * 1000 / BEELD) - Math.round(i * 1000 / BEELD);
