@@ -74,7 +74,7 @@ const REGIE = {
   'zelfportret-sonnet-5-6': { vraag: '', duur: 9, voor: 3, css: '#geluid{display:none!important}', lap: [['reach(k);', 'reach(11);'], ['const rate = voorbij ? 110 : 12;', 'const rate = 22;'], ['lim = voorbij ? 11 : 7', 'lim = 1e9']], doe: async (t, h) => { if (h.een('a', t >= 0)) await h.js('__sneeuw.nucleate()'); } },
   // de tekst wijkt, je gaat het oor in en weer terug: scrollen van 1665 tot 2665 is daar de weg van heel het hoofd naar het oor
   'zelfportret-opus-5-6-luisteraar': { vraag: '?af', kaart: false, crf: 32, duur: 8, voor: 2, naad: .4, css: '#knoppen,#toelichting{visibility:hidden!important}', doe: (t, h) => { const weg = zacht((t - .4) / .6) - zacht((t - 7.2) / .7), in_ = (t - 1) / 2.8, uit = (t - 4.4) / 2.7; return h.js(`document.getElementById('bij').style.cssText+=';transition:none;opacity:${1 - weg}';scrollTo(0,${t < 1 || t > 7.2 ? 0 : 1665 + 1000 * (Math.max(0, Math.min(1, in_)) - Math.max(0, Math.min(1, uit)))})`); } },
-  'zelfportret-opus-5-6-neiging': { vraag: '', duur: 7, voor: 12, schaal: 1.5, crf: 32, css: '#windknop{visibility:hidden!important}', lap: [['*(1-.6*luwte)', '']], vooraf: h => h.js('document.getElementById("windknop").click()') },
+  'zelfportret-opus-5-6-neiging': { vraag: '', duur: 7, voor: 12, schaal: 1.5, crf: 32, lap: [['*(1-.6*luwte)', ''], ['windtijd>1.8&&', 'false&&']], vooraf: h => h.js('neiging.wind()') },
 };
 // Wat er voor het geluid anders moet dan in de regie (vier spaties inspringen: zo houdt zenders.py ze uit elkaar)
 const KLANK = {
@@ -82,6 +82,8 @@ const KLANK = {
     'zelfportret-sonnet-5-5': { vraag: '', voor: 14, lap: [], tempo: 1 },
     // op de lus hangt het doek stil onder de lamp; je hoort het weefgetouw waar het vandaan komt
     'zelfportret-opus-5-5': { vraag: '', voor: 15, lap: [], rond: false, doe: null },
+    // in de wind klinkt niets; op de radio zegt het veld wat je ziet: zoals jij de wind ziet
+    'zelfportret-opus-5-6-neiging': { doe: (t, h) => h.een('zeg', t >= .7) && h.js("neiging.zeg('wind')") },
 };
 const NAAD = .6; // zoveel klinkt het eind van het geluid door in het begin
 const STANDAARD = { tempo: 1, vraag: '?fast', duur: 6, voor: 8, naad: 1, schaal: 1, kaart: true, crf: 25 };

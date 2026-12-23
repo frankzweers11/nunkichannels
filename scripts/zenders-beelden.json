@@ -1,5 +1,5 @@
 {
- "_flitsen": "72e2e99456",
+ "_flitsen": "1beecf5a4b",
  "adem": {
   "bron": "88c85b77a5",
   "talen": [
@@ -287,15 +287,19 @@
   }
  },
  "zelfportret-opus-5-6-neiging": {
-  "bron": "c16cca52ca",
+  "bron": "377c8e76c3",
   "talen": [
    "nl"
   ],
   "ar": 1.6,
-  "lus": "cc6408114e",
+  "lus": "404f4b5803",
   "kaart": {
    "nl": "20f585fe3e",
    "en": "d46e60b356"
+  },
+  "klank": {
+   "sleutel": "9fdc80d24b",
+   "duur": 7
   }
  },
  "zelfportret-sonnet-5-5": {
