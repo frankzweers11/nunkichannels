@@ -51,6 +51,7 @@
     try { var c = new A(); c.resume(); return c; } catch (e) { return null; }
   }
   window.NUNKI_LEEN = function (w) { if (!nu || !leen || w !== nu.f.contentWindow) return null; var c = leen; leen = null; return c; };
+  window.NUNKI_VOORRAAD = function () { return reserve.pop() || null; };
   window.NUNKI_ADRES = function (h, w) { if (nu ? w === nu.f.contentWindow : !w) history.replaceState(history.state, '', h); };
   window.NUNKI_OPEN = function (u) {
     if (nu && isThuis(u) && new URL(u).pathname === eigen) { history.pushState(null, '', u); dicht(); return; }
@@ -377,6 +378,8 @@
       var A = window.NUNKI_AC || window.AudioContext || window.webkitAudioContext; if (!A) return;
       // in een venster (openen.js) ligt er een klaar die al mag spelen
       if (!opt.voet) try { if (parent !== window && parent.NUNKI_LEEN) ac = parent.NUNKI_LEEN(window); } catch (e) {}
+      // terug met de knop van de browser is geen klik in de pagina: dan een uit de voorraad
+      if (!ac && window.NUNKI_VOORRAAD) ac = window.NUNKI_VOORRAAD();
       try { ac = ac || new A(); } catch (e) { return; }
       var b = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = b.getChannelData(0), G = function (v, n) { var g = ac.createGain(); g.gain.value = v; g.connect(n); return g; };
       for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.0004 ? 3 : 1);
@@ -500,7 +503,7 @@
     open.addEventListener('click', opent); knop.addEventListener('click', opent);
     var wegT = 0;
     addEventListener('nunki:weg', function () { weg = true; stil(); clearTimeout(lt); film.pause(); if (ac) { klankUit(0.1); uitG.gain.setTargetAtTime(0, ac.currentTime, 0.12); wegT = setTimeout(function () { ac.suspend(); }, 700); } });
-    addEventListener('nunki:terug', function () { weg = false; clearTimeout(wegT); stil(); var n = opt.terug && opt.terug(); if (n) { pos = n; laad(n); } toon = null; stand(); if (ac) { uitG.gain.cancelScheduledValues(0); uitG.gain.value = 0.6; if (klonk) wek(); } stond = 0; vraag(); inkomst(); });
+    addEventListener('nunki:terug', function () { weg = false; clearTimeout(wegT); stil(); var n = opt.terug && opt.terug(); if (n) { pos = n; laad(n); } toon = null; stand(); if (ac) { uitG.gain.cancelScheduledValues(0); uitG.gain.value = 0.6; } wek(); stond = 0; vraag(); inkomst(); });
     var p1 = 0;
     draaiknop(draai, function () { stil(); p1 = pos; }, function (som) { zet(p1 + som / (Math.PI * 0.66)); }, function () { ga(pos, 360); },
       verder);
@@ -526,7 +529,8 @@
 
     // ---- de knop voor de ruis, en de eerste aanraking die hem laat klinken ----
     stem.addEventListener('click', function () {
-      var uit = klonk && mag(); try { sessionStorage.setItem('nunki:ruis', uit ? 'uit' : 'aan'); } catch (e) {}
+      var uit = klonk && mag(); // uit is alleen de radio; aan is aan, ook op de volgende wand
+      try { sessionStorage.setItem('nunki:ruis', uit ? 'uit' : 'aan'); if (!uit && !opt.voet) sessionStorage.setItem('nunki:geluid', 'aan'); } catch (e) {}
       if (uit) { if (ac) { klankUit(); ac.suspend(); } } else { gegroet = false; begroet(); }
       stand();
     });

@@ -51,6 +51,7 @@
     try { var c = new A(); c.resume(); return c; } catch (e) { return null; }
   }
   window.NUNKI_LEEN = function (w) { if (!nu || !leen || w !== nu.f.contentWindow) return null; var c = leen; leen = null; return c; };
+  window.NUNKI_VOORRAAD = function () { return reserve.pop() || null; };
   window.NUNKI_ADRES = function (h, w) { if (nu ? w === nu.f.contentWindow : !w) history.replaceState(history.state, '', h); };
   window.NUNKI_OPEN = function (u) {
     if (nu && isThuis(u) && new URL(u).pathname === eigen) { history.pushState(null, '', u); dicht(); return; }

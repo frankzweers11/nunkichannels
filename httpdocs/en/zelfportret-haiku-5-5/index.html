@@ -174,7 +174,8 @@
   var C = window.NUNKI_KLANK || { geluid: false };
   var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
   var N = window.NUNKI = { ctx: [], muted: false };
-  var bewaar = function (v) { try { if (v === undefined) return sessionStorage.getItem('nunki:geluid'); sessionStorage.setItem('nunki:geluid', v); } catch (e) { return null; } };
+  // aan of uit op een wand gaat mee naar huis: de eigen stand van de radio daar (nunki:ruis) vervalt
+  var bewaar = function (v) { try { if (v === undefined) return sessionStorage.getItem('nunki:geluid'); sessionStorage.setItem('nunki:geluid', v); sessionStorage.removeItem('nunki:ruis'); } catch (e) { return null; } };
   var gestart = false, sinds = -1e9, uitT = 0, slaapt = false, leen = null;
   try { if (parent !== window && parent.NUNKI_LEEN) leen = parent.NUNKI_LEEN(window); } catch (e) {}
 
