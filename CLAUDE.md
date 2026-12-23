@@ -26,6 +26,7 @@ Statische site, zie [README.md](README.md) voor indeling, build en deploy. Taal 
 ## Testen
 
 - Zonder Xcode: `node scripts/test.mjs <slug> --shot|--prof|--phone` draait Playwright WebKit (of `--engine chrome`). Eenmalig `npm install && npx playwright-core install webkit`. Er is één node (Herd, v22); Homebrew-node is verwijderd.
+- iPhone en iPad: eerst Playwright (`--phone`, een paar seconden per wand), en de iOS-simulator van Xcode als laatste ronde voor wat alleen in echte iOS-Safari te zien is: tikken, de adresbalk, geluid na de eerste tik, naar huis. Wanneer welke, en hoe: [documentatie/software.md](documentatie/software.md), "Op een iPhone testen".
 - Alles buiten de wanden: `node scripts/test-site.mjs` (zoeker, ruis, meeloop, lussen, gids, filmspeler, geluid van elke wand, naar huis met geluid, wisselen tussen wanden, voet onder een wand, telefoon) op nunkichannels.test; `--alleen alle` maakt een beeld van elke zender.
 - Geef een wand een `?still`- of `?fast`-modus die synchroon tekent zonder rAF, anders hangt headless Chrome met `--virtual-time-budget`.
 - Geluid is niet hoorbaar in de sessie: meet het via `OfflineAudioContext` en `sox`. Patronen, Fable 5 en Haiku 5.5 hebben daar een testhaak voor (`window.__fable.offline(sec, script)`, `window.__haiku.offline(...)`): bouw de geluidsgraaf op een offline context, speel per frame wat de wand doet en lees dB per 250 ms. Ruis door een smal filter verliest veel energie, dus meet elk geluid los. Richtwaarden: bed rond −45 dB, tikken −25 tot −40.
