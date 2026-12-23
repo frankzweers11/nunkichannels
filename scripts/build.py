@@ -452,19 +452,14 @@ MARK_CSS = LANG_CSS + """
 @media print{.nunki-mark{display:none}}
 """
 
-MARK_JS = (
-    "(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;"
-    "addEventListener('scroll',function(){var s=scrollY;"
-    "if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();"
-)
-
 
 # Rechtsboven, op dezelfde hoogte en in dezelfde stijl als het label linksboven:
 # het geluid (scripts/klank.js) en de taalwissel, en links daarvan de eigen knoppen van
 # een wand (film, bewaard). Een wand zet data-nunki-bar op zo'n knop, of roept
 # NUNKI_BAR(el) aan; de knop schuift dan in de rij. De kleur is die van de zender.
 BAR_CSS = """
-.nunki-bar{position:fixed;z-index:61;top:clamp(10px,1.7vh,18px);right:clamp(10px,1.5vw,22px);display:flex;align-items:center;gap:8px;pointer-events:none}
+.nunki-bar{position:fixed;z-index:61;top:clamp(10px,1.7vh,18px);right:clamp(10px,1.5vw,22px);display:flex;align-items:center;gap:8px;pointer-events:none;transition:opacity .4s ease}
+.nunki-bar.nm-min{opacity:0}
 .nunki-bar>*{pointer-events:auto;position:relative!important;inset:auto!important;margin:0!important;flex:none}
 .nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){display:flex!important;align-items:center;justify-content:center;gap:6px;height:40px!important;min-width:40px;padding:0 17px!important;box-sizing:border-box;
   border:0!important;border-radius:20px!important;box-shadow:none!important;cursor:pointer;color:var(--nunki-ink)!important;background:var(--nunki-bg)!important;
@@ -472,11 +467,12 @@ BAR_CSS = """
   -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-appearance:none;appearance:none;transition:opacity .4s ease}
 .nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):hover{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
 .nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):focus-visible{outline:3px solid var(--nunki-ink)!important;outline-offset:3px}
+.nunki-bar.nm-min>*{pointer-events:none!important}
 .nunki-bar [hidden]{display:none!important}
 .nunki-bar .nunki-pill[aria-pressed="true"]{color:var(--nunki-bg)!important;background:var(--nunki-ink)!important}
 .nunki-lng i{display:none;font-style:normal}
 @media (max-width:600px){.nunki-bar{gap:6px}.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){padding:0 13px!important}.nunki-lng span{display:none}.nunki-lng i{display:block}}
-@media (prefers-reduced-motion:reduce){.nunki-bar *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.nunki-bar,.nunki-bar *{transition:none!important}}
 @media print{.nunki-bar{display:none}}
 """
 
@@ -499,8 +495,45 @@ BAR_JS = (
     "e.preventDefault();window.NUNKI_SETLANG(o)});"
     "['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});"
     "window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,b.querySelector('.nunki-snd'))};"
-    "function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}"
+    "function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),function(e){window.NUNKI_BAR(e)})}"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();"
+)
+
+
+# Alleen de n blijft staan: de naam ernaast en alle knoppen rechtsboven vallen samen weg (nm-min)
+# zodra je naar beneden scrolt, en anders na RUST seconden. Ze komen terug als je omhoog scrolt
+# of bovenaan bent, als de muis of een vinger bij de bovenrand komt, met Tab, en als een eigen
+# knop van de wand iets nieuws te zeggen heeft (een gevonden hartje, een bewaarde kaart).
+RUST = 6
+WEG_JS = (
+    "(function(){var m=document.querySelector('.nunki-mark'),b=document.querySelector('.nunki-bar');if(!m||!b)return;"
+    "var D=document.documentElement,y=0,k=0,vast=performance.now()+1500,mx=-1,my=-1,muis=matchMedia('(hover:hover)'),klaar=false;"
+    "function zet(w){m.classList.toggle('nm-min',w);b.classList.toggle('nm-min',w)}"
+    "function tab(){try{return !!b.querySelector(':focus-visible')}catch(e){return false}}"
+    f"function toon(ms){{zet(false);clearTimeout(k);k=setTimeout(rust,ms||{RUST}000)}}"
+    "function rust(){if(document.hidden||tab()||performance.now()<vast||muis.matches&&document.querySelector('.nunki-mark:hover,.nunki-bar:hover'))k=setTimeout(rust,1500);else zet(true)}"
+    # het doorveren onderaan een pagina op iOS telt niet als omhoog scrollen
+    "addEventListener('scroll',function(){var s=Math.max(0,Math.min(scrollY,D.scrollHeight-innerHeight));"
+    "if(s<=140){y=s;toon()}else if(s>y+4){y=s;if(!tab()){clearTimeout(k);var w=vast-performance.now();if(w>0)k=setTimeout(rust,w+50);else zet(true)}}"
+    "else if(s<y-4){y=s;toon()}},{passive:true});"
+    # alleen een muis die echt beweegt: scrollen onder een stille muis geeft ook pointermove
+    "addEventListener('pointermove',function(e){var n=mx<0||e.clientX===mx&&e.clientY===my;mx=e.clientX;my=e.clientY;"
+    "if(!n&&e.pointerType!=='touch'&&my<84)toon()},{capture:true,passive:true});"
+    # een vinger bij de bovenrand haalt ze terug. staat daar een verborgen knop, dan is de tik voor de rij:
+    # hij drukt die knop niet in en komt ook niet op de wand (die begint anders een film of gaat open)
+    "var slik=false;function eet(e){if(!slik)return;e.stopImmediatePropagation();if(e.type==='click'){e.preventDefault();slik=false}"
+    "else if(e.type==='pointerup'||e.type==='pointercancel')setTimeout(function(){slik=false},400)}"
+    "addEventListener('pointerdown',function(e){var w=b.classList.contains('nm-min'),r,l,q;slik=false;mx=e.clientX;my=e.clientY;if(my>=84)return;toon();"
+    "if(w&&mx>b.getBoundingClientRect().left-10){l=b.querySelector('.nunki-lng');r=l.getBoundingClientRect();"
+    # ligt er iets overheen (een venster van de wand), dan is de tik daarvoor
+    "q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);slik=!!(q&&l.contains(q));eet(e)}},true);"
+    "['touchstart','touchend','mousedown','mouseup','pointerup','pointercancel','click'].forEach(function(t){addEventListener(t,eet,{capture:true,passive:t!=='click'})});"
+    "b.addEventListener('focusin',function(){if(tab())toon()});"
+    "addEventListener('load',function(){klaar=true;toon()});"
+    "var in_=window.NUNKI_BAR;window.NUNKI_BAR=function(el){in_(el);if(!el||el._nb)return;el._nb=1;var w=function(){return el.textContent+el.title},t=w();"
+    "new MutationObserver(function(){var n=w();if(n===t)return;t=n;if(klaar){vast=performance.now()+3000;toon(b.classList.contains('nm-min')?4000:0)}})"
+    ".observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['title']})};"
+    "toon()})();"
 )
 
 
@@ -516,7 +549,7 @@ def mark_block(page: dict, lang: str) -> str:
         f'<a class="nunki-mark" href="{home}" title="{esc(site_t("home", lang))}" aria-label="{aria}">'
         f'{LOGO_SVG}<span class="nm-name">{bi(b["nl"]["title"], b["en"]["title"])}</span></a>\n'
         f"<style>{BAR_CSS}</style>{bar_html(lang, alt)}\n"
-        f"<script>{MARK_JS}{BAR_JS}</script>\n{MARK_END}"
+        f"<script>{BAR_JS}{WEG_JS}</script>\n{MARK_END}"
     )
 
 
