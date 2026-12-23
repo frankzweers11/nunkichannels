@@ -5,7 +5,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "89809aef46"
  },
  "cel": {
   "bron": "f03db1c726",
@@ -13,7 +14,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "2108aa127f"
  },
  "getij": {
   "bron": "07d0f050ab",
@@ -21,7 +23,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "25da6acdd0"
  },
  "hart": {
   "bron": "5b9f83d9aa",
@@ -29,10 +32,11 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "f6ac167b0b"
  },
  "lieve-nunki": {
-  "bron": "ca3c1fd7da",
+  "bron": "650266c80a",
   "talen": [
    "nl"
   ],
@@ -44,7 +48,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "d20e499c52"
  },
  "ringen": {
   "bron": "0293b1f1b6",
@@ -52,7 +57,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "8ceb9eb0f4"
  },
  "scherf": {
   "bron": "1c726dee24",
@@ -60,7 +66,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "2ad597637d"
  },
  "velden": {
   "bron": "adb13d9089",
@@ -68,7 +75,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "79e9c7ca8c"
  },
  "vuur": {
   "bron": "db10d14df8",
@@ -76,7 +84,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "b4163b157a"
  },
  "zelfportret-claude": {
   "bron": "210302ba6b",
@@ -84,7 +93,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "85c9240a2e"
  },
  "zelfportret-fable-5": {
   "bron": "2c343dfdca",
@@ -92,14 +102,16 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "2789474891"
  },
  "zelfportret-fable-5-2": {
   "bron": "946888a3a6",
   "talen": [
    "nl"
   ],
-  "ar": 2.7102
+  "ar": 2.7102,
+  "lus": "faf593f7a7"
  },
  "zelfportret-haiku-5-5": {
   "bron": "55b504490c",
@@ -107,7 +119,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "2954b0361f"
  },
  "zelfportret-opus-5-5": {
   "bron": "d732bf230c",
@@ -115,7 +128,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "8fc091bacd"
  },
  "zelfportret-opus-5-6": {
   "bron": "0b6b2ffb79",
@@ -123,7 +137,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "9cd5610000"
  },
  "zelfportret-opus-5-6-luisteraar": {
   "bron": "80f4dae1e2",
@@ -131,14 +146,16 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "29c14e498c"
  },
  "zelfportret-opus-5-6-neiging": {
   "bron": "c16cca52ca",
   "talen": [
    "nl"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "c8bb77d8e1"
  },
  "zelfportret-sonnet-5-5": {
   "bron": "d14e67d2ce",
@@ -146,7 +163,8 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "be224dfb80"
  },
  "zelfportret-sonnet-5-6": {
   "bron": "7a2c2c8686",
@@ -154,6 +172,7 @@
    "nl",
    "en"
   ],
-  "ar": 1.6
+  "ar": 1.6,
+  "lus": "78c1bff4f1"
  }
 }

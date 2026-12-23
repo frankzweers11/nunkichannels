@@ -1128,6 +1128,7 @@ def main() -> None:
 
     # alles buiten de wanden: homepage, gids, filmspelers, nav.js en nav.css
     zenders.maak_beelden(sys.modules[__name__], sources, positions)
+    zenders.maak_lussen(sys.modules[__name__], sources, positions)
     extra = zenders.schrijf(sys.modules[__name__], pages, site)
     write_sitemap(site, pages, extra)
     print(f"Built {len(pages)} pages in {len(LANGS)} languages → {PAGES_JSON.relative_to(ROOT)}")

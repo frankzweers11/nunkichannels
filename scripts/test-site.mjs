@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Test alles buiten de wanden (zoeker, gids, filmspeler, voet onder een wand) in WebKit.
 //
-//   node scripts/test-site.mjs [--url https://nunkichannels.test] [--out .cache/test] [--alleen zoeker,gids,film,voet,telefoon]
+//   node scripts/test-site.mjs [--url https://nunkichannels.test] [--out .cache/test] [--alleen zoeker,lussen,gids,film,voet,telefoon]
 //
 // Draait op de lokale preview (Herd). Schrijft screenshots en zegt per stap goed of FOUT.
 import { webkit } from 'playwright-core';
@@ -63,6 +63,20 @@ const delen = {
     const p = await blad('/');
     for (let i = 1; i <= N; i++) { await p.evaluate(i => NUNKI_ZOEKER.ga(i, 1), i); await p.waitForTimeout(500); await foto(p, 'z' + String(i).padStart(2, '0')); }
     zeg('alle zenders getoond', !p.fouten.length, p.fouten.join(' | '));
+  },
+  // elke zender heeft een lus, in de goede taal, en die speelt
+  async lussen() {
+    await Promise.all(['', '/en'].flatMap(l => [0, 1].map(async deel => {
+      const p = await blad(l + '/'), stil = [];
+      for (let i = 1 + deel; i <= N; i += 2) {
+        await p.evaluate(i => NUNKI_ZOEKER.ga(i), i);
+        const speelt = await p.waitForFunction(i => { const v = document.querySelector('.zk-open video'); return +v.dataset.nr === i && v.classList.contains('aan') && v.currentTime > .1; }, i, { timeout: 9000 }).then(() => 1, () => 0);
+        if (!speelt) stil.push(Z[i - 1].slug);
+      }
+      zeg(`lussen spelen ${l || '/nl'} ${deel ? 'even' : 'oneven'}`, !stil.length && !p.fouten.length, [...stil, ...p.fouten].join(' | '));
+    })));
+    const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true, reducedMotion: 'reduce' }), p = await c.newPage(); await p.goto(U + '/#hart'); await p.waitForTimeout(2000);
+    zeg('minder beweging: geen lus', await p.evaluate(() => !document.querySelector('.zk-open video').src));
   },
   async gids() {
     const p = await blad('/gids/'); await foto(p, 'gids', { fullPage: true });

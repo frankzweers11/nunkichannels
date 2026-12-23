@@ -23,9 +23,11 @@ from PIL import Image, ImageDraw, ImageFont
 HIER = Path(__file__).resolve().parent
 REGISTER = HIER / "zenders.json"
 VORM = HIER / "site"
+LUSSEN = HIER / "lussen.mjs"
 SLEUTELS = HIER / "zenders-beelden.json"  # waaruit elk beeld gemaakt is; klopt het nog, dan blijft het staan
 
 BEELD_VERSIE = "1"  # ophogen om alle beelden opnieuw te maken
+LUS_VERSIE = "3"  # ophogen om alle lussen opnieuw op te nemen
 VENSTER = (1600, 1000)
 SCHAAL = 1.5
 MATEN = {"g": 2400, "m": 1400, "k": 720}  # breedtes: groot, midden, klein
@@ -135,7 +137,7 @@ def maak_beelden(b, bronnen: list[tuple[str, dict]], posities: dict[str, int]) -
         if film:
             bron = b.disk(film["bron"])
             wat = kort(bron.read_bytes()) if bron.is_file() else "geen"
-            sleutel = kort(f"{BEELD_VERSIE}|{MATEN}|{wat}|{film.get('still')}|{film.get('lus')}|{snede}")
+            sleutel = kort(f"{BEELD_VERSIE}|{MATEN}|{wat}|{film.get('still')}|{film.get('lus')}|srgb|{snede}")
         else:
             schoon = b.clean_for_shot(per[slug])
             sleutel = kort(f"{BEELD_VERSIE}|{MATEN}|{VENSTER}|{SCHAAL}|{posities.get(slug, 0)}|{snede}|{schoon}")
@@ -181,6 +183,70 @@ def maak_beelden(b, bronnen: list[tuple[str, dict]], posities: dict[str, int]) -
         SLEUTELS.write_text(json.dumps(sleutels, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _lus_rel(slug: str, lang: str) -> str:
+    return f"/images/zenders/lus/{'' if lang == 'nl' else lang + '/'}{slug}.mp4"
+
+
+def maak_lussen(b, bronnen: list[tuple[str, dict]], posities: dict[str, int]) -> None:
+    """De stille lus van elke wand voor de zoeker, opgenomen door scripts/lussen.mjs. Alleen wat
+    veranderde (de wand, of zijn regel in de regie) wordt opnieuw opgenomen. Kan dat hier niet,
+    dan blijft staan wat er is: zonder lus toont de zoeker de still."""
+    sleutels = json.loads(SLEUTELS.read_text(encoding="utf-8")) if SLEUTELS.is_file() else {}
+    regie = LUSSEN.read_text(encoding="utf-8")
+    per = {p["slug"]: html for html, p in bronnen}
+    werk = []
+    for z in zenders(b, [p for _h, p in bronnen]):
+        slug = z["slug"]
+        if z.get("film") or slug not in sleutels:
+            continue
+        schoon, snede = b.clean_for_shot(per[slug]), z.get("uitsnede")
+        regel = re.findall(rf"^  '?{re.escape(slug)}'?: .*$|^const STANDAARD.*$", regie, re.M)
+        sleutel = kort(f"{LUS_VERSIE}|{posities.get(slug, 0)}|{snede}|{regel}|{schoon}")
+        talen = sleutels[slug]["talen"]
+        if sleutels[slug].get("lus") != sleutel or not all(b.disk(_lus_rel(slug, l)).is_file() for l in talen):
+            werk.append((slug, sleutel, schoon, snede, talen))
+    if not werk:
+        return
+    chrome = b.find_chrome()
+    if not (chrome and shutil.which("node") and shutil.which("ffmpeg") and (HIER.parent / "node_modules" / "playwright-core").is_dir()):
+        print(f"  ! lussen van {', '.join(w[0] for w in werk)} niet opgenomen: daarvoor zijn Chrome, ffmpeg, node en 'npm install' nodig")
+        return
+    print(f"  lussen: {len(werk)} opnieuw ({', '.join(w[0] for w in werk)})")
+
+    def neem(taak, laatste=False):
+        slug, lang, schoon, snede = taak
+        doel = b.disk(_lus_rel(slug, lang))
+        with tempfile.TemporaryDirectory() as td:
+            bron, uit = Path(td) / "bron.html", Path(td) / "lus.mp4"
+            bron.write_text(schoon, encoding="utf-8")
+            try:
+                r = subprocess.run(["node", str(LUSSEN), slug, lang, str(bron), str(uit), str(posities.get(slug, 0))], cwd=HIER.parent, timeout=400,
+                                   capture_output=True, text=True, env={**os.environ, "NUNKI_CHROME": chrome, "NUNKI_SNEDE": ",".join(map(str, snede or []))})
+                goed, fout = r.returncode == 0 and uit.is_file(), r.stderr.strip()
+            except subprocess.TimeoutExpired:
+                goed, fout = False, "duurde te lang"
+            if laatste and not goed:
+                print(f"  ! lus van {slug} ({lang}): {fout[:400]}")
+            if not goed:
+                return False
+            doel.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(uit), doel)
+            os.chmod(doel, 0o644)
+        return True
+
+    with ThreadPoolExecutor(3) as ex:
+        taken = [(w[0], l, w[2], w[3]) for w in werk for l in w[4]]
+        gelukt = dict(zip([t[:2] for t in taken], ex.map(neem, taken)))
+    for t in taken:  # een groot doek (de luisteraar) valt om als er andere opnames naast draaien: dan nog eens, alleen
+        gelukt[t[:2]] = gelukt[t[:2]] or neem(t, True)
+    for slug, sleutel, _s, _u, talen in werk:
+        if all(gelukt[slug, l] for l in talen):
+            sleutels[slug]["lus"] = sleutel
+            if "en" not in talen:
+                b.drop(_lus_rel(slug, "en"))
+    SLEUTELS.write_text(json.dumps(sleutels, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def _film_beelden(b, slug: str, film: dict) -> None:
     """De strook met beeldjes onder de speler, en de stille lus voor de zoeker."""
     ff, bron = shutil.which("ffmpeg"), b.disk(film["bron"])
@@ -203,7 +269,7 @@ def _film_beelden(b, slug: str, film: dict) -> None:
         d = e - a
         subprocess.run([ff, "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", str(bron), "-an", "-filter_complex",
                         f"[0:v]scale=1600:-2,fps=24,settb=AVTB,split[x][y];[x]trim=1:{d},setpts=PTS-STARTPTS[m];[y]trim=0:1,setpts=PTS-STARTPTS[k];"
-                        f"[m][k]xfade=transition=fade:duration=1:offset={d - 2},format=yuv420p[v]",
+                        f"[m][k]xfade=transition=fade:duration=1:offset={d - 2},format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=iec61966-2-1[v]",
                         "-map", "[v]", "-c:v", "libx264", "-crf", "25", "-preset", "slow", "-movflags", "+faststart", str(doel / "lus.mp4")], check=False)
         if (doel / "lus.mp4").is_file():
             os.chmod(doel / "lus.mp4", 0o644)
@@ -264,6 +330,9 @@ def _data(b, Z: list[dict], reg: dict, lang: str) -> list[dict]:
         lus = b.HTTPDOCS / z["slug"] / "film" / "lus.mp4"
         if film and film.get("lus") and lus.is_file():
             d["lus"] = f"/{z['slug']}/film/lus.mp4?v={kort(lus.read_bytes())[:6]}"
+        elif not film and k["talen"] and b.disk(_lus_rel(z["slug"], bl)).is_file():
+            rel = _lus_rel(z["slug"], bl)
+            d["lus"] = f"{rel}?v={kort(b.disk(rel).read_bytes())[:6]}"
         uit.append(d)
     return uit
 

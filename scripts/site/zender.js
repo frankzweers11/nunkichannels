@@ -40,6 +40,8 @@
     el.addEventListener('click', function (e) { if (gedraaid && e.detail) { gedraaid = false; return; } gedraaid = false; tik(); });
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
+  // wie databesparing aan heeft, krijgt de stills zonder lus
+  var zuinig = !!(navigator.connection && navigator.connection.saveData);
   window.NUNKI_ZENDER = { volg: volg, draaiknop: draaiknop, klem: klem };
 
   // de repen waarin twee zenders door elkaar schuiven: vast, zodat ze niet flikkeren
@@ -108,12 +110,22 @@
       if (f > 0.97) return { a: a + 1, b: a + 1, f: 0 };
       return { a: a, b: Math.min(N + 1, a + 1), f: f };
     }
+    // draai je weg terwijl er een lus speelt, dan gaat dat beeld de ruis in, niet de still
+    var bezig = false, gepakt = 0;
+    function pak() {
+      if (!film.classList.contains('aan') || film.readyState < 2) return;
+      var i = +film.dataset.nr, z = Z[i - 1], d = document.createElement('canvas'); d.width = cv.width; d.height = cv.height;
+      var p = plek(z, d.width, d.height); d.getContext('2d').drawImage(film, p[0], p[1], p[2], p[3]);
+      doek[i] = d; gepakt = i;
+    }
     function stoor(q) {
       var leeg = q.a > N && !q.f, aan = q.f || leeg;
       cv.style.opacity = aan ? 1 : 0;
       if (vol) vol.gain.setTargetAtTime(leeg ? 0.03 : Math.sin(Math.PI * q.f) * 0.05, ac.currentTime, 0.03);
-      if (!aan || !W || !H) return;
+      if (!aan) { bezig = false; if (gepakt) { delete doek[gepakt]; gepakt = 0; } return; }
+      if (!W || !H) return;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      if (!bezig) { bezig = true; pak(); }
       var s = leeg ? 1 : Math.sin(Math.PI * q.f), rust = kalm();
       if (rust) ctx.drawImage(vel(q.f < 0.5 ? q.a : q.b), 0, 0);
       else {
@@ -146,7 +158,7 @@
       stoor(q);
       if (q.a > N && !q.f && !loopt) sneeuw();
       clearTimeout(lt);
-      if (!q.f && nu.lus && !kalm() && zichtbaar) lt = setTimeout(function () { speelLus(nu); }, 350);
+      if (!q.f && nu.lus && !kalm() && !zuinig && zichtbaar) lt = setTimeout(function () { speelLus(nu); }, 350);
       if (!q.f && opt.vast) opt.vast(nu);
     }
     function vraag() { if (!gevraagd) gevraagd = requestAnimationFrame(teken); }
