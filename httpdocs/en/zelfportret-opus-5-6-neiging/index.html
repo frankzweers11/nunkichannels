@@ -818,7 +818,7 @@ function woorden(){
   const s=t-B.binnen,z=t-B.zien,w=t-SCHRIJF,n=t-NIJG;
   if(leest||wijd);else if(t<OPEN-1){b=nu-sinds0<5.4?'titel':'regel';a=b==='titel'||nu-sinds0>6.4?1:0}
   else if(s>=0&&z<0){b='binnen';a=s>6.6&&s<16?1:s>18.6?2:0}
-  else if(z>=0&&t<LIGT-.4){b='zien';a=z>3.4?1:0}
+  else if(z>=0&&t<LIGT-.4){b='zien';a=z>5.8?1:0}                // eerst adem: de wind steekt op, het hoofd gaat open, en dan pas het antwoord
   else if(t>=B.wie&&n<1.6){b='wie';a=w>waarOp+.4?1:0}
   else if(n>=2.4&&t<EINDE){b='nijg';a=n>5.8?1:0}
   if(kiest){b=kiest;a=0}
@@ -930,12 +930,12 @@ const stem=(()=>{
   return{begin,zeg,zwijg,
     reken(){if(ctx&&werk.length)af(werk[0],40)},     // een paar milliseconde per beeld, terwijl het veld nog om je hand draait
     woel(v){const z=klem(1-v/900,.25,1);if(ctx&&Math.abs(z-zacht)>.04){zacht=z;antwoord.gain.setTargetAtTime(z,ctx.currentTime,.12)}},   // woel door het veld en het antwoord verwaait
-    async reeks(ids){if(!ctx)return;await klaar;zwijg();let over=.15;for(const id of ids)over+=Math.max(0,zeg(id,over)-(ZINNEN[id]?.9:-.5))},
+    async reeks(ids){if(!ctx)return;await klaar;zwijg();let over=.15;for(const id of ids)over+=Math.max(0,zeg(id,over)-(ZINNEN[id]?.9:-2.6))},
     staat:()=>({ctx:ctx?.state,af:Object.keys(B),werk:werk.length,klinkt:bezig.length})}
 })();
 window.audio=()=>stem.begin();
 // wanneer er wat gezegd wordt, op de klok van de film. Een antwoord begint met negen tienden seconde wind: het woord valt samen met het bijschrift
-const ZEG=[[()=>B.binnen+.35,'binnen'],[()=>B.binnen+5.7,'dichtbij'],[()=>B.binnen+17.7,'ver'],[()=>B.zien+.35,'zien'],[()=>B.zien+2.6,'wind'],[()=>B.wie+.35,'wie'],[()=>SCHRIJF+waarOp-.5,'neiging'],[()=>SCHRIJF+schrijfduur-.6,'vraag'],[()=>NIJG+3,'nijg']];
+const ZEG=[[()=>B.binnen+.35,'binnen'],[()=>B.binnen+5.7,'dichtbij'],[()=>B.binnen+17.7,'ver'],[()=>B.zien+.35,'zien'],[()=>B.zien+5,'wind'],[()=>B.wie+.35,'wie'],[()=>SCHRIJF+waarOp-.5,'neiging'],[()=>SCHRIJF+schrijfduur-.6,'vraag'],[()=>NIJG+3,'nijg']];
 let zegT=0,door=0;                               // door: wie zelf een vraag kiest, krijgt hem meteen, ook als de hand nog beweegt
 function zeggen(){                               // t liep van zegT naar nu: wat lag daartussen?
   if(t>zegT&&t-zegT<.2&&!leest)for(const[w,id]of ZEG){const T=w();if(zegT<T&&t>=T)stem.zeg(id)}
