@@ -287,18 +287,18 @@
   }
  },
  "zelfportret-opus-5-6-neiging": {
-  "bron": "377c8e76c3",
+  "bron": "26bc579d8a",
   "talen": [
    "nl"
   ],
   "ar": 1.6,
-  "lus": "404f4b5803",
+  "lus": "83924f7341",
   "kaart": {
    "nl": "20f585fe3e",
    "en": "d46e60b356"
   },
   "klank": {
-   "sleutel": "9fdc80d24b",
+   "sleutel": "23ef22bebc",
    "duur": 7
   }
  },

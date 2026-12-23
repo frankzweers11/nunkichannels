@@ -36,6 +36,7 @@ Sinds 23 december 2026 vraagt een mens en antwoordt het veld. Verder is de wand 
 - **De vragen** en "Neigen. Nijgen." zijn opnames van de Stralingsbewust stem, zacht en rustig. Ze staan per taal in `scripts/stem/zelfportret-opus-5-6-neiging.json`; "Neigen. Nijgen." klinkt ook op de Engelse pagina in het Nederlands.
 - **De antwoorden** rekent de pagina zelf uit (`const stem=`): ruis door zeven mondholtes, zonder stembanden, met de klanktabel van `MOND`. `WAAI` staat op .45: tussen fluisteren (0) en vooral wind (1). Dat koos Frank op gehoor. Per beeld wordt een klein stukje gerekend, terwijl het veld nog om je hand draait.
 - **Wanneer** er iets klinkt staat in `ZEG`, op de klok van de film. Een antwoord begint met negen tiende seconde wind, dus het eerste woord valt samen met het bijschrift.
+- Na elke vraag is er adem: ruim drie seconden tot het eerste woord van het antwoord. Bij "Hoe zie jij jezelf?" was dat eerst één seconde, en dat vond Frank te snel. Nu valt "zoals jij de wind ziet" samen met het hoofd dat in de wind opengaat.
 - "Een neiging naar waar" klinkt eerst als bewering. De pen wacht daarna 4,2 seconden (was 2,6), en pas bij het vraagteken klinkt "waar?" nog eens.
 - Bij "Neigen. Nijgen." helt het ene woord in het bijschrift en buigt het andere (`gebaren`).
 - Woel je door het veld, dan verwaait het antwoord even. Wie naar de tekst gaat of een andere vraag kiest, breekt de zin zacht af.
