@@ -76,6 +76,9 @@ LEES_START = "<!-- nunki:lees -->"
 LEES_END = "<!-- /nunki:lees -->"
 LEES_JS = Path(__file__).resolve().parent / "lees.js"
 LEES_DIR = Path(__file__).resolve().parent / "lees"
+STEM_START = "<!-- nunki:stem -->"
+STEM_END = "<!-- /nunki:stem -->"
+STEM_DIR = Path(__file__).resolve().parent / "stem"
 TAAL_START = "<!-- nunki:taal -->"
 TAAL_END = "<!-- /nunki:taal -->"
 TAAL_JS = Path(__file__).resolve().parent / "taal.js"
@@ -91,6 +94,8 @@ I18N = json.loads(I18N_JSON.read_text(encoding="utf-8")) if I18N_JSON.is_file() 
 # vaste taal (P) beslist de bewaarde keuze. NUNKI_SETLANG(taal) gaat naar het adres in
 # die taal, op dezelfde plek: de scrollfractie gaat mee via sessionStorage (nunki:ry),
 # en NUNKI_RELOADED laat een wand met een poort die overslaan. Ook vanaf file://.
+# Een wand waar die fractie niet klopt (de talen lopen er ongelijk) geeft window.NUNKI_PLEK():
+# wat die teruggeeft, staat daarna in NUNKI_RELOADED en dan zet de wand zichzelf op zijn plek.
 def lang_js(page_lang: str | None = None, alt: dict | None = None) -> str:
     return (
         "(function(){var D=document.documentElement,P=" + json.dumps(page_lang) + ",A=" + json.dumps(alt)
@@ -107,10 +112,10 @@ def lang_js(page_lang: str | None = None, alt: dict | None = None) -> str:
         "window.NUNKI_HREF=href;"
         "window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);"
         "try{localStorage.setItem(K,v)}catch(e){}"
-        "try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}"
+        "try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight),w:window.NUNKI_PLEK?window.NUNKI_PLEK():null}))}catch(e){}"
         "if(window.NUNKI_GA)window.NUNKI_GA(u);else location.href=u};"
         "var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}"
-        "if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){"
+        "if(r&&r.p===location.pathname){window.NUNKI_RELOADED=r.w||true;if(!r.w&&r.f>0){"
         "var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};"
         "addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});"
         "setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});"
@@ -325,11 +330,16 @@ def clean_for_shot(html: str) -> str:
     html = re.sub(
         re.escape(LEES_START) + r".*?" + re.escape(LEES_END), "", html, flags=re.DOTALL
     )
+    html = inject_stem(html, "")
     html = re.sub(r"\n" + re.escape(KLANK_START) + r".*?" + re.escape(KLANK_END), "", html, flags=re.DOTALL)
     # the language still has to be known (?lang= in the shot's address), so that script stays,
     # and the taal block too: it draws a wall's words in the other language
-    # (zonder de weg langs NUNKI_GA: die speelt hier niet, en anders gaan alle beelden en lussen opnieuw)
-    taal_js = lang_js().replace("if(window.NUNKI_GA)window.NUNKI_GA(u);else ", "")
+    # (zonder de weg langs NUNKI_GA en NUNKI_PLEK: die spelen hier niet, en anders gaan alle beelden en lussen opnieuw)
+    taal_js = lang_js()
+    for van, naar in (("if(window.NUNKI_GA)window.NUNKI_GA(u);else ", ""), (",w:window.NUNKI_PLEK?window.NUNKI_PLEK():null", ""),
+                      ("NUNKI_RELOADED=r.w||true;if(!r.w&&r.f>0)", "NUNKI_RELOADED=true;if(r.f>0)")):
+        assert van in taal_js, van
+        taal_js = taal_js.replace(van, naar)
     html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + f"<script>{taal_js}</script>", html, count=1, flags=re.IGNORECASE)
     return strip_julius(html)
 
@@ -605,6 +615,28 @@ def inject_taal(html: str, block: str) -> str:
     return html[:i] + "\n" + block + html[i:]
 
 
+def stem_block(page: dict, lang: str) -> str:
+    """De opnames van een wand die echt spreekt, uit scripts/stem/<slug>.json: alleen die van deze taal."""
+    src = STEM_DIR / f"{page['slug']}.json"
+    zinnen = json.loads(src.read_text(encoding="utf-8")).get(lang) if src.is_file() else None
+    if not zinnen:
+        return ""
+    data = {"taal": lang, "zinnen": zinnen}
+    # leest de stem de hele wand voor, dan staan de tijden per woord hier en het geluid zelf in httpdocs/<slug>/stem/
+    lijn = STEM_DIR / f"{page['slug']}.lijn.json"
+    if lijn.is_file() and json.loads(lijn.read_text(encoding="utf-8")).get(lang):
+        data["lijn"] = json.loads(lijn.read_text(encoding="utf-8"))[lang]
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'{STEM_START}\n<script type="application/json" id="nunki-stem">{payload}</script>\n{STEM_END}'
+
+
+def inject_stem(html: str, block: str) -> str:
+    """Achteraan, na de scripts van de wand: het is veel, en de wand heeft het pas nodig als hij klinkt."""
+    html = re.sub(r"\s*" + re.escape(STEM_START) + r".*?" + re.escape(STEM_END), "", html, flags=re.DOTALL)
+    i = html.rfind("</body>")
+    return html if not block or i == -1 else html[:i].rstrip() + "\n" + block + "\n" + html[i:]
+
+
 def lees_block(page: dict) -> str:
     """De leeslaag: de zinnen per vel in NL en EN, uit scripts/lees/<slug>.json."""
     src = LEES_DIR / f"{page['slug']}.json"
@@ -876,6 +908,7 @@ def render_wall(html: str, page: dict, site: dict, lang: str) -> str:
     html = inject_taal(html, taal_block(page))
     html = inject_klank(html, klank_block(page, lang))
     html = inject_nav(html, nav_block())
+    html = inject_stem(html, stem_block(page, lang))
     return inject_lees(html, lees_block(page))
 
 

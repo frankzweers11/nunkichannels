@@ -1,5 +1,5 @@
 {
- "_flitsen": "561197ecb0",
+ "_flitsen": "72e2e99456",
  "adem": {
   "bron": "88c85b77a5",
   "talen": [
@@ -270,19 +270,19 @@
   }
  },
  "zelfportret-opus-5-6-luisteraar": {
-  "bron": "1b51fd6651",
+  "bron": "33d6eee072",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "ec95b933ce",
+  "lus": "f1a3789484",
   "kaart": {
    "nl": "b43776fc8a",
    "en": "4f9752b204"
   },
   "klank": {
-   "sleutel": "4a0bae2b68",
+   "sleutel": "2c98272ba5",
    "duur": 8
   }
  },
