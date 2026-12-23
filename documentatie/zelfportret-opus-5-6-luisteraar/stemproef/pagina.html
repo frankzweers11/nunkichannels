@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luisterproef: negen zinnen</title>
+<style>
+@font-face{font-family:Piazzolla;src:url(__FONT__) format("woff2");font-weight:100 900}
+:root{--p:#7aa7cb;--i:#0f2136;--w:#f6fbff}
+*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--i);font:19px/1.5 Piazzolla,Georgia,serif;padding:40px 22px 210px}
+main{max-width:780px;margin:auto}h1{font-size:38px;line-height:1.1;font-weight:600;margin:0 0 12px}p{margin:0 0 12px;max-width:60ch}
+.r{padding:24px 0;border-top:1.5px solid #0f213640}.z{font-size:26px;line-height:1.35;margin:0 0 14px;text-wrap:pretty}
+.z span{transition:color .12s,text-shadow .12s}.z.speelt span{color:#0f2136a6}.z.speelt span.nu{color:var(--w);text-shadow:0 0 14px #ffffffb0}.z.speelt span.was{color:var(--i)}
+.k{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.let{font-size:17px;margin:12px 0 0}
+button,label.b{font:600 18px/1 Piazzolla,Georgia,serif;color:var(--i);background:transparent;border:1.5px solid var(--i);border-radius:24px;min-height:46px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+button:hover,label.b:hover{background:#ffffff38}button[aria-pressed=true]{background:var(--i);color:var(--w)}:is(button,input):focus-visible{outline:3px solid var(--w);outline-offset:3px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--i);margin:0}
+.v{position:fixed;left:0;right:0;bottom:0;background:var(--p);border-top:1.5px solid var(--i);padding:14px 22px}.v>div{max-width:780px;margin:auto;display:flex;flex-wrap:wrap;gap:10px}
+#uit{flex:1 1 100%;min-width:0;font:16px/1 ui-monospace,Menlo,monospace;color:var(--i);background:#ffffff40;border:0;border-radius:8px;padding:11px 12px}
+@media(max-width:600px){body{padding-bottom:180px}h1{font-size:31px}.z{font-size:23px}button,label.b{padding:0 15px;font-size:17px}.v{padding:12px 16px}.v>div{gap:8px}.v :is(button,label.b){padding:0 12px;font-size:16px}#uit{flex:1 1 0}}
+</style>
+<main><h1>Negen zinnen voor de luisteraar</h1>
+<p>Klik op een opname om hem te horen. De laatste die je bij een zin aanklikt, is je keuze.</p>
+<p>Met "zoals in de wand" hoor je het gemompel eronder. Dat zakt weg zodra de stem een zin zegt.</p><div id="rs"></div></main>
+<div class="v"><div><button id="alles">Speel mijn keuzes</button><label class="b"><input type="checkbox" id="wand" checked>zoals in de wand</label><button id="kop">Kopieer</button><input id="uit" readonly aria-label="Mijn keuzes"></div></div>
+<script>
+const R=__RIJ__,BED="__BED__",$=i=>document.getElementById(i),K=R.map(()=>0),B=[],Z=[],buf={};
+let ac,droog,galm,bed,bedG,src=null,nu=null,beurt=0;
+const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let n=0;n<s.length;n++)u[n]=s.charCodeAt(n);return u.buffer};
+const lees=t=>new Promise((a,b)=>ac.decodeAudioData(bytes(t),a,b));
+function ctx(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();droog=ac.createGain();droog.connect(ac.destination);galm=ac.createGain();galm.gain.value=0;
+  const c=ac.createConvolver(),n=ac.sampleRate*1.9|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const q=ir.getChannelData(k);let lp=0;for(let i=0;i<n;i++){const u=i/ac.sampleRate;lp+=((Math.random()*2-1)-lp)*(.42*Math.exp(-u*1.6)+.05);q[i]=lp*Math.exp(-u*3.4)*(u<.012?u/.012:1)}}
+  c.buffer=ir;galm.connect(c);c.connect(ac.destination);bedG=ac.createGain();bedG.gain.value=0;bedG.connect(ac.destination)}
+  if(ac.state!=='running')ac.resume();return ac}
+async function bedAan(){if(bed)return;bed=ac.createBufferSource();const b=await lees(BED),r=b.sampleRate,over=r*2,n=b.length-over-r*.2|0,l=ac.createBuffer(b.numberOfChannels,n,r);   // de naad van de lus: twee seconden in elkaar over
+  for(let k=0;k<b.numberOfChannels;k++){const x=b.getChannelData(k),y=l.getChannelData(k),o=r*.1|0;for(let i=0;i<n;i++){const u=i<over?i/over:1;y[i]=x[o+i]*Math.sqrt(u)+(u<1?x[o+n+i]*Math.sqrt(1-u):0)}}
+  bed.buffer=l;bed.loop=true;bed.connect(bedG);bed.start()}
+let bedUit;function bedStand(v,c){if(ac)bedG.gain.setTargetAtTime($('wand').checked?v:0,ac.currentTime,c)}
+function stil(){if(src){const s=src;src=null;s.g.gain.setTargetAtTime(0,ac.currentTime,.05);s.stop(ac.currentTime+.3)}if(nu!==null)Z[nu.i].classList.remove('speelt');nu=null}
+async function speel(i,j){const mijn=++speel.n;ctx();const w=$('wand').checked;if(w)bedAan();const k=i+'-'+j;if(!buf[k])buf[k]=await lees(R[i].o[j].a);if(mijn!==speel.n)return 0;
+  stil();clearTimeout(bedUit);const voor=w?.45:.02,t=ac.currentTime+voor,s=ac.createBufferSource();s.buffer=buf[k];s.g=ac.createGain();s.connect(s.g);s.g.connect(droog);s.g.connect(galm);galm.gain.value=w?.22:0;s.start(t);src=s;
+  bedStand(.28,.22);nu={i,t,w:R[i].o[j].w,d:s.buffer.duration};Z[i].classList.add('speelt');teken();window.__laatst={i,j,duur:s.buffer.duration};
+  bedUit=setTimeout(()=>{bedStand(1,.7);bedUit=setTimeout(()=>bedStand(0,1.2),6000)},(voor+s.buffer.duration)*1000);return voor+s.buffer.duration}
+speel.n=0;
+function teken(){if(!nu)return;const t=ac.currentTime-nu.t,sp=Z[nu.i].children;nu.w.forEach((w,n)=>{sp[n].classList.toggle('nu',t>=w[2]&&t<w[3]+.05);sp[n].classList.toggle('was',t>=w[3]+.05)});if(t>nu.d+.1)return stil();requestAnimationFrame(teken)}
+function toon(){R.forEach((r,i)=>B[i].forEach((e,j)=>e.setAttribute('aria-pressed',K[i]===j)));$('uit').value=R.map((r,i)=>r.z+r.o[K[i]].v).join(' ')}
+R.forEach((r,i)=>{const d=document.createElement('section');d.className='r';const z=document.createElement('p');z.className='z';r.o[0].w.forEach((w,n)=>{const s=document.createElement('span');s.textContent=r.tekst.slice(w[0],w[1]);z.append(s,' ')});
+  const k=document.createElement('div');k.className='k';B[i]=r.o.map((o,j)=>{const e=document.createElement('button');e.textContent=o.n;e.setAttribute('aria-label',o.n+' opname van zin '+r.z);e.onclick=()=>{beurt++;K[i]=j;toon();speel(i,j)};k.append(e);return e});Z[i]=z;d.append(z,k);
+  if(r.let){const l=document.createElement('p');l.className='let';l.textContent=r.let;d.append(l)}$('rs').append(d)});toon();
+$('alles').onclick=async()=>{const b=++beurt;ctx();for(let i=0;i<R.length;i++){if(b!==beurt)return;Z[i].scrollIntoView({block:'center',behavior:'smooth'});const s=await speel(i,K[i]);await new Promise(q=>setTimeout(q,s*1000+900))}};
+$('wand').onchange=()=>{if(!ac)return;if($('wand').checked){bedAan();bedStand(nu?.28:1,.4);galm.gain.value=.22;if(!nu){clearTimeout(bedUit);bedUit=setTimeout(()=>bedStand(0,1.2),6000)}}else{bedStand(0,.2);galm.gain.value=0}};
+$('kop').onclick=async()=>{$('uit').select();try{await navigator.clipboard.writeText($('uit').value)}catch(e){document.execCommand('copy')}$('kop').textContent='Gekopieerd';setTimeout(()=>$('kop').textContent='Kopieer',1500)};
+</script></html>

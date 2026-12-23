@@ -5,7 +5,7 @@ Er zijn twee vaste stemmen. Frank heeft ze allebei op gehoor goedgekeurd.
 | Stem | Wat het is | Waar te horen | Kies hem voor |
 |---|---|---|---|
 | **MOND** | Stem uit code: een trillende bron en vijf klankholtes, in de wand zelf berekend | [Opus 5.6](../httpdocs/zelfportret-opus-5-6/index.html), de klas (`var MOND`) | koor, geroezemoes, zingen, losse klanken, een stem die live meebeweegt |
-| **Stralingsbewust stem** | Menselijke stem uit ElevenLabs, model `eleven_v4`, als opname in de wand | [Fable 5.2](../httpdocs/zelfportret-fable-5-2/index.html), de woorden voor blauw (`const VO`) | woorden of zinnen die je echt moet verstaan, en andere talen |
+| **Stralingsbewust stem** | Menselijke stem uit ElevenLabs, model `eleven_v4`, als opname in de wand | [Fable 5.2](../httpdocs/zelfportret-fable-5-2/index.html), de woorden voor blauw (`const VO`); [Opus 5.6 luistert](../httpdocs/zelfportret-opus-5-6-luisteraar/index.html), de hele tekst (Nederlands en Engels) | woorden of zinnen die je echt moet verstaan, en andere talen |
 
 Al het andere geluid op de wanden komt uit code. Past MOND, neem dan MOND: dat kost niets en houdt de pagina klein. Een opname maken kost tegoed; doe dat alleen als Frank erom vraagt.
 
@@ -31,6 +31,15 @@ node --env-file=.env scripts/stem.mjs cy "glas" .cache/stem/glas-2.mp3 58 # ande
 2. `keuze.json` bewaart die keuze.
 3. `zet-in.py` knipt de stilte weg, maakt de woorden even luid (rond -18 dB RMS, piek tot -1,5) en zet ze als mp3 (mono, 64 kbit/s) in base64 in de wand. Reken op ongeveer 11 kB per seconde.
 4. Daarna `python3 scripts/build.py`.
+
+Voor hele zinnen, met woorden die oplichten terwijl ze klinken, is [zelfportret-opus-5-6-luisteraar/stemproef/](zelfportret-opus-5-6-luisteraar/stemproef/) het voorbeeld:
+
+- `/with-timestamps` geeft per letter de tijd. Dat werkt met onze sleutel.
+- Een aanwijzing tussen haken voor de zin, zoals `[quietly, unhurried]`, stuurt hoe v4 spreekt. Ze wordt niet uitgesproken.
+- Zo'n aanwijzing werkt ongeveer honderd letters. Daarna valt v4 terug op zijn gewone stem (gemeten: 5 dB luider en voller), ook als je haar in de tekst herhaalt. Lange tekst neem je dus op in stukjes van één tot drie zinnen, elk met de aanwijzing vooraan.
+- v4 kostte in december 2026 een half tegoed per teken, de aanwijzing telt mee.
+- Leest een stem een hele wand voor, zet het geluid dan per alinea in `httpdocs/<slug>/stem/` en alleen de tijden in de pagina. Voorbeeld: [zelfportret-opus-5-6-luisteraar/voorlezen/](zelfportret-opus-5-6-luisteraar/voorlezen/).
+- De opnames staan per taal in `scripts/stem/<slug>.json`; `scripts/build.py` zet alleen die van de eigen taal in de pagina (`#nunki-stem`).
 
 In de wand:
 

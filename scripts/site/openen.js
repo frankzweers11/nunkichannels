@@ -68,6 +68,8 @@
     var f = document.createElement('iframe'), er = false, vorig = nu;
     // de homepage laat nog zoeken horen tot de wand er is; een film stopt meteen
     if (vorig && !vorig.thuis) slaap(vorig);
+    // ook de wand die zelf de onderste pagina is: anders praat hij door tot de nieuwe er staat
+    else if (!vorig && !isThuis(location.href)) slaap({ f: { contentWindow: window } });
     if (!vorig) [].forEach.call(document.querySelectorAll('video:not([muted])'), function (v) { v.pause(); });
     f.allow = 'autoplay; fullscreen; accelerometer; gyroscope; magnetometer';
     f.style.cssText = 'position:fixed;z-index:2147483000;inset:0;width:100%;height:100%;border:0;margin:0;opacity:0;pointer-events:none;transition:opacity .4s';
@@ -92,7 +94,8 @@
     if (!nu) return;
     var k = nu; nu = leen = null;
     document.body.inert = false; document.body.style.visibility = '';
-    if (was) { document.title = was.titel; D.style.background = was.grond; D.style.overflow = was.over; was = null; if (window.NUNKI && window.NUNKI.wek) window.NUNKI.wek(); }
+    if (was) { document.title = was.titel; D.style.background = was.grond; D.style.overflow = was.over; was = null; }
+    if (window.NUNKI && window.NUNKI.wek) window.NUNKI.wek();
     dispatchEvent(new CustomEvent('nunki:terug'));
     slaap(k); k.f.style.opacity = 0; k.f.style.pointerEvents = 'none'; setTimeout(ruim, 420);
   }

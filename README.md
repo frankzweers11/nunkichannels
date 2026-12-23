@@ -35,6 +35,8 @@ scripts/
   lees/<slug>.json   die zinnen, per vel
   taal.js            de getekende tekst van een wand in de gekozen taal (NUNKI_T); build.py zet het inline in elke wand met een vertaalbestand
   taal/<slug>.json   per wand: zin → vertaling, en regels voor zinnen met getallen
+  stem/<slug>.json   opnames van een wand die echt spreekt, per taal, met de tijd per woord (documentatie/stemmen.md)
+  stem/<slug>.lijn.json   alleen de tijden, als de wand helemaal wordt voorgelezen; het geluid staat in httpdocs/<slug>/stem/
   i18n.json          site-teksten in NL en EN: zoeker, gids, filmspeler, de knoppen bovenin, en titels per wand
   stem.mjs           neemt een zin op met de vaste ElevenLabs-stem (documentatie/stemmen.md)
   deploy.sh          build + rsync naar de VPS (standaard een proef)
@@ -106,7 +108,7 @@ Welke software waarvoor dient staat in [documentatie/software.md](documentatie/s
 ## Een nieuwe wand toevoegen
 
 1. Maak `httpdocs/<slug>/index.html`. Zet `<title>naam · ondertitel</title>` (Nederlands; schrijf je de wand in het Engels, zet dan beide talen in `scripts/i18n.json`) en een `background:#hex` als themakleur.
-2. De pagina moet zonder externe bestanden werken (ook vanaf `file://`) en met `?fast` synchroon een goed still tonen. Eén uitzondering: `lieve-nunki` heeft een mp4 naast zich staan, die pas laadt als je de film start.
+2. De pagina moet zonder externe bestanden werken (ook vanaf `file://`) en met `?fast` synchroon een goed still tonen. Twee uitzonderingen: `lieve-nunki` heeft een mp4 naast zich staan, die pas laadt als je de film start, en de luisteraar heeft zijn voorleesstem per alinea in `stem/`.
 3. Laat de bovenhoeken vrij: build.py plaatst links het naamlabel en rechts het geluid en de taalwissel. Zet het geluid aan in `window.audio()` (of een `function audio()`).
 4. Voeg een beschrijving toe in `scripts/descriptions.json` en `scripts/seo.json` (`{"nl": …, "en": …}`), de titel in de andere taal in `scripts/i18n.json`, en een scrollpositie in `scripts/shots.json`. Getekende tekst vertaal je in `scripts/taal/<slug>.json`.
 5. Zet onderaan `scripts/zenders.json` een regel voor de wand. Vergeet je dat, dan doet hij toch mee, met zijn themakleur, en zegt de build het.
