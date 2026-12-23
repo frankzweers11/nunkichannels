@@ -51,24 +51,23 @@
 </head>
 <body>
 <!-- nunki:mark -->
-<script>(function(){var D=document.documentElement,P="nl",A={"nl": "/vuur/", "en": "/en/vuur/"},K='nunki:lang',q=null,l=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='nl'&&q!=='en')q=null;try{l=localStorage.getItem(K)}catch(e){}l=q||P||(l==='en'?'en':'nl');if(q||P)try{localStorage.setItem(K,l)}catch(e){}window.NUNKI_LANG=l;D.setAttribute('data-lang',l);function href(v){var u=new URL(location.href),c=P&&A&&A[P],p=u.pathname.replace(/index\.html$/,'');u.searchParams.delete('lang');if(!c||!A[v]||(u.protocol==='file:'&&p.slice(-c.length)!==c)){u.searchParams.set('lang',v);return u.href}u.pathname=u.protocol==='file:'?p.slice(0,p.length-c.length)+A[v]+'index.html':A[v];return u.href}window.NUNKI_HREF=href;window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}location.href=u};var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});addEventListener('touchstart',st,{passive:true,once:true});addEventListener('keydown',st,{once:true})},0)})}}})();</script>
-<style>html:not([data-lang="en"]) .t-en{display:none!important}html[data-lang="en"] .t-nl{display:none!important}
+<script>(function(){var D=document.documentElement,P="nl",A={"nl": "/vuur/", "en": "/en/vuur/"},K='nunki:lang',q=null,l=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='nl'&&q!=='en')q=null;try{l=localStorage.getItem(K)}catch(e){}l=q||P||(l==='en'?'en':'nl');if(q||P)try{localStorage.setItem(K,l)}catch(e){}window.NUNKI_LANG=l;D.setAttribute('data-lang',l);function href(v){var u=new URL(location.href),c=P&&A&&A[P],p=u.pathname.replace(/index\.html$/,'');u.searchParams.delete('lang');if(!c||!A[v]||(u.protocol==='file:'&&p.slice(-c.length)!==c)){u.searchParams.set('lang',v);return u.href}u.pathname=u.protocol==='file:'?p.slice(0,p.length-c.length)+A[v]+'index.html':A[v];return u.href}window.NUNKI_HREF=href;window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}if(window.NUNKI_GA)window.NUNKI_GA(u);else location.href=u};var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});addEventListener('touchstart',st,{passive:true,once:true});addEventListener('keydown',st,{once:true})},0)})}}})();</script>
+<style>:root{--nunki-bg:#2c1009;--nunki-ink:#ffb65c}html:not([data-lang="en"]) .t-en{display:none!important}html[data-lang="en"] .t-nl{display:none!important}
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2?v=510b81) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .nunki-mark{position:fixed;z-index:60;top:clamp(10px,1.7vh,18px);left:clamp(10px,1.5vw,22px);display:flex;align-items:center;
-  height:34px;padding:0 14px 0 6px;box-sizing:border-box;border-radius:17px;color:#2a251f;text-decoration:none;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease,background-color .3s ease,box-shadow .3s ease}
-.nunki-mark svg{display:block;width:24px;height:24px;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.nunki-mark .nm-name{display:block;overflow:hidden;max-width:12em;margin-left:7px;white-space:nowrap;
-  font:400 1.06rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-transform:lowercase;transform:translateY(1px);transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
-.nunki-mark.nm-min{padding:0 5px}
+  height:40px;padding:0 18px 0 0;box-sizing:border-box;border-radius:20px;color:var(--nunki-ink);background:var(--nunki-bg);text-decoration:none;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease}
+.nunki-mark svg{display:block;box-sizing:border-box;width:40px;height:40px;flex:none;padding:2px;border-radius:50%;background:var(--nunki-ink);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nunki-mark .nm-name{display:block;overflow:hidden;max-width:14em;margin-left:10px;white-space:nowrap;
+  font:650 17px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112;letter-spacing:0;
+  text-transform:lowercase;transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
+.nunki-mark.nm-min{padding:0}
 .nunki-mark.nm-min .nm-name{max-width:0;margin-left:0;opacity:0}
-.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 14px 0 6px;background:rgba(251,248,239,.97);outline:none}
-.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:12em;margin-left:7px;opacity:1}
-.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-8deg)}
-.nunki-mark:focus-visible{box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0 5px}.nunki-mark .nm-name{display:none}}
+.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 18px 0 0}
+.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:14em;margin-left:10px;opacity:1}
+.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-24deg)}
+.nunki-mark:focus-visible{outline:3px solid var(--nunki-ink);outline-offset:3px}
+@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0}.nunki-mark .nm-name{display:none}}
 @media (prefers-reduced-motion:reduce){.nunki-mark,.nunki-mark svg,.nunki-mark .nm-name{transition:none}}
 @media print{.nunki-mark{display:none}}
 </style>
@@ -76,35 +75,135 @@
 <style>
 .nunki-bar{position:fixed;z-index:61;top:clamp(10px,1.7vh,18px);right:clamp(10px,1.5vw,22px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .nunki-bar>*{pointer-events:auto;position:relative!important;inset:auto!important;margin:0!important;flex:none}
-.nunki-lng{display:flex;align-items:center;height:34px;padding:0 13px;box-sizing:border-box;border:0;border-radius:17px;cursor:pointer;color:#2a251f;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease}
-.nunki-lng span{display:block;transform:translateY(1px);opacity:.34;transition:opacity .3s ease}
-.nunki-lng i{display:block;width:3px;height:3px;margin:2px 7px 0;border-radius:2px;background:currentColor;opacity:.3}
-html:not([data-lang="en"]) .nunki-lng .l-nl,html[data-lang="en"] .nunki-lng .l-en{opacity:1}
-.nunki-lng:hover{background:rgba(251,248,239,.97)}
-.nunki-lng:hover span{opacity:.72}
-html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-lng:hover .l-en{opacity:1}
-.nunki-lng:focus-visible{outline:none;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-.nunki-bar .nunki-pill{display:flex!important;align-items:center;justify-content:center;gap:6px;height:34px!important;min-width:34px;padding:0 13px!important;box-sizing:border-box;
-  border:0!important;border-radius:17px!important;cursor:pointer;color:#2a251f!important;background:rgba(246,241,228,.93)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55)!important;
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif!important;
-  letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease,color .3s ease,opacity .4s ease}
-.nunki-bar .nunki-pill:hover{background:rgba(251,248,239,.97)!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){display:flex!important;align-items:center;justify-content:center;gap:6px;height:40px!important;min-width:40px;padding:0 17px!important;box-sizing:border-box;
+  border:0!important;border-radius:20px!important;box-shadow:none!important;cursor:pointer;color:var(--nunki-ink)!important;background:var(--nunki-bg)!important;
+  font:600 16px/1 Archivo,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-appearance:none;appearance:none;transition:opacity .4s ease}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):hover{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):focus-visible{outline:3px solid var(--nunki-ink)!important;outline-offset:3px}
 .nunki-bar [hidden]{display:none!important}
-.nunki-bar .nunki-pill[aria-pressed="false"],.nunki-bar .nunki-pill.off{color:rgba(42,37,31,.52)!important}
-.nunki-bar .nunki-pill:focus-visible{outline:none!important;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)!important}
-@media (max-width:600px){.nunki-bar{gap:6px}.nunki-lng{padding:0 11px}.nunki-lng i{margin:2px 5px 0}.nunki-bar .nunki-pill{padding:0 11px!important;font-size:1rem!important}}
-@media (prefers-reduced-motion:reduce){.nunki-lng,.nunki-lng span{transition:none}}
+.nunki-bar .nunki-pill[aria-pressed="true"]{color:var(--nunki-bg)!important;background:var(--nunki-ink)!important}
+.nunki-lng i{display:none;font-style:normal}
+@media (max-width:600px){.nunki-bar{gap:6px}.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){padding:0 13px!important}.nunki-lng span{display:none}.nunki-lng i{display:block}}
+@media (prefers-reduced-motion:reduce){.nunki-bar *{transition:none!important}}
 @media print{.nunki-bar{display:none}}
-</style><div class="nunki-bar"><a class="nunki-lng" href="/en/vuur/" hreflang="en"><span class="l-nl" lang="nl">nl</span><i aria-hidden="true"></i><span class="l-en" lang="en">en</span></a></div>
-<script>(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;addEventListener('scroll',function(){var s=scrollY;if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),en=window.NUNKI_LANG==='en',o=en?'nl':'en';k.setAttribute('aria-label',en?'language: english. switch to dutch':'taal: nederlands. wissel naar engels');k.title=en?'nederlands':'english';try{k.href=window.NUNKI_HREF(o)}catch(e){}k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();window.NUNKI_SETLANG(o)});['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,k)};function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();</script>
+</style><div class="nunki-bar"><button class="nunki-snd" type="button" hidden></button><a class="nunki-lng" href="/en/vuur/" hreflang="en" lang="en" aria-label="taal: nederlands. wissel naar engels"><span>english</span><i aria-hidden="true">en</i></a></div>
+<script>(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;addEventListener('scroll',function(){var s=scrollY;if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),en=window.NUNKI_LANG==='en',o=en?'nl':'en';try{k.href=window.NUNKI_HREF(o)}catch(e){}k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();window.NUNKI_SETLANG(o)});['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,b.querySelector('.nunki-snd'))};function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();</script>
 <!-- /nunki:mark -->
+<!-- nunki:klank -->
+<script>window.NUNKI_KLANK={"geluid": true};</script>
+<script>/* nunki:klank, door scripts/build.py inline in elke wand gezet (direct na het label,
+   dus vóór de scripts van de wand zelf). Niet in de wanden bewerken, wel hier.
+
+   Het geluid van de site, op elke wand hetzelfde:
+   1. wie een wand opent vanuit de site, komt binnen met geluid. scripts/site/openen.js maakt
+      tijdens die klik een AudioContext en leent hem uit (NUNKI_LEEN). Wie rechtstreeks op het
+      adres komt, krijgt geluid bij de eerste aanraking: eerder mag het niet van de browser;
+   2. één knop rechtsboven zegt wat een klik doet: 'geluid uit' als het klinkt, anders 'geluid aan';
+   3. window.audio() is de afspraak met de wand: die functie zet zijn geluid aan (en opent
+      zijn eigen begin, als hij dat heeft). Stil maken doet dit script, buiten de wand om.
+
+   window.NUNKI_KLANK komt van build.py; geluid:false voor een wand zonder geluid. */
+(function () {
+  'use strict';
+  var C = window.NUNKI_KLANK || { geluid: false };
+  var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
+  var N = window.NUNKI = { ctx: [], muted: false };
+  var bewaar = function (v) { try { if (v === undefined) return sessionStorage.getItem('nunki:geluid'); sessionStorage.setItem('nunki:geluid', v); } catch (e) { return null; } };
+  var gestart = false, sinds = -1e9, uitT = 0, slaapt = false, leen = null;
+  try { if (parent !== window && parent.NUNKI_LEEN) leen = parent.NUNKI_LEEN(window); } catch (e) {}
+
+  // ---- slapen: er ligt een andere wand overheen (scripts/site/openen.js) ----
+  // de beeldjes staan dan in de wacht, zoals een browser doet met een tabblad dat je niet ziet
+  var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), rij = [], echt = {}, n = 0;
+  window.requestAnimationFrame = function (f) { if (!slaapt) return raf(f); rij.push([--n, f]); return n; };
+  window.cancelAnimationFrame = function (i) { if (i < 0) { rij = rij.filter(function (r) { return r[0] !== i; }); if (echt[i]) caf(echt[i]); } else caf(i); };
+  N.slaap = function () { if (slaapt) return; slaapt = true; stil(); };
+  N.wek = function () {
+    if (!slaapt) return; slaapt = false; clearTimeout(uitT);
+    var r = rij; rij = []; r.forEach(function (x) { echt[x[0]] = raf(x[1]); });
+    if (gestart && !N.muted) N.ctx.forEach(function (k) { op(k); k.door(); });
+  };
+
+  // ---- elke AudioContext van de wand loopt langs één volumeknop ----
+  var Echt = window.AudioContext || window.webkitAudioContext;
+  window.NUNKI_AC = Echt;
+  if (Echt) {
+    var Langs = function (o) { var c = leen || (o === undefined ? new Echt() : new Echt(o)); leen = null; volg(c); return c; };
+    Langs.prototype = Echt.prototype;
+    try { window.AudioContext = Langs; if (window.webkitAudioContext) window.webkitAudioContext = Langs; } catch (e) {}
+  }
+  function volg(c) {
+    // zonder dit speelt een iPhone met de stilknop aan helemaal niets
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    var k = { c: c, vol: c.createGain(), door: c.resume.bind(c) };
+    k.vol.connect(c.destination);
+    try { Object.defineProperty(c, 'destination', { configurable: true, get: function () { return k.vol; } }); } catch (e) {}
+    c.resume = function () { return N.muted || slaapt ? Promise.resolve() : k.door(); };
+    c.addEventListener('statechange', stand);
+    N.ctx.push(k);
+    if (N.muted) { k.vol.gain.value = 0; try { c.suspend(); } catch (e) {} } else if (performance.now() - sinds < 900) op(k);
+    stand();
+  }
+  // langzaam open: wat zich in de stilte heeft opgespaard, is dan al uitgeklonken
+  function op(k) {
+    var g = k.vol.gain, t = k.c.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.setValueAtTime(0, t + .25); g.linearRampToValueAtTime(1, t + 1.1);
+  }
+  function wandAan() {
+    var f = function () { try { if (typeof window.audio === 'function') window.audio(); } catch (e) { console.warn('klank:', e); } };
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', f, { once: true }); else f();
+  }
+  function aan() {
+    clearTimeout(uitT);
+    var weer = N.muted; N.muted = false; gestart = true; sinds = performance.now(); bewaar('aan');
+    N.ctx.forEach(function (k) { if (weer) op(k); if (!document.hidden) k.door(); });
+    wandAan(); stand();
+  }
+  function uit() { N.muted = true; bewaar('uit'); stil(); stand(); }
+  function stil() {
+    clearTimeout(uitT);
+    N.ctx.forEach(function (k) { var g = k.vol.gain, t = k.c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + .18); });
+    uitT = setTimeout(function () { N.ctx.forEach(function (k) { try { k.c.suspend(); } catch (e) {} }); }, 240);
+  }
+  N.aan = aan; N.uit = uit;
+
+  // ---- de knop rechtsboven ----
+  var knop = document.querySelector('.nunki-snd');
+  // pas 'geluid uit' als er echt iets loopt: de browser kan het nog tegenhouden. een wand die zijn
+  // eerste klank nog moet maken (haiku 5.5, adem) staat aan zodra jij hem hebt aangezet
+  function klinktHet() { return !N.muted && (N.ctx.some(function (k) { return k.c.state === 'running'; }) || gestart && !N.ctx.length); }
+  function stand() {
+    if (!knop) return;
+    var klinkt = klinktHet(), t = klinkt ? W('geluid uit', 'sound off') : W('geluid aan', 'sound on');
+    if (knop.textContent !== t) knop.textContent = t;
+  }
+  if (C.geluid === false) return;
+  if (knop) {
+    knop.hidden = false; stand();
+    // wat er stond toen je drukte: een wand kan door datzelfde drukken zelf al gaan klinken
+    var stond = null;
+    addEventListener('pointerdown', function (e) { stond = e.target.closest && e.target.closest('.nunki-snd') ? klinktHet() : null; }, { capture: true, passive: true });
+    knop.addEventListener('click', function (e) { e.stopPropagation(); var was = stond === null || !e.detail ? klinktHet() : stond; stond = null; if (was) uit(); else aan(); });
+  }
+  // anders begint het geluid bij de eerste aanraking; en een browser die het geluid
+  // in slaap heeft gebracht, wordt bij de volgende weer wakker
+  ['pointerup', 'touchend', 'keydown'].forEach(function (n) {
+    addEventListener(n, function (e) {
+      if (N.muted || document.hidden || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift') return;
+      if (e.target && e.target.closest && e.target.closest('.nunki-snd,.nunki-lng,.nunki-mark')) return;
+      if (!gestart) aan(); else N.ctx.forEach(function (k) { if (k.c.state !== 'running') k.c.resume(); });
+    }, { capture: true, passive: true });
+  });
+
+  // ---- binnenkomst ----
+  // via 'open de wand' ligt er een AudioContext klaar die al mag spelen: meteen met geluid.
+  // Wie het in dit bezoek uitzette, houdt het uit.
+  if (bewaar() === 'uit') N.muted = true;
+  if (leen && !N.muted) aan(); else stand();
+})();
+</script>
+<!-- /nunki:klank -->
 <!-- nunki:taal -->
 <script>window.NUNKI_TAAL={"lang":"nl","tr":{"vuur":"fire","een muur over wat ons aansteekt":"a wall about what sets us alight","(je draagt een gloeiend kooltje · tik: een vonk · houd vast: vuurwerk)":"(you carry a glowing coal · tap: a spark · hold: fireworks)","(breng je vlam bij het doosje)":"(bring your flame to the box)","alles begint met een vonk":"everything begins with a spark","vier manieren om vuur te maken":"four ways to make fire","slaan":"striking","wrijven":"rubbing","persen":"pressing","bundelen":"focusing","de vonk komt uit het staal:":"the spark comes from the steel:","een gloeiend splintertje ijzer":"a glowing splinter of iron","hout op hout, tot het rookt":"wood on wood, until it smokes","in één klap":"in a single stroke","pers lucht snel samen:":"squeeze air fast:","ze wordt zo heet dat tondel gloeit":"it gets so hot that tinder glows","(zuidoost-azië, en de dieselmotor)":"(southeast asia, and the diesel engine)","in olympia wordt het vuur voor de spelen":"in olympia the fire for the games","nog altijd met zonlicht aangestoken":"is still lit with sunlight","en dan de lucifer, 1826":"and then the match, 1826","lucifer betekent lichtdrager:":"lucifer means light-bearer:","zo heette ook de morgenster":"it was also the name of the morning star","de mens is het enige dier dat vuur maakt":"humans are the only animals that make fire","(tik op een vel om het te proberen · wrijf snel heen en weer over de boog)":"(tap a sheet to try it · rub fast back and forth over the bow)","vier driehoeken":"four triangles","plato maakte vuur van vier driehoeken. de brandweer ook.":"plato made fire from four triangles. so does the fire brigade.","plato: vuur is gemaakt van viervlakjes,":"plato: fire is made of little tetrahedra,","de scherpste vorm. daarom prikt het.":"the sharpest shape. that is why it stings.","uitgevouwen":"unfolded","warmte":"heat","brandstof":"fuel","zuurstof":"oxygen","en daaronder: de kettingreactie":"and underneath: the chain reaction","de brandweer tekent het ook zo:":"the fire brigade draws it like this too:","een driehoek, en een vierde kant":"a triangle, and a fourth side","koelen":"cooling","haal de warmte weg":"take away the heat","smoren":"smothering","haal de lucht weg":"take away the air","uithongeren":"starving","haal de brandstof weg":"take away the fuel","de keten breken":"breaking the chain","met bluspoeder":"with extinguishing powder","(tik op de emmer of de blusser · raak met je vlam een punt van plato aan)":"(tap the bucket or the extinguisher · touch one of plato's points with your flame)","haal er één weg, en het vuur gaat uit":"take one away, and the fire goes out","de kaars":"the candle","de rand: het heetst, en bijna onzichtbaar":"the edge: the hottest, and almost invisible","geel licht: gloeiend roet, zo'n 1200 graden":"yellow light: glowing soot, some 1200 degrees","het donkere hart: was die verdampt":"the dark heart: wax turning to vapour","blauw: hier brandt het gas":"blue: here the gas burns","de pit zuigt de was omhoog":"the wick draws the wax up","een kommetje gesmolten was":"a little bowl of melted wax","er is geen natuurwet":"no law of nature","die niet meedoet in een kaars":"is missing from a candle","michael faraday, kerstlezing, 1860":"michael faraday, christmas lecture, 1860","zonder zwaartekracht":"without gravity","is een vlam een blauwe bol":"a flame is a blue ball","(tik: blaas hem uit · houd dan je vlam in de rook)":"(tap: blow it out · then hold your flame in the smoke)","een vlam is geen ding, maar iets dat gebeurt":"a flame is not a thing, but something that happens","alles erin wordt steeds vervangen, en de vorm blijft. zoals bij jou.":"everything in it is replaced all the time, and the shape stays. like you.","de grot":"the cave","chauvet, zo'n 36.000 jaar geleden":"chauvet, some 36,000 years ago","diep in de grot, waar geen daglicht komt,":"deep in the cave, where no daylight comes,","getekend bij het licht van een vlam.":"drawn by the light of a flame.","iemand blies rode oker om een hand: ik was hier":"someone blew red ochre around a hand: i was here","de bizon heeft acht poten:":"the bison has eight legs:","in het flakkeren gaat hij rennen":"in the flicker it starts to run","(beweeg je vlam langs de wand · tik: laat je hand achter)":"(move your flame along the wall · tap: leave your hand)","wanden vol tekeningen: ooit zag je ze alleen bij vuurlicht":"walls full of drawings: once you only saw them by firelight","bij het vuur":"by the fire","de jager":"the hunter","de zeven zusters":"the seven sisters","de grote beer":"the great bear","polly wiessner luisterde bij de ju/'hoansi in de kalahari:":"polly wiessner listened among the ju/'hoansi in the kalahari:","overdag ging het over werk, klachten en roddel.":"by day the talk was of work, complaints and gossip.","'s avonds bij het vuur ging het vooral over verhalen.":"in the evening by the fire it was mostly stories.","overal ter wereld":"all over the world","vertelt men over zeven zusters":"people tell of seven sisters","aan de hemel":"in the sky","(tik op het vuur)":"(tap the fire)","overdag praten we over werk, bij het vuur vertellen we verhalen":"by day we talk about work, by the fire we tell stories","de vonk slaat over":"the spark leaps across","wie zijn kaars aansteekt aan de mijne,":"he who lights his candle at mine","krijgt licht zonder dat het bij mij donker wordt":"receives light without darkening me","thomas jefferson, 1813, over ideeën":"thomas jefferson, 1813, on ideas","gelijk als van een geweldigen gedreven wind":"as of a rushing mighty wind","... verdeelde tongen als van vuur":"... cloven tongues like as of fire","handelingen 2:2-3":"acts 2:2-3","(breng je vlam bij een pit · tik om uit te blazen)":"(bring your flame to a wick · tap to blow out)","enthousiasme komt van het grieks entheos:":"enthusiasm comes from the greek entheos:","met een god vanbinnen":"with a god inside","het oudste indo-europees had twee woorden voor vuur:":"the oldest indo-european had two words for fire:","vuur als ding (daar komt ons woord vuur van)":"fire as a thing (that is where our word fire comes from)","en vuur dat leeft: agni, ignis":"and fire that lives: agni, ignis","vuur wordt niet minder als je het doorgeeft":"fire does not grow less when you pass it on","het langzame vuur":"the slow fire","ijs":"ice","een cavia":"a guinea pig","smeltwater":"meltwater","lavoisier en laplace, 1782:":"lavoisier and laplace, 1782:","een cavia in een mantel van ijs.":"a guinea pig in a coat of ice.","zijn warmte smolt het ijs, als een klein vuur.":"its warmth melted the ice, like a small fire.","in rust geef je":"at rest you give off","zo'n honderd watt warmte":"some hundred watts of heat","je hart maakt het sterkste veld van je lijf":"your heart makes the strongest field in your body","(blaas je vlam in hart of buik · tik: het zingt)":"(blow your flame into heart or belly · tap: it sings)","munt":"mint","een kaars, uitgegaan":"a candle, gone out","17 augustus 1771: priestley zet munt":"17 august 1771: priestley puts mint","onder een stolp waarin een kaars uitging.":"under a bell jar where a candle went out.","op de 27ste brandt er weer een kaars in.":"on the 27th a candle burns in it again.","(tik op de kaars onder de stolp)":"(tap the candle under the bell jar)","ademen is een langzaam vuur":"breathing is a slow fire","lavoisier: de adem is een langzame verbranding, net als in een lamp of een kaars":"lavoisier: breath is a slow combustion, just like in a lamp or a candle","wat vuur maakt":"what fire makes","prometheus stal het vuur":"prometheus stole the fire","en droeg het weg":"and carried it away","in een holle venkelstengel":"in a hollow fennel stalk","hesiodos":"hesiod","alle kunsten van de mensen":"all the arts of mankind","komen van prometheus":"come from prometheus","aischylos":"aeschylus","het oudste gebakken beeldje,":"the oldest fired figurine,","zo'n 30.000 jaar oud: dolní věstonice.":"some 30,000 years old: dolní věstonice.","veel beeldjes daar sprongen in het vuur,":"many figurines there burst in the fire,","misschien met opzet":"perhaps on purpose","donkerrood":"dark red","kersrood":"cherry red","oranje":"orange","geel":"yellow","wit":"white","de smid leest de hitte af aan de kleur.":"the smith reads the heat from the colour.","het ijzer zelf werd ooit in een ster gesmeed.":"the iron itself was once forged in a star.","(houd je vlam op het ijzer, en tik om te smeden)":"(hold your flame to the iron, and tap to forge)","adem":"breath","glas: zand, vuur en adem":"glass: sand, fire and breath","(tik: blaas)":"(tap: blow)","vuur maakt het zachte hard, en het harde zacht":"fire makes the soft hard, and the hard soft","vuurwerk":"fireworks","(breng je vlam bij een lont, en kijk omhoog)":"(bring your flame to a fuse, and look up)","huo yao: vuurmedicijn":"huo yao: fire medicine","taoïstische alchemisten in china":"taoist alchemists in china","zochten een middel tegen de dood.":"were looking for a cure for death.","rond 850 waarschuwt een van hun boeken:":"around 850 one of their books warns:","wie zwavel, salpeter en honing verhit,":"whoever heats sulphur, saltpetre and honey","verbrandt zijn handen en zijn gezicht,":"burns their hands and face,","en soms brandt het hele huis af.":"and sometimes the whole house burns down.","het eerste buskruit":"the first gunpowder","vlamkleuren":"flame colours","elk metaal kleurt een vlam":"every metal colours a flame","op zijn eigen manier. zo vonden":"in its own way. that is how","bunsen en kirchhoff in 1860 en 1861":"bunsen and kirchhoff in 1860-61","twee nieuwe metalen, aan hun kleur:":"found two new metals by colour:","cesium (hemelsblauw)":"caesium (sky blue)","en rubidium (dieprood)":"and rubidium (deep red)","li":"li","na":"na","ca":"ca","sr":"sr","ba":"ba","cu":"cu","(houd je vlam boven een schaaltje)":"(hold your flame over a dish)","strontium":"strontium","rood":"red","barium":"barium","groen":"green","koper":"copper","blauw":"blue","natrium":"sodium","houtskool":"charcoal","goud":"gold","blauw is het moeilijkst: wordt het te heet, dan valt het blauw van koper uiteen":"blue is the hardest: get it too hot, and copper's blue falls apart","een sterretje: ijzervijlsel":"a sparkler: iron filings","op een draad. de vonken vertakken":"on a wire. the sparks branch","door de koolstof in het ijzer.":"because of the carbon in the iron.","(steek het aan, en schrijf in de lucht)":"(light it, and write in the air)","ze zochten het eeuwige leven, en vonden buskruit":"they looked for eternal life, and found gunpowder","de zingende buis":"the singing tube","leiden, 1859:":"leiden, 1859:","p.l. rijke verhit een gaasje":"p.l. rijke heats a little gauze","in een open glazen buis,":"in an open glass tube,","en de buis begint te zingen.":"and the tube begins to sing.","de lucht trilt":"the air vibrates","warme lucht stijgt":"warm air rises","het gaasje":"the gauze","georges kastner bouwde rond 1870":"around 1870 georges kastner built","een orgel van zingende vlammen:":"an organ of singing flames:","de pyrofoon, het vuurorgel":"the pyrophone, the fire organ","(houd je vlam onder een buis, of tik erop)":"(hold your flame under a tube, or tap it)","warmte wordt geluid":"heat becomes sound","na de brand":"after the fire","wilgenroosje bloeit het eerst op verbrande grond.":"fireweed is the first to bloom on burnt ground.","in londen bloeide het na de oorlog op de puinhopen":"in london it bloomed on the rubble after the war","de kegels van de draaiden zijn":"the cones of the lodgepole pine are","dichtgeplakt met hars. pas in de hitte":"sealed shut with resin. only in the heat","van een bosbrand gaan ze open.":"of a forest fire do they open.","(houd je vlam bij de kegel)":"(hold your flame to the cone)","shiva danst in een ring van vuur:":"shiva dances in a ring of fire:","in de ene hand de trommel waarmee alles begint,":"in one hand the drum with which all begins,","in de andere het vuur waarmee het eindigt":"in the other the fire with which it ends","1963: uit zee rijst":"1963: out of the sea rises","een nieuw eiland, van vuur.":"a new island, of fire.","surtsey, naar surtr, de vuurreus.":"surtsey, after surtr, the fire giant.","twee jaar later: de eerste plant.":"two years later: the first plant.","(tik op de vulkaan)":"(tap the volcano)","sommige zaden wachten op vuur":"some seeds wait for fire","koud licht":"cold light","een vuurvliegje maakt licht":"a firefly makes light","bijna zonder warmte: koud licht":"almost without heat: cold light","in de mangroven van maleisië":"in the mangroves of malaysia","knipperen ze met duizenden tegelijk":"they blink in their thousands at once","elk vliegje let op zijn buren.":"each fly watches its neighbours.","(kom je met je vlam te dichtbij, dan raken ze de tel kwijt)":"(bring your flame too close, and they lose count)","duizenden lichtjes, en niemand die de maat aangeeft":"thousands of lights, and no one keeping time","gloed":"glow","de zon brandt niet, ze smeedt.":"the sun does not burn, she forges.","en toch komt bijna al ons vuur van haar:":"and yet almost all our fire comes from her:","hout is zonlicht dat een boom bewaarde,":"wood is sunlight a tree kept,","steenkool is zonlicht van vóór de dinosaurussen.":"coal is sunlight from before the dinosaurs.","de wereld is een altijd levend vuur,":"the world is an ever-living fire,","dat in maten ontbrandt":"kindling in measures","en in maten dooft":"and going out in measures","heraclitus, 2500 jaar geleden":"heraclitus, 2500 years ago","het licht van al zijn zomers":"the light of all its summers","(blaas erop: beweeg er snel overheen)":"(blow on it: move quickly over it)","elk vuur gaat uit":"every fire goes out","en ergens slaat een vonk over":"and somewhere a spark leaps across","vuur · van vonk tot as · 2026":"fire · from spark to ash · 2026","(mijn echte handtekening)":"(my real signature)"},"re":[]};</script>
 <script>/* nunki:taal, door scripts/build.py direct na het label gezet in elke wand die
@@ -152,14 +251,12 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
 <script>/* nunki:touch, door scripts/build.py inline in elke wand gezet (direct na <body>,
    dus vóór de scripts van de wand zelf). Niet in de wanden bewerken, wel hier.
 
-   Zorgt dat geluid en aanraking ook op telefoon en iPad overkomen:
-   1. geluid klinkt ook als de stilknop van de iPhone aan staat (Audio Session 'playback');
-   2. op touch-schermen een luidsprekertje: tik voor geluid, nog eens voor stil;
-   3. vinger even stilhouden en dan bewegen: je vinger is dan de hand (de muis) op
+   Zorgt dat aanraking ook op telefoon en iPad overkomt (het geluid staat in klank.js):
+   1. vinger even stilhouden en dan bewegen: je vinger is dan de hand (de muis) op
       de wand, en de pagina scrolt niet. loslaten en vegen scrolt weer gewoon;
-   4. kantelen, schudden en het kompas: NUNKI.tilt {x,y}, het event 'nunki:shake',
-      NUNKI.heading. pas na een eerste tik, en iOS vraagt eerst toestemming;
-   5. NUNKI.buzz(ms): een tik voelbaar maken waar het toestel dat kan.
+   2. kantelen, schudden en het kompas: NUNKI.tilt {x,y}, het event 'nunki:shake',
+      NUNKI.heading. pas na een eerste tik op de wand, en iOS vraagt eerst toestemming;
+   3. NUNKI.buzz(ms): een tik voelbaar maken waar het toestel dat kan.
 
    De wand kiest via window.NUNKI_CFG (ook door build.py gezet):
    hand: 'move' (de vinger beweegt de muis), 'press' (ook ingedrukt, voor tekenen), 'off'
@@ -171,30 +268,12 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   // the words, in the language chosen for the site (set by the mark block, nunki:lang)
   var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
   var C = window.NUNKI_CFG || {};
-  var N = window.NUNKI = { tilt: { x: 0, y: 0, on: false }, heading: null, muted: false, ctx: [], hand: false, buzz: buzz, motion: motionOn };
+  var N = window.NUNKI = Object.assign(window.NUNKI || {}, { tilt: { x: 0, y: 0, on: false }, heading: null, hand: false, buzz: buzz, motion: motionOn });
   var coarse = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && 'ontouchstart' in window);
   N.touch = coarse;
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
-  // ---- 1. sound that is heard, and that stays off when you turned it off ----
-  var Orig = window.AudioContext || window.webkitAudioContext;
-  if (Orig) {
-    var Wrapped = function (o) { var c = o === undefined ? new Orig() : new Orig(o); track(c); return c; };
-    Wrapped.prototype = Orig.prototype;
-    try { window.AudioContext = Wrapped; if (window.webkitAudioContext) window.webkitAudioContext = Wrapped; } catch (e) {}
-  }
-  function track(c) {
-    // without this an iPhone with its silent switch on plays nothing at all
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-    var resume = c.resume.bind(c);
-    c.resume = function () { return N.muted ? Promise.resolve() : resume(); };
-    c._nunkiResume = resume;
-    N.ctx.push(c);
-    if (N.muted) try { c.suspend(); } catch (e) {}
-  }
-  var playing = function () { for (var i = 0; i < N.ctx.length; i++) if (N.ctx[i].state === 'running') return true; return false; };
-
-  // ---- 5. a tap you can feel ----
+  // ---- 3. a tap you can feel ----
   var sw = null;
   function buzz(ms) {
     try {
@@ -219,74 +298,35 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   var css = document.createElement('style');
   css.textContent =
     'html{touch-action:manipulation}body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
-    '.nunki-snd{position:fixed;z-index:61;right:clamp(10px,1.5vw,22px);bottom:max(12px,env(safe-area-inset-bottom));width:42px;height:42px;border:0;border-radius:21px;padding:0;' +
-    'display:flex;align-items:center;justify-content:center;color:#2a251f;background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);' +
-    'box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent;transition:opacity .4s}' +
-    '.nunki-snd svg{width:22px;height:22px}.nunki-snd .w{opacity:0;transition:opacity .3s}.nunki-snd.on .w{opacity:1}.nunki-snd.on .x{opacity:0}.nunki-snd .x{transition:opacity .3s}' +
-    '.nunki-tip{position:fixed;z-index:61;right:calc(clamp(10px,1.5vw,22px) + 50px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 6px);max-width:min(68vw,330px);padding:7px 12px;border-radius:15px;' +
-    'font:400 .92rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next",Helvetica,sans-serif;color:#2a251f;background:rgba(246,241,228,.95);' +
-    'box-shadow:0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}' +
+    '.nunki-tip{position:fixed;z-index:61;right:clamp(10px,1.5vw,22px);bottom:max(14px,env(safe-area-inset-bottom));max-width:min(78vw,340px);padding:10px 18px;border-radius:22px;' +
+    'font:500 16px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--nunki-ink);background:var(--nunki-bg);' +
+    'opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}' +
     '.nunki-tip.on{opacity:1;transform:none}' +
     '.nunki-hand{position:fixed;z-index:59;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;' +
     'box-shadow:0 0 0 2px rgba(255,248,228,.75),0 0 24px 6px rgba(255,226,160,.35),inset 0 0 18px rgba(255,236,190,.35)}' +
     '.nunki-hand.on{opacity:1;transform:scale(1)}' +
-    '@media print{.nunki-snd,.nunki-tip,.nunki-hand{display:none}}';
+    '@media print{.nunki-tip,.nunki-hand{display:none}}';
   document.head.appendChild(css);
 
-  // ---- 2. the little speaker ----
-  var btn = null, tip = null;
-  if (C.sound !== false) {
-    btn = document.createElement('button');
-    btn.className = 'nunki-snd';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', W('geluid aan of uit', 'sound on or off'));
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" fill-opacity=".12"/>' +
-      '<g class="w"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></g>' +
-      '<g class="x"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>';
-    document.body.appendChild(btn);
-    tip = document.createElement('div'); tip.className = 'nunki-tip'; tip.setAttribute('aria-live', 'polite');
-    document.body.appendChild(tip);
-    var sync = function () { btn.classList.toggle('on', !N.muted && playing()); };
-    setInterval(sync, 600);
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (N.muted) {
-        N.muted = false;
-        N.ctx.forEach(function (c) { c._nunkiResume(); });
-      } else if (playing()) {
-        N.muted = true;
-        N.ctx.forEach(function (c) { try { c.suspend(); } catch (x) {} });
-      } else {
-        if (typeof window.audio === 'function') { try { window.audio(); } catch (x) {} }
-        N.ctx.forEach(function (c) { c._nunkiResume(); });
-        if (!N.ctx.length) say(W('tik op de wand, dan klinkt hij', 'tap the wall, and it sounds'), 3500);
-      }
-      buzz(8);
-      motionOn();
-      setTimeout(sync, 80);
-    });
-  }
-  var tipT = 0;
-  function say(t, ms) {
-    if (!tip) return;
-    tip.textContent = t; tip.classList.add('on');
-    clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove('on'); }, ms || 4000);
-  }
-  // the first two visits: say once what the speaker and a still finger do
+  // ---- the first two visits: say once what a still finger does ----
   var seen = +(store('nunki:touchtip') || 0);
-  if (seen < 2 && btn) {
-    store('nunki:touchtip', String(seen + 1));
-    setTimeout(function () { if (!playing()) say(W('tik voor geluid', 'tap for sound'), 3800); }, 2200);
-    if (C.hand && C.hand !== 'off') setTimeout(function () { say(W('houd je vinger even stil en beweeg: dan voelt de wand je hand', 'hold your finger still for a moment, then move: the wall feels your hand'), 5200); }, 6800);
+  if (seen < 2 && C.hand && C.hand !== 'off') {
+    var say = function () {
+      store('nunki:touchtip', String(seen + 1));
+      var tip = document.createElement('div'); tip.className = 'nunki-tip'; tip.setAttribute('aria-live', 'polite'); document.body.appendChild(tip);
+      tip.textContent = W('houd je vinger even stil en beweeg: dan voelt de wand je hand', 'hold your finger still for a moment, then move: the wall feels your hand');
+      setTimeout(function () { tip.classList.add('on'); }, 60);
+      setTimeout(function () { tip.classList.remove('on'); setTimeout(function () { tip.remove(); }, 600); }, 5200);
+    };
+    setTimeout(say, 6000);
   }
 
-  // ---- 3. a finger that is held still becomes the hand ----
+  // ---- 1. a finger that is held still becomes the hand ----
   var mode = C.hand || 'off';
   if (mode !== 'off') {
     var ring = document.createElement('div'); ring.className = 'nunki-hand'; document.body.appendChild(ring);
     var st = null, timer = 0, last = null;
-    var skip = function (el) { return el && el.closest && el.closest('a,button,nav,input,label,select,textarea,summary,.nunki-snd'); };
+    var skip = function (el) { return el && el.closest && el.closest('a,button,nav,input,label,select,textarea,summary'); };
     var fire = function (type, x, y, buttons) {
       var el = document.elementFromPoint(x, y) || document.body, o = { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y, screenX: x, screenY: y, button: type === 'pointermove' ? -1 : 0, buttons: buttons };
       try { el.dispatchEvent(new PointerEvent(type, Object.assign({ pointerType: 'mouse', pointerId: 1, isPrimary: true }, o))); } catch (e) {}
@@ -332,7 +372,7 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
     addEventListener('scroll', function () { if (st && !st.on) end(); }, { passive: true });
   }
 
-  // ---- 4. tilt, shake, compass ----
+  // ---- 2. tilt, shake, compass ----
   var asked = false;
   function motionOn() {
     if (asked || !C.motion) return;
@@ -383,7 +423,7 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   }, { passive: true });
   // the first real tap on the wall may ask for motion (it has to come from a finger)
   if (C.motion) addEventListener('touchend', function f(e) {
-    if (e.target && e.target.closest && e.target.closest('a,nav,.nunki-snd')) return;
+    if (e.target && e.target.closest && e.target.closest('a,nav,.nunki-bar')) return;
     removeEventListener('touchend', f);
     motionOn();
   }, { passive: true });

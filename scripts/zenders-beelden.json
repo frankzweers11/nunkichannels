@@ -1,4 +1,5 @@
 {
+ "_flitsen": "561197ecb0",
  "adem": {
   "bron": "88c85b77a5",
   "talen": [
@@ -6,16 +7,32 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "89809aef46"
+  "lus": "487ef20530",
+  "kaart": {
+   "nl": "fb68bc4a0e",
+   "en": "18065002d1"
+  },
+  "klank": {
+   "sleutel": "12d3c09030",
+   "duur": 7
+  }
  },
  "cel": {
-  "bron": "f03db1c726",
+  "bron": "ffca64e8c1",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "2108aa127f"
+  "lus": "a743159fb6",
+  "kaart": {
+   "nl": "ba026f3136",
+   "en": "ed2e52fdbf"
+  },
+  "klank": {
+   "sleutel": "b82218a423",
+   "duur": 7
+  }
  },
  "getij": {
   "bron": "07d0f050ab",
@@ -24,7 +41,15 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "25da6acdd0"
+  "lus": "b1635d60e1",
+  "kaart": {
+   "nl": "50791c91cb",
+   "en": "c5441e41f0"
+  },
+  "klank": {
+   "sleutel": "39a29bd934",
+   "duur": 6
+  }
  },
  "hart": {
   "bron": "5b9f83d9aa",
@@ -33,14 +58,30 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "f6ac167b0b"
+  "lus": "cdf2408ddc",
+  "kaart": {
+   "nl": "d36fa2a546",
+   "en": "d742bbcb85"
+  },
+  "klank": {
+   "sleutel": "5169b12483",
+   "duur": 5
+  }
  },
  "lieve-nunki": {
   "bron": "650266c80a",
   "talen": [
    "nl"
   ],
-  "ar": 1.7778
+  "ar": 1.7778,
+  "kaart": {
+   "nl": "e0c3f2ad31",
+   "en": "6ac79bd9de"
+  },
+  "klank": {
+   "sleutel": "c6a3021a43",
+   "duur": 5.5
+  }
  },
  "patronen": {
   "bron": "ba336168df",
@@ -49,7 +90,15 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "d20e499c52"
+  "lus": "615100aab1",
+  "kaart": {
+   "nl": "1a99ca791f",
+   "en": "baad8d3054"
+  },
+  "klank": {
+   "sleutel": "743aebe99f",
+   "duur": 7
+  }
  },
  "ringen": {
   "bron": "0293b1f1b6",
@@ -58,16 +107,32 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "8ceb9eb0f4"
+  "lus": "69643c1d3f",
+  "kaart": {
+   "nl": "c6bbe973c6",
+   "en": "9321eb9550"
+  },
+  "klank": {
+   "sleutel": "706512e507",
+   "duur": 6
+  }
  },
  "scherf": {
-  "bron": "1c726dee24",
+  "bron": "8a8b4fe078",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "2ad597637d"
+  "lus": "5a428d487e",
+  "kaart": {
+   "nl": "8a0c8bbd62",
+   "en": "5b37744f0b"
+  },
+  "klank": {
+   "sleutel": "8cc81ab9bd",
+   "duur": 7
+  }
  },
  "velden": {
   "bron": "adb13d9089",
@@ -76,7 +141,15 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "79e9c7ca8c"
+  "lus": "a6139c10f6",
+  "kaart": {
+   "nl": "bbea117397",
+   "en": "499a2dfe7c"
+  },
+  "klank": {
+   "sleutel": "ce96b8de6d",
+   "duur": 6
+  }
  },
  "vuur": {
   "bron": "db10d14df8",
@@ -85,16 +158,32 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "b4163b157a"
+  "lus": "c2adf31d35",
+  "kaart": {
+   "nl": "5164450782",
+   "en": "5dd176d64c"
+  },
+  "klank": {
+   "sleutel": "bcf777205d",
+   "duur": 6
+  }
  },
  "zelfportret-claude": {
-  "bron": "210302ba6b",
+  "bron": "79a600f30a",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "85c9240a2e"
+  "lus": "5db8ff0d8d",
+  "kaart": {
+   "nl": "2a0324baae",
+   "en": "ec0eb4c1d1"
+  },
+  "klank": {
+   "sleutel": "acae33d9d1",
+   "duur": 7
+  }
  },
  "zelfportret-fable-5": {
   "bron": "2c343dfdca",
@@ -103,15 +192,31 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "2789474891"
+  "lus": "cff358f04e",
+  "kaart": {
+   "nl": "2972bdc6ac",
+   "en": "dce3ce03ed"
+  },
+  "klank": {
+   "sleutel": "064852ca0a",
+   "duur": 6
+  }
  },
  "zelfportret-fable-5-2": {
-  "bron": "946888a3a6",
+  "bron": "2e96fac13a",
   "talen": [
    "nl"
   ],
-  "ar": 2.7102,
-  "lus": "faf593f7a7"
+  "ar": 1.3524,
+  "lus": "7b437f181e",
+  "kaart": {
+   "nl": "c024b22f66",
+   "en": "8dd7acc15a"
+  },
+  "klank": {
+   "sleutel": "1f9adc48d5",
+   "duur": 8
+  }
  },
  "zelfportret-haiku-5-5": {
   "bron": "55b504490c",
@@ -120,34 +225,66 @@
    "en"
   ],
   "ar": 1.6,
-  "lus": "2954b0361f"
+  "lus": "c28588f17f",
+  "kaart": {
+   "nl": "5222c59ede",
+   "en": "e5627bae3d"
+  },
+  "klank": {
+   "sleutel": "9790c47a70",
+   "duur": 6
+  }
  },
  "zelfportret-opus-5-5": {
-  "bron": "d732bf230c",
+  "bron": "0f60e2100c",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "8fc091bacd"
+  "lus": "6416c1cebe",
+  "kaart": {
+   "nl": "9fe468672b",
+   "en": "7d4e183450"
+  },
+  "klank": {
+   "sleutel": "fcc1da53d0",
+   "duur": 7
+  }
  },
  "zelfportret-opus-5-6": {
-  "bron": "0b6b2ffb79",
+  "bron": "6a3e93e805",
   "talen": [
    "nl",
    "en"
   ],
-  "ar": 1.6,
-  "lus": "9cd5610000"
+  "ar": 2.5248,
+  "lus": "b078b43fb6",
+  "kaart": {
+   "nl": "4c688172aa",
+   "en": "1757f32248"
+  },
+  "klank": {
+   "sleutel": "fb480bf040",
+   "duur": 8
+  }
  },
  "zelfportret-opus-5-6-luisteraar": {
-  "bron": "80f4dae1e2",
+  "bron": "1b51fd6651",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "29c14e498c"
+  "lus": "ec95b933ce",
+  "kaart": {
+   "nl": "b43776fc8a",
+   "en": "4f9752b204"
+  },
+  "klank": {
+   "sleutel": "4a0bae2b68",
+   "duur": 8
+  }
  },
  "zelfportret-opus-5-6-neiging": {
   "bron": "c16cca52ca",
@@ -155,24 +292,43 @@
    "nl"
   ],
   "ar": 1.6,
-  "lus": "c8bb77d8e1"
+  "lus": "cc6408114e",
+  "kaart": {
+   "nl": "20f585fe3e",
+   "en": "d46e60b356"
+  }
  },
  "zelfportret-sonnet-5-5": {
-  "bron": "d14e67d2ce",
+  "bron": "9f23c5d0a1",
   "talen": [
    "nl",
    "en"
   ],
   "ar": 1.6,
-  "lus": "be224dfb80"
+  "lus": "d1378c7b40",
+  "kaart": {
+   "nl": "4d81970241",
+   "en": "fb1d272e6c"
+  },
+  "klank": {
+   "sleutel": "a2972b2644",
+   "duur": 6
+  }
  },
  "zelfportret-sonnet-5-6": {
-  "bron": "7a2c2c8686",
+  "bron": "50d9ca70ed",
   "talen": [
-   "nl",
-   "en"
+   "nl"
   ],
   "ar": 1.6,
-  "lus": "78c1bff4f1"
+  "lus": "7f6f771774",
+  "kaart": {
+   "nl": "cb03a3ddd6",
+   "en": "8da7b28772"
+  },
+  "klank": {
+   "sleutel": "ab339ed2db",
+   "duur": 9
+  }
  }
 }

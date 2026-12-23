@@ -23,10 +23,13 @@
 .zk-naam{margin:0;font-size:min(98px,calc((100vw - 474px)/(var(--n)*.63)));line-height:1.02;font-weight:650;letter-spacing:-.02em;white-space:nowrap;font-variation-settings:"wdth" 125}
 .zk-sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:12px;min-height:48px}
 .zk-sub p{margin:0;font-size:21px;line-height:1.35;font-weight:450;text-wrap:pretty}
+.zk .zk-bron{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.zk .zk-bron:hover{text-decoration-thickness:3px}
 .zk-knop{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--bg)!important;font-size:18px;font-weight:600;white-space:nowrap}
 .zk-knop-2{margin-left:-12px;background:none;color:inherit!important;box-shadow:inset 0 0 0 2px currentColor}
 .zk-nav{display:flex;flex-direction:column;align-items:flex-end;font-weight:550}
-.zk-nav>*{display:inline-flex!important;align-items:center;min-height:34px}
+.zk-nav>*{display:inline-flex!important;align-items:center;min-height:28px}
+.zk-taal i{display:none;font-style:normal}
 .zk-nav>:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .zk-nav .zk-thuis{font-weight:750}
 .zk-draai{position:relative;flex:none;width:136px;height:136px;border-radius:50%!important;background:var(--ink)!important;touch-action:none;cursor:grab!important}
@@ -62,6 +65,7 @@
   .zk-band{padding:4px 20px 14px}
   .zk-nav{order:1;flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between}
   .zk-nav>*{min-height:44px}
+  .zk-taal span{display:none}.zk-taal i{display:block}
   .zk-titel{order:2;flex:1 1 100%}
   .zk-naam{font-size:min(60px,calc((100vw - 40px)/(var(--n)*.63)))}
   .zk-sub{margin-top:8px;min-height:108px;padding-right:124px;align-content:space-between}
@@ -76,15 +80,17 @@
   .zk-series{display:none}
   .zk-balk{height:38px}
 }
-@media (max-width:400px){.zk-nav{font-size:16.5px;letter-spacing:-.01em}}
+@media (max-width:430px){.zk-nav{font-size:16.5px;letter-spacing:-.01em}}
+@media (max-width:374px){.zk-nav{font-size:15.5px}}
 /* laag scherm, zoals een telefoon op zijn kant: de band wordt kleiner, het beeld blijft */
 @media (max-height:620px) and (min-width:760px){
   .zk{min-height:340px}
   .zk-band{padding-top:10px;padding-bottom:8px}
-  .zk-naam{font-size:min(56px,calc((100vw - 474px)/(var(--n)*.63)))}
+  .zk-naam{font-size:min(56px,calc((100vw - 530px)/(var(--n)*.63)))}
+  .zk-nav{display:grid;grid-template-columns:auto auto;justify-items:start;gap:0 22px}
   .zk-sub{margin-top:6px}.zk-sub p{font-size:18px}.zk-knop{height:40px}
   .zk-draai{width:104px;height:104px}
-  .zk-nav>*{min-height:27px}
+  .zk-nav>*{min-height:32px}
   .zk{--rij:26px}
 }
 @media (prefers-reduced-motion:reduce){.zk *{transition:none!important}}

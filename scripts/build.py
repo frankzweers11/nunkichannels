@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan httpdocs/*/index.html, write pages.json, OG images, and social meta in head."""
+"""Scan httpdocs/*/index.html, write pages.json, thumbnails, and social meta in head."""
 from __future__ import annotations
 
 import datetime
@@ -55,8 +55,6 @@ def other_lang(lang: str) -> str:
     return "en" if lang == "nl" else "nl"
 
 W, H = 1200, 630
-CREAM = (246, 241, 228)
-MUTED = (180, 172, 158)
 
 DESC_JSON = ROOT / "scripts" / "descriptions.json"
 SEO_JSON = ROOT / "scripts" / "seo.json"
@@ -71,6 +69,9 @@ MARK_END = "<!-- /nunki:mark -->"
 TOUCH_START = "<!-- nunki:touch -->"
 TOUCH_END = "<!-- /nunki:touch -->"
 TOUCH_JS = Path(__file__).resolve().parent / "touch.js"
+KLANK_START = "<!-- nunki:klank -->"
+KLANK_END = "<!-- /nunki:klank -->"
+KLANK_JS = Path(__file__).resolve().parent / "klank.js"
 LEES_START = "<!-- nunki:lees -->"
 LEES_END = "<!-- /nunki:lees -->"
 LEES_JS = Path(__file__).resolve().parent / "lees.js"
@@ -107,7 +108,7 @@ def lang_js(page_lang: str | None = None, alt: dict | None = None) -> str:
         "window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);"
         "try{localStorage.setItem(K,v)}catch(e){}"
         "try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}"
-        "location.href=u};"
+        "if(window.NUNKI_GA)window.NUNKI_GA(u);else location.href=u};"
         "var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}"
         "if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){"
         "var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};"
@@ -213,13 +214,6 @@ def parse_page(slug: str, html: str) -> dict:
     }
 
 
-def hex_to_rgb(h: str) -> tuple[int, int, int]:
-    h = h.lstrip("#")
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
-    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
-
-
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = [
         "/System/Library/Fonts/Supplemental/Avenir Next.ttc",
@@ -235,24 +229,6 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
                 continue
     return ImageFont.load_default()
 
-
-def load_script_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = [
-        "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf",
-        "/System/Library/Fonts/Supplemental/ChalkboardSE.ttc",
-        "/System/Library/Fonts/Supplemental/Chalkboard.ttc",
-    ]
-    for path in candidates:
-        if Path(path).is_file():
-            try:
-                return ImageFont.truetype(path, size)
-            except OSError:
-                continue
-    return load_font(size)
-
-
-INK = (42, 37, 31)
-CLAY = (172, 80, 54)
 
 LOGO_ORANGE = (255, 98, 0)
 
@@ -309,116 +285,8 @@ def nunki_logo_rgba(size: int) -> Image.Image:
     return img.resize((size, size), Image.LANCZOS)
 
 
-def composite_wand_badge(img: Image.Image, title: str, *, x: int = 24, y: int = 18) -> Image.Image:
-    """Pill-badge zoals nunki-mark: logo + wandtitel linksboven op de OG."""
-    from PIL import ImageFilter
-
-    base = img.convert("RGBA") if img.mode != "RGBA" else img
-    label = title.strip().lower()
-    icon = 32
-    pad_l, pad_r, gap = 8, 16, 7
-    font_size = 28
-    script = load_script_font(font_size)
-    probe = ImageDraw.Draw(base)
-    tw = probe.textlength(label, font=script)
-    badge_h = 52
-    badge_w = int(pad_l + icon + gap + tw + pad_r)
-    radius = badge_h // 2
-
-    bleed = 28
-    canvas_w, canvas_h = badge_w + bleed * 2, badge_h + bleed * 2
-    bx, by = bleed, bleed
-
-    mask = Image.new("L", (badge_w, badge_h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, badge_w - 1, badge_h - 1], radius, fill=255)
-    shadow = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
-    shadow.paste(Image.new("RGBA", (badge_w, badge_h), (0, 0, 0, 72)), (bx, by + 6), mask)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(12))
-
-    pill = Image.new("RGBA", (badge_w, badge_h), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(pill)
-    dr.rounded_rectangle([0, 0, badge_w - 1, badge_h - 1], radius, fill=(246, 241, 228, 255))
-    dr.rounded_rectangle([0, 0, badge_w - 1, badge_h - 1], radius, outline=(42, 37, 31, 14), width=1)
-    logo = nunki_logo_rgba(icon * 2).resize((icon, icon), Image.Resampling.LANCZOS)
-    pill.alpha_composite(logo, (pad_l, (badge_h - icon) // 2))
-    tx = pad_l + icon + gap
-    ty = (badge_h - font_size) // 2 - 2
-    dr.text((tx, ty), label, font=script, fill=(*INK, 255))
-
-    layer = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
-    layer.alpha_composite(shadow)
-    layer.paste(pill, (bx, by), mask)
-
-    base.alpha_composite(layer, (x - bleed, y - bleed))
-    return base
-
-
-def wrap_text(text: str, font: ImageFont.ImageFont, max_width: int, draw: ImageDraw.ImageDraw) -> list[str]:
-    words = text.split()
-    if not words:
-        return []
-    lines: list[str] = []
-    cur = words[0]
-    for word in words[1:]:
-        trial = f"{cur} {word}"
-        if draw.textlength(trial, font=font) <= max_width:
-            cur = trial
-        else:
-            lines.append(cur)
-            cur = word
-    lines.append(cur)
-    return lines
-
-
-def generate_og_fallback(page: dict, out_path: Path) -> None:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    bg = hex_to_rgb(page["theme"])
-    img = Image.new("RGB", (W, H), bg)
-    draw = ImageDraw.Draw(img)
-
-    # soft vignette / band
-    for y in range(H):
-        t = y / H
-        shade = 1.0 - 0.22 * t
-        row = tuple(int(c * shade) for c in bg)
-        draw.line([(0, y), (W, y)], fill=row)
-
-    accent = tuple(min(255, c + 28) for c in bg)
-    draw.rectangle([0, H - 8, W, H], fill=accent)
-
-    slug = page["slug"]
-    extra = HTTPDOCS / "images" / "claude-self-portrait-website.webp"
-    if slug == "zelfportret" and extra.is_file():
-        try:
-            art = Image.open(extra).convert("RGB")
-            art.thumbnail((520, H), Image.Resampling.LANCZOS)
-            img.paste(art, (W - art.width - 48, (H - art.height) // 2))
-        except OSError:
-            pass
-
-    title_font = load_font(72, bold=True)
-    sub_font = load_font(32)
-
-    margin_x, margin_y = 64, 72
-    max_text_w = 640 if slug == "zelfportret" else W - margin_x * 2
-
-    title = page["title"]
-    subtitle = page.get("subtitle") or ""
-
-    draw.text((margin_x, margin_y), title, font=title_font, fill=CREAM)
-
-    y = margin_y + 88
-    for line in wrap_text(subtitle, sub_font, max_text_w, draw):
-        draw.text((margin_x, y), line, font=sub_font, fill=MUTED)
-        y += 40
-
-    img = composite_wand_badge(img.convert("RGBA"), page["title"])
-    img.convert("RGB").save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
-
-
-
 # ---------------------------------------------------------------------------
-# Screenshots van de wanden (headless Chrome) → social cards
+# Screenshots van de wanden (headless Chrome) → thumbnails
 # ---------------------------------------------------------------------------
 
 def find_chrome() -> str | None:
@@ -457,9 +325,12 @@ def clean_for_shot(html: str) -> str:
     html = re.sub(
         re.escape(LEES_START) + r".*?" + re.escape(LEES_END), "", html, flags=re.DOTALL
     )
+    html = re.sub(r"\n" + re.escape(KLANK_START) + r".*?" + re.escape(KLANK_END), "", html, flags=re.DOTALL)
     # the language still has to be known (?lang= in the shot's address), so that script stays,
     # and the taal block too: it draws a wall's words in the other language
-    html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + f"<script>{lang_js()}</script>", html, count=1, flags=re.IGNORECASE)
+    # (zonder de weg langs NUNKI_GA: die speelt hier niet, en anders gaan alle beelden en lussen opnieuw)
+    taal_js = lang_js().replace("if(window.NUNKI_GA)window.NUNKI_GA(u);else ", "")
+    html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + f"<script>{taal_js}</script>", html, count=1, flags=re.IGNORECASE)
     return strip_julius(html)
 
 
@@ -541,16 +412,6 @@ def cover(img: Image.Image, w: int, h: int) -> Image.Image:
     return resized.crop((left, top, left + w, top + h))
 
 
-def generate_og(page: dict, site: dict, shot: Image.Image | None, out_path: Path) -> None:
-    """Social card: screenshot van de wand, met nunki-mark badge als titel."""
-    if shot is None:
-        generate_og_fallback(page, out_path)
-        return
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    img = composite_wand_badge(cover(shot, W, H), page["title"])
-    img.convert("RGB").save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
-
-
 # ---------------------------------------------------------------------------
 # Onder elke wand: de zoeker, uit /nav.js en /nav.css (scripts/zenders.py)
 # ---------------------------------------------------------------------------
@@ -560,22 +421,21 @@ def nav_block() -> str:
 
 
 MARK_CSS = LANG_CSS + """
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2__V__) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .nunki-mark{position:fixed;z-index:60;top:clamp(10px,1.7vh,18px);left:clamp(10px,1.5vw,22px);display:flex;align-items:center;
-  height:34px;padding:0 14px 0 6px;box-sizing:border-box;border-radius:17px;color:#2a251f;text-decoration:none;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease,background-color .3s ease,box-shadow .3s ease}
-.nunki-mark svg{display:block;width:24px;height:24px;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.nunki-mark .nm-name{display:block;overflow:hidden;max-width:12em;margin-left:7px;white-space:nowrap;
-  font:400 1.06rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-transform:lowercase;transform:translateY(1px);transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
-.nunki-mark.nm-min{padding:0 5px}
+  height:40px;padding:0 18px 0 0;box-sizing:border-box;border-radius:20px;color:var(--nunki-ink);background:var(--nunki-bg);text-decoration:none;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease}
+.nunki-mark svg{display:block;box-sizing:border-box;width:40px;height:40px;flex:none;padding:2px;border-radius:50%;background:var(--nunki-ink);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nunki-mark .nm-name{display:block;overflow:hidden;max-width:14em;margin-left:10px;white-space:nowrap;
+  font:650 17px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112;letter-spacing:0;
+  text-transform:lowercase;transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
+.nunki-mark.nm-min{padding:0}
 .nunki-mark.nm-min .nm-name{max-width:0;margin-left:0;opacity:0}
-.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 14px 0 6px;background:rgba(251,248,239,.97);outline:none}
-.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:12em;margin-left:7px;opacity:1}
-.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-8deg)}
-.nunki-mark:focus-visible{box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0 5px}.nunki-mark .nm-name{display:none}}
+.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 18px 0 0}
+.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:14em;margin-left:10px;opacity:1}
+.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-24deg)}
+.nunki-mark:focus-visible{outline:3px solid var(--nunki-ink);outline-offset:3px}
+@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0}.nunki-mark .nm-name{display:none}}
 @media (prefers-reduced-motion:reduce){.nunki-mark,.nunki-mark svg,.nunki-mark .nm-name{transition:none}}
 @media print{.nunki-mark{display:none}}
 """
@@ -588,46 +448,32 @@ MARK_JS = (
 
 
 # Rechtsboven, op dezelfde hoogte en in dezelfde stijl als het label linksboven:
-# de taalwissel, en daarnaast de eigen knoppen van een wand (geluid, film, bewaard).
-# Een wand zet data-nunki-bar op zo'n knop, of roept NUNKI_BAR(el) aan; de knop
-# schuift dan links naast de taalwissel in de rij.
+# het geluid (scripts/klank.js) en de taalwissel, en links daarvan de eigen knoppen van
+# een wand (film, bewaard). Een wand zet data-nunki-bar op zo'n knop, of roept
+# NUNKI_BAR(el) aan; de knop schuift dan in de rij. De kleur is die van de zender.
 BAR_CSS = """
 .nunki-bar{position:fixed;z-index:61;top:clamp(10px,1.7vh,18px);right:clamp(10px,1.5vw,22px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .nunki-bar>*{pointer-events:auto;position:relative!important;inset:auto!important;margin:0!important;flex:none}
-.nunki-lng{display:flex;align-items:center;height:34px;padding:0 13px;box-sizing:border-box;border:0;border-radius:17px;cursor:pointer;color:#2a251f;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease}
-.nunki-lng span{display:block;transform:translateY(1px);opacity:.34;transition:opacity .3s ease}
-.nunki-lng i{display:block;width:3px;height:3px;margin:2px 7px 0;border-radius:2px;background:currentColor;opacity:.3}
-html:not([data-lang="en"]) .nunki-lng .l-nl,html[data-lang="en"] .nunki-lng .l-en{opacity:1}
-.nunki-lng:hover{background:rgba(251,248,239,.97)}
-.nunki-lng:hover span{opacity:.72}
-html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-lng:hover .l-en{opacity:1}
-.nunki-lng:focus-visible{outline:none;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-.nunki-bar .nunki-pill{display:flex!important;align-items:center;justify-content:center;gap:6px;height:34px!important;min-width:34px;padding:0 13px!important;box-sizing:border-box;
-  border:0!important;border-radius:17px!important;cursor:pointer;color:#2a251f!important;background:rgba(246,241,228,.93)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55)!important;
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif!important;
-  letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease,color .3s ease,opacity .4s ease}
-.nunki-bar .nunki-pill:hover{background:rgba(251,248,239,.97)!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){display:flex!important;align-items:center;justify-content:center;gap:6px;height:40px!important;min-width:40px;padding:0 17px!important;box-sizing:border-box;
+  border:0!important;border-radius:20px!important;box-shadow:none!important;cursor:pointer;color:var(--nunki-ink)!important;background:var(--nunki-bg)!important;
+  font:600 16px/1 Archivo,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-appearance:none;appearance:none;transition:opacity .4s ease}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):hover{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):focus-visible{outline:3px solid var(--nunki-ink)!important;outline-offset:3px}
 .nunki-bar [hidden]{display:none!important}
-.nunki-bar .nunki-pill[aria-pressed="false"],.nunki-bar .nunki-pill.off{color:rgba(42,37,31,.52)!important}
-.nunki-bar .nunki-pill:focus-visible{outline:none!important;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)!important}
-@media (max-width:600px){.nunki-bar{gap:6px}.nunki-lng{padding:0 11px}.nunki-lng i{margin:2px 5px 0}.nunki-bar .nunki-pill{padding:0 11px!important;font-size:1rem!important}}
-@media (prefers-reduced-motion:reduce){.nunki-lng,.nunki-lng span{transition:none}}
+.nunki-bar .nunki-pill[aria-pressed="true"]{color:var(--nunki-bg)!important;background:var(--nunki-ink)!important}
+.nunki-lng i{display:none;font-style:normal}
+@media (max-width:600px){.nunki-bar{gap:6px}.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){padding:0 13px!important}.nunki-lng span{display:none}.nunki-lng i{display:block}}
+@media (prefers-reduced-motion:reduce){.nunki-bar *{transition:none!important}}
 @media print{.nunki-bar{display:none}}
 """
 
 def bar_html(lang: str, alt: dict) -> str:
-    """De taalwissel: een link naar dit adres in de andere taal."""
+    """De geluidsknop (klank.js zet hem aan en schrijft de tekst) en de taalwissel: een link naar dit adres in de andere taal."""
     o = other_lang(lang)
     return (
-        f'<div class="nunki-bar"><a class="nunki-lng" href="{esc(alt[o])}" hreflang="{o}">'
-        '<span class="l-nl" lang="nl">nl</span><i aria-hidden="true"></i><span class="l-en" lang="en">en</span></a></div>'
+        f'<div class="nunki-bar"><button class="nunki-snd" type="button" hidden></button>'
+        f'<a class="nunki-lng" href="{esc(alt[o])}" hreflang="{o}" lang="{o}" aria-label="{esc(site_t("lang", lang))}"><span>{esc(site_t("ander", lang))}</span><i aria-hidden="true">{o}</i></a></div>'
     )
 
 
@@ -636,13 +482,11 @@ def bar_html(lang: str, alt: dict) -> str:
 BAR_JS = (
     "(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),"
     "en=window.NUNKI_LANG==='en',o=en?'nl':'en';"
-    "k.setAttribute('aria-label',en?'language: english. switch to dutch':'taal: nederlands. wissel naar engels');"
-    "k.title=en?'nederlands':'english';"
     "try{k.href=window.NUNKI_HREF(o)}catch(e){}"
     "k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;"
     "e.preventDefault();window.NUNKI_SETLANG(o)});"
     "['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});"
-    "window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,k)};"
+    "window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,b.querySelector('.nunki-snd'))};"
     "function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();"
 )
@@ -653,10 +497,10 @@ def mark_block(page: dict, lang: str) -> str:
     b = both(page)
     name = esc(b[lang]["title"])
     alt = alt_paths(page["path"])
-    home = lang_path("/", lang)
+    home, z = lang_path("/", lang), page["zender"]
     aria = f"{name}, on nunkichannels. to all walls" if lang == "en" else f"{name}, op nunkichannels. naar alle wanden"
     return (
-        f"{MARK_START}\n<script>{lang_js(lang, alt)}</script>\n<style>{MARK_CSS}</style>\n"
+        f"{MARK_START}\n<script>{lang_js(lang, alt)}</script>\n<style>:root{{--nunki-bg:{z['bg']};--nunki-ink:{z['ink']}}}{MARK_CSS.replace('__V__', '?v=' + zenders.letter_versie(sys.modules[__name__]))}</style>\n"
         f'<a class="nunki-mark" href="{home}" title="{esc(site_t("home", lang))}" aria-label="{aria}">'
         f'{LOGO_SVG}<span class="nm-name">{bi(b["nl"]["title"], b["en"]["title"])}</span></a>\n'
         f"<style>{BAR_CSS}</style>{bar_html(lang, alt)}\n"
@@ -690,15 +534,15 @@ TOUCH_CFG = {
     "zelfportret-haiku-5-5": {"hand": "off"},
     "zelfportret-opus-5-6": {"hand": "press", "motion": True},
     "zelfportret-opus-5-6-luisteraar": {"hand": "move"},
-    "zelfportret-opus-5-6-neiging": {"hand": "off", "sound": False},
-    "zelfportret-sonnet-5-6": {"hand": "off", "sound": False},
-    "lieve-nunki": {"hand": "off", "sound": False},
+    "zelfportret-opus-5-6-neiging": {"hand": "off"},
+    "zelfportret-sonnet-5-6": {"hand": "off"},
+    "lieve-nunki": {"hand": "off"},
 }
 TOUCH_DEFAULT = {"hand": "off"}
 
 
 def touch_block(page: dict) -> str:
-    """Geluid, de vinger als hand, kantelen en trillen op telefoon en iPad."""
+    """De vinger als hand, kantelen en trillen op telefoon en iPad."""
     cfg = TOUCH_CFG.get(page["slug"], TOUCH_DEFAULT)
     js = TOUCH_JS.read_text(encoding="utf-8")
     return (
@@ -717,6 +561,23 @@ def inject_touch(html: str, block: str) -> str:
         if not m:
             return html
         i = m.end()
+    return html[:i] + "\n" + block + html[i:]
+
+
+# Wanden zonder geluid: geen geluidsknop, en ze openen als gewone pagina.
+ZONDER_GELUID = {"zelfportret-opus-5-6-neiging", "lieve-nunki"}
+
+
+def klank_block(page: dict, lang: str) -> str:
+    """Het geluid van een wand en de knop rechtsboven (scripts/klank.js)."""
+    payload = json.dumps({"geluid": page["slug"] not in ZONDER_GELUID})
+    return f"{KLANK_START}\n<script>window.NUNKI_KLANK={payload};</script>\n<script>{KLANK_JS.read_text(encoding='utf-8')}</script>\n{KLANK_END}"
+
+
+def inject_klank(html: str, block: str) -> str:
+    """Direct na het label, vóór alles wat een AudioContext maakt."""
+    html = re.sub(r"\s*" + re.escape(KLANK_START) + r".*?" + re.escape(KLANK_END), "", html, flags=re.DOTALL)
+    i = html.find(MARK_END) + len(MARK_END)
     return html[:i] + "\n" + block + html[i:]
 
 
@@ -1013,6 +874,7 @@ def render_wall(html: str, page: dict, site: dict, lang: str) -> str:
     html = inject_mark(html, mark_block(page, lang))
     html = inject_touch(html, touch_block(page))
     html = inject_taal(html, taal_block(page))
+    html = inject_klank(html, klank_block(page, lang))
     html = inject_nav(html, nav_block())
     return inject_lees(html, lees_block(page))
 
@@ -1054,9 +916,9 @@ def drop(rel: str) -> None:
         path.unlink()
 
 
-def wall_images(page: dict, site: dict, html: str, y: int) -> None:
-    """Screenshot, OG-kaart en thumbnail per taal. Een taal krijgt alleen eigen
-    beelden als hij er anders uitziet: zelfde shot en zelfde titel = de Nederlandse."""
+def wall_images(page: dict, html: str, y: int) -> None:
+    """Naam, adres en thumbnail per taal. Een taal krijgt alleen een eigen thumbnail als de
+    wand er in die taal anders uitziet. De OG-kaart maakt zenders.maak_kaarten()."""
     slug = page["slug"]
     shots: dict[str, Image.Image | None] = {}
     page["l"] = {}
@@ -1065,16 +927,8 @@ def wall_images(page: dict, site: dict, html: str, y: int) -> None:
         shot = capture_page(slug, html, y, lang)
         shots[lang] = shot
         b = both(page)[lang]
-        view = {**page, "title": b["title"], "subtitle": b["subtitle"]}
         same_shot = base is not None and shot is not None and shots[BASE_LANG] is not None and same_image(shot, shots[BASE_LANG])
-        og = og_rel(slug, lang)
-        if same_shot and b["title"] == base["title"]:
-            drop(og)
-            og = base["ogImage"]
-        else:
-            generate_og(view, site, shot, disk(og))
-            os.chmod(disk(og), 0o644)
-        th = thumb_rel(slug, lang)
+        og, th = og_rel(slug, lang), thumb_rel(slug, lang)
         if shot is None:
             drop(th)
             th = og
@@ -1082,7 +936,6 @@ def wall_images(page: dict, site: dict, html: str, y: int) -> None:
             drop(th)
             th = base["thumb"]
         else:
-            # schone thumbnail (zonder label) voor de kaarten op de homepage en onder de wanden
             save_jpeg(cover(shot, 800, 420), disk(th), 84)
         page["l"][lang] = {
             "path": lang_path(page["path"], lang),
@@ -1090,7 +943,6 @@ def wall_images(page: dict, site: dict, html: str, y: int) -> None:
             "subtitle": b["subtitle"],
             "ogImage": og,
             "thumb": th,
-            "v": hashlib.sha1(disk(th).read_bytes()).hexdigest()[:8],
         }
         if lang == BASE_LANG:
             base = page["l"][lang]
@@ -1107,9 +959,14 @@ def main() -> None:
         slug = d.name
         html = (d / "index.html").read_text(encoding="utf-8")
         page = parse_page(slug, html)
-        wall_images(page, site, html, positions.get(slug, 0))
+        wall_images(page, html, positions.get(slug, 0))
         pages.append(page)
         sources.append((html, page))
+
+    # het nummer en de kleur van elke wand op de schaal
+    per_slug = {z["slug"]: z for z in zenders.zenders(sys.modules[__name__], pages)}
+    for page in pages:
+        page["zender"] = {k: per_slug[page["slug"]][k] for k in ("nr", "bg", "ink")}
 
     # één bron per wand: Nederlands op /<slug>/ (het bronbestand), Engels op /en/<slug>/
     for html, page in sources:
@@ -1117,7 +974,7 @@ def main() -> None:
             write_lang_file(f"{page['slug']}/index.html", lang, render_wall(html, page, site, lang))
 
     public_pages = [
-        {**{k: v for k, v in p.items() if k != "l"}, "languages": {l: {k: v for k, v in p["l"][l].items() if k != "v"} for l in LANGS}}
+        {**{k: v for k, v in p.items() if k not in ("l", "zender")}, "languages": p["l"]}
         for p in pages
     ]
     payload = {"site": {"name": site["name"], "baseUrl": site["baseUrl"]}, "pages": public_pages}
@@ -1126,9 +983,11 @@ def main() -> None:
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
     )
 
-    # alles buiten de wanden: homepage, gids, filmspelers, nav.js en nav.css
+    # alles buiten de wanden: homepage, gids, filmspelers, nav.js, nav.css en de OG-kaarten
     zenders.maak_beelden(sys.modules[__name__], sources, positions)
     zenders.maak_lussen(sys.modules[__name__], sources, positions)
+    zenders.maak_klanken(sys.modules[__name__], sources, positions)
+    zenders.maak_kaarten(sys.modules[__name__], pages)
     extra = zenders.schrijf(sys.modules[__name__], pages, site)
     write_sitemap(site, pages, extra)
     print(f"Built {len(pages)} pages in {len(LANGS)} languages → {PAGES_JSON.relative_to(ROOT)}")

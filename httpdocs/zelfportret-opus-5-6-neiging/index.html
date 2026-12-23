@@ -48,24 +48,23 @@ a,button{color:inherit}
 </head>
 <body>
 <!-- nunki:mark -->
-<script>(function(){var D=document.documentElement,P="nl",A={"nl": "/zelfportret-opus-5-6-neiging/", "en": "/en/zelfportret-opus-5-6-neiging/"},K='nunki:lang',q=null,l=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='nl'&&q!=='en')q=null;try{l=localStorage.getItem(K)}catch(e){}l=q||P||(l==='en'?'en':'nl');if(q||P)try{localStorage.setItem(K,l)}catch(e){}window.NUNKI_LANG=l;D.setAttribute('data-lang',l);function href(v){var u=new URL(location.href),c=P&&A&&A[P],p=u.pathname.replace(/index\.html$/,'');u.searchParams.delete('lang');if(!c||!A[v]||(u.protocol==='file:'&&p.slice(-c.length)!==c)){u.searchParams.set('lang',v);return u.href}u.pathname=u.protocol==='file:'?p.slice(0,p.length-c.length)+A[v]+'index.html':A[v];return u.href}window.NUNKI_HREF=href;window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}location.href=u};var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});addEventListener('touchstart',st,{passive:true,once:true});addEventListener('keydown',st,{once:true})},0)})}}})();</script>
-<style>html:not([data-lang="en"]) .t-en{display:none!important}html[data-lang="en"] .t-nl{display:none!important}
+<script>(function(){var D=document.documentElement,P="nl",A={"nl": "/zelfportret-opus-5-6-neiging/", "en": "/en/zelfportret-opus-5-6-neiging/"},K='nunki:lang',q=null,l=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='nl'&&q!=='en')q=null;try{l=localStorage.getItem(K)}catch(e){}l=q||P||(l==='en'?'en':'nl');if(q||P)try{localStorage.setItem(K,l)}catch(e){}window.NUNKI_LANG=l;D.setAttribute('data-lang',l);function href(v){var u=new URL(location.href),c=P&&A&&A[P],p=u.pathname.replace(/index\.html$/,'');u.searchParams.delete('lang');if(!c||!A[v]||(u.protocol==='file:'&&p.slice(-c.length)!==c)){u.searchParams.set('lang',v);return u.href}u.pathname=u.protocol==='file:'?p.slice(0,p.length-c.length)+A[v]+'index.html':A[v];return u.href}window.NUNKI_HREF=href;window.NUNKI_SETLANG=function(v){v=v==='en'?'en':'nl';if(v===l)return;var u=href(v);try{localStorage.setItem(K,v)}catch(e){}try{sessionStorage.setItem('nunki:ry',JSON.stringify({p:new URL(u).pathname,f:scrollY/Math.max(1,D.scrollHeight)}))}catch(e){}if(window.NUNKI_GA)window.NUNKI_GA(u);else location.href=u};var r=null;try{r=JSON.parse(sessionStorage.getItem('nunki:ry'));sessionStorage.removeItem('nunki:ry')}catch(e){}if(r&&r.p===location.pathname){window.NUNKI_RELOADED=true;if(r.f>0){var mv=0,go=function(){if(!mv)scrollTo(0,r.f*D.scrollHeight)},st=function(){mv=1};addEventListener('load',function(){go();[120,400,900,1600].forEach(function(t){setTimeout(go,t)});setTimeout(function(){addEventListener('wheel',st,{passive:true,once:true});addEventListener('touchstart',st,{passive:true,once:true});addEventListener('keydown',st,{once:true})},0)})}}})();</script>
+<style>:root{--nunki-bg:#e39a24;--nunki-ink:#2b1603}html:not([data-lang="en"]) .t-en{display:none!important}html[data-lang="en"] .t-nl{display:none!important}
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2?v=510b81) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .nunki-mark{position:fixed;z-index:60;top:clamp(10px,1.7vh,18px);left:clamp(10px,1.5vw,22px);display:flex;align-items:center;
-  height:34px;padding:0 14px 0 6px;box-sizing:border-box;border-radius:17px;color:#2a251f;text-decoration:none;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease,background-color .3s ease,box-shadow .3s ease}
-.nunki-mark svg{display:block;width:24px;height:24px;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.nunki-mark .nm-name{display:block;overflow:hidden;max-width:12em;margin-left:7px;white-space:nowrap;
-  font:400 1.06rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-transform:lowercase;transform:translateY(1px);transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
-.nunki-mark.nm-min{padding:0 5px}
+  height:40px;padding:0 18px 0 0;box-sizing:border-box;border-radius:20px;color:var(--nunki-ink);background:var(--nunki-bg);text-decoration:none;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:padding .4s ease}
+.nunki-mark svg{display:block;box-sizing:border-box;width:40px;height:40px;flex:none;padding:2px;border-radius:50%;background:var(--nunki-ink);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nunki-mark .nm-name{display:block;overflow:hidden;max-width:14em;margin-left:10px;white-space:nowrap;
+  font:650 17px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112;letter-spacing:0;
+  text-transform:lowercase;transition:max-width .45s ease,margin .45s ease,opacity .3s ease}
+.nunki-mark.nm-min{padding:0}
 .nunki-mark.nm-min .nm-name{max-width:0;margin-left:0;opacity:0}
-.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 14px 0 6px;background:rgba(251,248,239,.97);outline:none}
-.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:12em;margin-left:7px;opacity:1}
-.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-8deg)}
-.nunki-mark:focus-visible{box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0 5px}.nunki-mark .nm-name{display:none}}
+.nunki-mark:hover,.nunki-mark:focus-visible{padding:0 18px 0 0}
+.nunki-mark:hover .nm-name,.nunki-mark:focus-visible .nm-name{max-width:14em;margin-left:10px;opacity:1}
+.nunki-mark:hover svg,.nunki-mark:focus-visible svg{transform:rotate(-24deg)}
+.nunki-mark:focus-visible{outline:3px solid var(--nunki-ink);outline-offset:3px}
+@media (max-width:600px){.nunki-mark,.nunki-mark:hover{padding:0}.nunki-mark .nm-name{display:none}}
 @media (prefers-reduced-motion:reduce){.nunki-mark,.nunki-mark svg,.nunki-mark .nm-name{transition:none}}
 @media print{.nunki-mark{display:none}}
 </style>
@@ -73,48 +72,146 @@ a,button{color:inherit}
 <style>
 .nunki-bar{position:fixed;z-index:61;top:clamp(10px,1.7vh,18px);right:clamp(10px,1.5vw,22px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .nunki-bar>*{pointer-events:auto;position:relative!important;inset:auto!important;margin:0!important;flex:none}
-.nunki-lng{display:flex;align-items:center;height:34px;padding:0 13px;box-sizing:border-box;border:0;border-radius:17px;cursor:pointer;color:#2a251f;
-  background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif;
-  text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease}
-.nunki-lng span{display:block;transform:translateY(1px);opacity:.34;transition:opacity .3s ease}
-.nunki-lng i{display:block;width:3px;height:3px;margin:2px 7px 0;border-radius:2px;background:currentColor;opacity:.3}
-html:not([data-lang="en"]) .nunki-lng .l-nl,html[data-lang="en"] .nunki-lng .l-en{opacity:1}
-.nunki-lng:hover{background:rgba(251,248,239,.97)}
-.nunki-lng:hover span{opacity:.72}
-html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-lng:hover .l-en{opacity:1}
-.nunki-lng:focus-visible{outline:none;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)}
-.nunki-bar .nunki-pill{display:flex!important;align-items:center;justify-content:center;gap:6px;height:34px!important;min-width:34px;padding:0 13px!important;box-sizing:border-box;
-  border:0!important;border-radius:17px!important;cursor:pointer;color:#2a251f!important;background:rgba(246,241,228,.93)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55)!important;
-  font:400 1.06rem/1 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next","Helvetica Neue",Helvetica,sans-serif!important;
-  letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .3s ease,color .3s ease,opacity .4s ease}
-.nunki-bar .nunki-pill:hover{background:rgba(251,248,239,.97)!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){display:flex!important;align-items:center;justify-content:center;gap:6px;height:40px!important;min-width:40px;padding:0 17px!important;box-sizing:border-box;
+  border:0!important;border-radius:20px!important;box-shadow:none!important;cursor:pointer;color:var(--nunki-ink)!important;background:var(--nunki-bg)!important;
+  font:600 16px/1 Archivo,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:0!important;text-transform:lowercase!important;text-decoration:none!important;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-appearance:none;appearance:none;transition:opacity .4s ease}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):hover{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
+.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill):focus-visible{outline:3px solid var(--nunki-ink)!important;outline-offset:3px}
 .nunki-bar [hidden]{display:none!important}
-.nunki-bar .nunki-pill[aria-pressed="false"],.nunki-bar .nunki-pill.off{color:rgba(42,37,31,.52)!important}
-.nunki-bar .nunki-pill:focus-visible{outline:none!important;box-shadow:0 0 0 2px #ac5036,0 8px 20px -12px rgba(0,0,0,.55)!important}
-@media (max-width:600px){.nunki-bar{gap:6px}.nunki-lng{padding:0 11px}.nunki-lng i{margin:2px 5px 0}.nunki-bar .nunki-pill{padding:0 11px!important;font-size:1rem!important}}
-@media (prefers-reduced-motion:reduce){.nunki-lng,.nunki-lng span{transition:none}}
+.nunki-bar .nunki-pill[aria-pressed="true"]{color:var(--nunki-bg)!important;background:var(--nunki-ink)!important}
+.nunki-lng i{display:none;font-style:normal}
+@media (max-width:600px){.nunki-bar{gap:6px}.nunki-bar :is(.nunki-lng,.nunki-snd,.nunki-pill){padding:0 13px!important}.nunki-lng span{display:none}.nunki-lng i{display:block}}
+@media (prefers-reduced-motion:reduce){.nunki-bar *{transition:none!important}}
 @media print{.nunki-bar{display:none}}
-</style><div class="nunki-bar"><a class="nunki-lng" href="/en/zelfportret-opus-5-6-neiging/" hreflang="en"><span class="l-nl" lang="nl">nl</span><i aria-hidden="true"></i><span class="l-en" lang="en">en</span></a></div>
-<script>(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;addEventListener('scroll',function(){var s=scrollY;if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),en=window.NUNKI_LANG==='en',o=en?'nl':'en';k.setAttribute('aria-label',en?'language: english. switch to dutch':'taal: nederlands. wissel naar engels');k.title=en?'nederlands':'english';try{k.href=window.NUNKI_HREF(o)}catch(e){}k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();window.NUNKI_SETLANG(o)});['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,k)};function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();</script>
+</style><div class="nunki-bar"><button class="nunki-snd" type="button" hidden></button><a class="nunki-lng" href="/en/zelfportret-opus-5-6-neiging/" hreflang="en" lang="en" aria-label="taal: nederlands. wissel naar engels"><span>english</span><i aria-hidden="true">en</i></a></div>
+<script>(function(){var m=document.querySelector('.nunki-mark');if(!m)return;var y=scrollY;addEventListener('scroll',function(){var s=scrollY;if(s>140&&s>y+3)m.classList.add('nm-min');else if(s<y-3||s<=140)m.classList.remove('nm-min');y=s},{passive:true})})();(function(){var b=document.querySelector('.nunki-bar');if(!b)return;var k=b.querySelector('.nunki-lng'),en=window.NUNKI_LANG==='en',o=en?'nl':'en';try{k.href=window.NUNKI_HREF(o)}catch(e){}k.addEventListener('click',function(e){e.stopPropagation();if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();window.NUNKI_SETLANG(o)});['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});window.NUNKI_BAR=function(el){if(el&&el.parentNode!==b)b.insertBefore(el,b.querySelector('.nunki-snd'))};function dock(){[].forEach.call(document.querySelectorAll('[data-nunki-bar]'),window.NUNKI_BAR)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock);else dock()})();</script>
 <!-- /nunki:mark -->
+<!-- nunki:klank -->
+<script>window.NUNKI_KLANK={"geluid": false};</script>
+<script>/* nunki:klank, door scripts/build.py inline in elke wand gezet (direct na het label,
+   dus vóór de scripts van de wand zelf). Niet in de wanden bewerken, wel hier.
+
+   Het geluid van de site, op elke wand hetzelfde:
+   1. wie een wand opent vanuit de site, komt binnen met geluid. scripts/site/openen.js maakt
+      tijdens die klik een AudioContext en leent hem uit (NUNKI_LEEN). Wie rechtstreeks op het
+      adres komt, krijgt geluid bij de eerste aanraking: eerder mag het niet van de browser;
+   2. één knop rechtsboven zegt wat een klik doet: 'geluid uit' als het klinkt, anders 'geluid aan';
+   3. window.audio() is de afspraak met de wand: die functie zet zijn geluid aan (en opent
+      zijn eigen begin, als hij dat heeft). Stil maken doet dit script, buiten de wand om.
+
+   window.NUNKI_KLANK komt van build.py; geluid:false voor een wand zonder geluid. */
+(function () {
+  'use strict';
+  var C = window.NUNKI_KLANK || { geluid: false };
+  var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
+  var N = window.NUNKI = { ctx: [], muted: false };
+  var bewaar = function (v) { try { if (v === undefined) return sessionStorage.getItem('nunki:geluid'); sessionStorage.setItem('nunki:geluid', v); } catch (e) { return null; } };
+  var gestart = false, sinds = -1e9, uitT = 0, slaapt = false, leen = null;
+  try { if (parent !== window && parent.NUNKI_LEEN) leen = parent.NUNKI_LEEN(window); } catch (e) {}
+
+  // ---- slapen: er ligt een andere wand overheen (scripts/site/openen.js) ----
+  // de beeldjes staan dan in de wacht, zoals een browser doet met een tabblad dat je niet ziet
+  var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), rij = [], echt = {}, n = 0;
+  window.requestAnimationFrame = function (f) { if (!slaapt) return raf(f); rij.push([--n, f]); return n; };
+  window.cancelAnimationFrame = function (i) { if (i < 0) { rij = rij.filter(function (r) { return r[0] !== i; }); if (echt[i]) caf(echt[i]); } else caf(i); };
+  N.slaap = function () { if (slaapt) return; slaapt = true; stil(); };
+  N.wek = function () {
+    if (!slaapt) return; slaapt = false; clearTimeout(uitT);
+    var r = rij; rij = []; r.forEach(function (x) { echt[x[0]] = raf(x[1]); });
+    if (gestart && !N.muted) N.ctx.forEach(function (k) { op(k); k.door(); });
+  };
+
+  // ---- elke AudioContext van de wand loopt langs één volumeknop ----
+  var Echt = window.AudioContext || window.webkitAudioContext;
+  window.NUNKI_AC = Echt;
+  if (Echt) {
+    var Langs = function (o) { var c = leen || (o === undefined ? new Echt() : new Echt(o)); leen = null; volg(c); return c; };
+    Langs.prototype = Echt.prototype;
+    try { window.AudioContext = Langs; if (window.webkitAudioContext) window.webkitAudioContext = Langs; } catch (e) {}
+  }
+  function volg(c) {
+    // zonder dit speelt een iPhone met de stilknop aan helemaal niets
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    var k = { c: c, vol: c.createGain(), door: c.resume.bind(c) };
+    k.vol.connect(c.destination);
+    try { Object.defineProperty(c, 'destination', { configurable: true, get: function () { return k.vol; } }); } catch (e) {}
+    c.resume = function () { return N.muted || slaapt ? Promise.resolve() : k.door(); };
+    c.addEventListener('statechange', stand);
+    N.ctx.push(k);
+    if (N.muted) { k.vol.gain.value = 0; try { c.suspend(); } catch (e) {} } else if (performance.now() - sinds < 900) op(k);
+    stand();
+  }
+  // langzaam open: wat zich in de stilte heeft opgespaard, is dan al uitgeklonken
+  function op(k) {
+    var g = k.vol.gain, t = k.c.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.setValueAtTime(0, t + .25); g.linearRampToValueAtTime(1, t + 1.1);
+  }
+  function wandAan() {
+    var f = function () { try { if (typeof window.audio === 'function') window.audio(); } catch (e) { console.warn('klank:', e); } };
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', f, { once: true }); else f();
+  }
+  function aan() {
+    clearTimeout(uitT);
+    var weer = N.muted; N.muted = false; gestart = true; sinds = performance.now(); bewaar('aan');
+    N.ctx.forEach(function (k) { if (weer) op(k); if (!document.hidden) k.door(); });
+    wandAan(); stand();
+  }
+  function uit() { N.muted = true; bewaar('uit'); stil(); stand(); }
+  function stil() {
+    clearTimeout(uitT);
+    N.ctx.forEach(function (k) { var g = k.vol.gain, t = k.c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + .18); });
+    uitT = setTimeout(function () { N.ctx.forEach(function (k) { try { k.c.suspend(); } catch (e) {} }); }, 240);
+  }
+  N.aan = aan; N.uit = uit;
+
+  // ---- de knop rechtsboven ----
+  var knop = document.querySelector('.nunki-snd');
+  // pas 'geluid uit' als er echt iets loopt: de browser kan het nog tegenhouden. een wand die zijn
+  // eerste klank nog moet maken (haiku 5.5, adem) staat aan zodra jij hem hebt aangezet
+  function klinktHet() { return !N.muted && (N.ctx.some(function (k) { return k.c.state === 'running'; }) || gestart && !N.ctx.length); }
+  function stand() {
+    if (!knop) return;
+    var klinkt = klinktHet(), t = klinkt ? W('geluid uit', 'sound off') : W('geluid aan', 'sound on');
+    if (knop.textContent !== t) knop.textContent = t;
+  }
+  if (C.geluid === false) return;
+  if (knop) {
+    knop.hidden = false; stand();
+    // wat er stond toen je drukte: een wand kan door datzelfde drukken zelf al gaan klinken
+    var stond = null;
+    addEventListener('pointerdown', function (e) { stond = e.target.closest && e.target.closest('.nunki-snd') ? klinktHet() : null; }, { capture: true, passive: true });
+    knop.addEventListener('click', function (e) { e.stopPropagation(); var was = stond === null || !e.detail ? klinktHet() : stond; stond = null; if (was) uit(); else aan(); });
+  }
+  // anders begint het geluid bij de eerste aanraking; en een browser die het geluid
+  // in slaap heeft gebracht, wordt bij de volgende weer wakker
+  ['pointerup', 'touchend', 'keydown'].forEach(function (n) {
+    addEventListener(n, function (e) {
+      if (N.muted || document.hidden || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift') return;
+      if (e.target && e.target.closest && e.target.closest('.nunki-snd,.nunki-lng,.nunki-mark')) return;
+      if (!gestart) aan(); else N.ctx.forEach(function (k) { if (k.c.state !== 'running') k.c.resume(); });
+    }, { capture: true, passive: true });
+  });
+
+  // ---- binnenkomst ----
+  // via 'open de wand' ligt er een AudioContext klaar die al mag spelen: meteen met geluid.
+  // Wie het in dit bezoek uitzette, houdt het uit.
+  if (bewaar() === 'uit') N.muted = true;
+  if (leen && !N.muted) aan(); else stand();
+})();
+</script>
+<!-- /nunki:klank -->
 <!-- nunki:touch -->
-<script>window.NUNKI_CFG={"hand": "off", "sound": false};</script>
+<script>window.NUNKI_CFG={"hand": "off"};</script>
 <script>/* nunki:touch, door scripts/build.py inline in elke wand gezet (direct na <body>,
    dus vóór de scripts van de wand zelf). Niet in de wanden bewerken, wel hier.
 
-   Zorgt dat geluid en aanraking ook op telefoon en iPad overkomen:
-   1. geluid klinkt ook als de stilknop van de iPhone aan staat (Audio Session 'playback');
-   2. op touch-schermen een luidsprekertje: tik voor geluid, nog eens voor stil;
-   3. vinger even stilhouden en dan bewegen: je vinger is dan de hand (de muis) op
+   Zorgt dat aanraking ook op telefoon en iPad overkomt (het geluid staat in klank.js):
+   1. vinger even stilhouden en dan bewegen: je vinger is dan de hand (de muis) op
       de wand, en de pagina scrolt niet. loslaten en vegen scrolt weer gewoon;
-   4. kantelen, schudden en het kompas: NUNKI.tilt {x,y}, het event 'nunki:shake',
-      NUNKI.heading. pas na een eerste tik, en iOS vraagt eerst toestemming;
-   5. NUNKI.buzz(ms): een tik voelbaar maken waar het toestel dat kan.
+   2. kantelen, schudden en het kompas: NUNKI.tilt {x,y}, het event 'nunki:shake',
+      NUNKI.heading. pas na een eerste tik op de wand, en iOS vraagt eerst toestemming;
+   3. NUNKI.buzz(ms): een tik voelbaar maken waar het toestel dat kan.
 
    De wand kiest via window.NUNKI_CFG (ook door build.py gezet):
    hand: 'move' (de vinger beweegt de muis), 'press' (ook ingedrukt, voor tekenen), 'off'
@@ -126,30 +223,12 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   // the words, in the language chosen for the site (set by the mark block, nunki:lang)
   var W = function (nl, en) { return window.NUNKI_LANG === 'en' ? en : nl; };
   var C = window.NUNKI_CFG || {};
-  var N = window.NUNKI = { tilt: { x: 0, y: 0, on: false }, heading: null, muted: false, ctx: [], hand: false, buzz: buzz, motion: motionOn };
+  var N = window.NUNKI = Object.assign(window.NUNKI || {}, { tilt: { x: 0, y: 0, on: false }, heading: null, hand: false, buzz: buzz, motion: motionOn });
   var coarse = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && 'ontouchstart' in window);
   N.touch = coarse;
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
-  // ---- 1. sound that is heard, and that stays off when you turned it off ----
-  var Orig = window.AudioContext || window.webkitAudioContext;
-  if (Orig) {
-    var Wrapped = function (o) { var c = o === undefined ? new Orig() : new Orig(o); track(c); return c; };
-    Wrapped.prototype = Orig.prototype;
-    try { window.AudioContext = Wrapped; if (window.webkitAudioContext) window.webkitAudioContext = Wrapped; } catch (e) {}
-  }
-  function track(c) {
-    // without this an iPhone with its silent switch on plays nothing at all
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-    var resume = c.resume.bind(c);
-    c.resume = function () { return N.muted ? Promise.resolve() : resume(); };
-    c._nunkiResume = resume;
-    N.ctx.push(c);
-    if (N.muted) try { c.suspend(); } catch (e) {}
-  }
-  var playing = function () { for (var i = 0; i < N.ctx.length; i++) if (N.ctx[i].state === 'running') return true; return false; };
-
-  // ---- 5. a tap you can feel ----
+  // ---- 3. a tap you can feel ----
   var sw = null;
   function buzz(ms) {
     try {
@@ -174,74 +253,35 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   var css = document.createElement('style');
   css.textContent =
     'html{touch-action:manipulation}body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
-    '.nunki-snd{position:fixed;z-index:61;right:clamp(10px,1.5vw,22px);bottom:max(12px,env(safe-area-inset-bottom));width:42px;height:42px;border:0;border-radius:21px;padding:0;' +
-    'display:flex;align-items:center;justify-content:center;color:#2a251f;background:rgba(246,241,228,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);' +
-    'box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent;transition:opacity .4s}' +
-    '.nunki-snd svg{width:22px;height:22px}.nunki-snd .w{opacity:0;transition:opacity .3s}.nunki-snd.on .w{opacity:1}.nunki-snd.on .x{opacity:0}.nunki-snd .x{transition:opacity .3s}' +
-    '.nunki-tip{position:fixed;z-index:61;right:calc(clamp(10px,1.5vw,22px) + 50px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 6px);max-width:min(68vw,330px);padding:7px 12px;border-radius:15px;' +
-    'font:400 .92rem/1.25 "Bradley Hand","Segoe Print","Chalkboard SE","Noteworthy","Avenir Next",Helvetica,sans-serif;color:#2a251f;background:rgba(246,241,228,.95);' +
-    'box-shadow:0 0 0 1px rgba(42,37,31,.07),0 8px 20px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}' +
+    '.nunki-tip{position:fixed;z-index:61;right:clamp(10px,1.5vw,22px);bottom:max(14px,env(safe-area-inset-bottom));max-width:min(78vw,340px);padding:10px 18px;border-radius:22px;' +
+    'font:500 16px/1.3 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--nunki-ink);background:var(--nunki-bg);' +
+    'opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}' +
     '.nunki-tip.on{opacity:1;transform:none}' +
     '.nunki-hand{position:fixed;z-index:59;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;' +
     'box-shadow:0 0 0 2px rgba(255,248,228,.75),0 0 24px 6px rgba(255,226,160,.35),inset 0 0 18px rgba(255,236,190,.35)}' +
     '.nunki-hand.on{opacity:1;transform:scale(1)}' +
-    '@media print{.nunki-snd,.nunki-tip,.nunki-hand{display:none}}';
+    '@media print{.nunki-tip,.nunki-hand{display:none}}';
   document.head.appendChild(css);
 
-  // ---- 2. the little speaker ----
-  var btn = null, tip = null;
-  if (C.sound !== false) {
-    btn = document.createElement('button');
-    btn.className = 'nunki-snd';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', W('geluid aan of uit', 'sound on or off'));
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" fill-opacity=".12"/>' +
-      '<g class="w"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></g>' +
-      '<g class="x"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>';
-    document.body.appendChild(btn);
-    tip = document.createElement('div'); tip.className = 'nunki-tip'; tip.setAttribute('aria-live', 'polite');
-    document.body.appendChild(tip);
-    var sync = function () { btn.classList.toggle('on', !N.muted && playing()); };
-    setInterval(sync, 600);
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (N.muted) {
-        N.muted = false;
-        N.ctx.forEach(function (c) { c._nunkiResume(); });
-      } else if (playing()) {
-        N.muted = true;
-        N.ctx.forEach(function (c) { try { c.suspend(); } catch (x) {} });
-      } else {
-        if (typeof window.audio === 'function') { try { window.audio(); } catch (x) {} }
-        N.ctx.forEach(function (c) { c._nunkiResume(); });
-        if (!N.ctx.length) say(W('tik op de wand, dan klinkt hij', 'tap the wall, and it sounds'), 3500);
-      }
-      buzz(8);
-      motionOn();
-      setTimeout(sync, 80);
-    });
-  }
-  var tipT = 0;
-  function say(t, ms) {
-    if (!tip) return;
-    tip.textContent = t; tip.classList.add('on');
-    clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove('on'); }, ms || 4000);
-  }
-  // the first two visits: say once what the speaker and a still finger do
+  // ---- the first two visits: say once what a still finger does ----
   var seen = +(store('nunki:touchtip') || 0);
-  if (seen < 2 && btn) {
-    store('nunki:touchtip', String(seen + 1));
-    setTimeout(function () { if (!playing()) say(W('tik voor geluid', 'tap for sound'), 3800); }, 2200);
-    if (C.hand && C.hand !== 'off') setTimeout(function () { say(W('houd je vinger even stil en beweeg: dan voelt de wand je hand', 'hold your finger still for a moment, then move: the wall feels your hand'), 5200); }, 6800);
+  if (seen < 2 && C.hand && C.hand !== 'off') {
+    var say = function () {
+      store('nunki:touchtip', String(seen + 1));
+      var tip = document.createElement('div'); tip.className = 'nunki-tip'; tip.setAttribute('aria-live', 'polite'); document.body.appendChild(tip);
+      tip.textContent = W('houd je vinger even stil en beweeg: dan voelt de wand je hand', 'hold your finger still for a moment, then move: the wall feels your hand');
+      setTimeout(function () { tip.classList.add('on'); }, 60);
+      setTimeout(function () { tip.classList.remove('on'); setTimeout(function () { tip.remove(); }, 600); }, 5200);
+    };
+    setTimeout(say, 6000);
   }
 
-  // ---- 3. a finger that is held still becomes the hand ----
+  // ---- 1. a finger that is held still becomes the hand ----
   var mode = C.hand || 'off';
   if (mode !== 'off') {
     var ring = document.createElement('div'); ring.className = 'nunki-hand'; document.body.appendChild(ring);
     var st = null, timer = 0, last = null;
-    var skip = function (el) { return el && el.closest && el.closest('a,button,nav,input,label,select,textarea,summary,.nunki-snd'); };
+    var skip = function (el) { return el && el.closest && el.closest('a,button,nav,input,label,select,textarea,summary'); };
     var fire = function (type, x, y, buttons) {
       var el = document.elementFromPoint(x, y) || document.body, o = { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y, screenX: x, screenY: y, button: type === 'pointermove' ? -1 : 0, buttons: buttons };
       try { el.dispatchEvent(new PointerEvent(type, Object.assign({ pointerType: 'mouse', pointerId: 1, isPrimary: true }, o))); } catch (e) {}
@@ -287,7 +327,7 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
     addEventListener('scroll', function () { if (st && !st.on) end(); }, { passive: true });
   }
 
-  // ---- 4. tilt, shake, compass ----
+  // ---- 2. tilt, shake, compass ----
   var asked = false;
   function motionOn() {
     if (asked || !C.motion) return;
@@ -338,7 +378,7 @@ html:not([data-lang="en"]) .nunki-lng:hover .l-nl,html[data-lang="en"] .nunki-ln
   }, { passive: true });
   // the first real tap on the wall may ask for motion (it has to come from a finger)
   if (C.motion) addEventListener('touchend', function f(e) {
-    if (e.target && e.target.closest && e.target.closest('a,nav,.nunki-snd')) return;
+    if (e.target && e.target.closest && e.target.closest('a,nav,.nunki-bar')) return;
     removeEventListener('touchend', f);
     motionOn();
   }, { passive: true });

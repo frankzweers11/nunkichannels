@@ -82,6 +82,7 @@ li img{flex:1 1 calc(100% - var(--deel)*100%);width:0;min-width:0;height:100%;ob
 </ol>
 <div class="niets" hidden><p>{{niets}}</p><button type="button">{{wis}}</button></div>
 </main>
+<script>{{openen}}</script>
 <script>
 (function () {
   'use strict';
@@ -116,6 +117,7 @@ li img{flex:1 1 calc(100% - var(--deel)*100%);width:0;min-width:0;height:100%;ob
   }
   Object.keys(velden).forEach(function (k) { if (q.get(k)) { velden[k].value = q.get(k); if (velden[k].selectedIndex === -1) velden[k].value = ''; } velden[k].addEventListener(k === 'zoek' ? 'input' : 'change', toon); });
   niets.querySelector('button').addEventListener('click', function () { Object.keys(velden).forEach(function (k) { velden[k].value = ''; }); toon(); velden.soort.focus(); });
+  lijst.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) window.NUNKI_KLIK(e, a.href); });
   lijst.addEventListener('pointerover', function (e) { var li = e.pointerType === 'mouse' && e.target.closest('li'); if (li) kleed(+li.dataset.nr); });
   lijst.addEventListener('focusin', function (e) { kleed(+e.target.closest('li').dataset.nr); });
   var w = 0, meet = function () { if (innerWidth === w) return; w = innerWidth; [].forEach.call(lijst.children, mik); };
