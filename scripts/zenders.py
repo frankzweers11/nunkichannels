@@ -281,19 +281,20 @@ def maak_lussen(b, bronnen: list[tuple[str, dict]], posities: dict[str, int]) ->
     SLEUTELS.write_text(json.dumps(sleutels, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def _klank_rel(slug: str) -> str:
-    return f"/geluid/{slug}.mp3"
+def _klank_rel(slug: str, lang: str = "nl") -> str:
+    return f"/geluid/{'' if lang == 'nl' else lang + '/'}{slug}.mp3"
 
 
 def maak_klanken(b, bronnen: list[tuple[str, dict]], posities: dict[str, int]) -> None:
     """Het geluid bij elke lus, even lang en met dezelfde regie (scripts/lussen.mjs), en daaruit
-    flitsen.mp3: van elke zender een flard, voor onderweg op de schaal. Alleen wat veranderde."""
+    flitsen.mp3: van elke zender een flard, voor onderweg op de schaal. Alleen wat veranderde.
+    Spreekt de wand in de lus (stem: true in KLANK), dan krijgt elke taal een eigen spoor."""
     sleutels = json.loads(SLEUTELS.read_text(encoding="utf-8")) if SLEUTELS.is_file() else {}
     per = {p["slug"]: html for html, p in bronnen}
     tekst = LUSSEN.read_text(encoding="utf-8")
     Z, werk = zenders(b, [p for _h, p in bronnen]), []
     for z in Z:
-        slug, film = z["slug"], z.get("film")
+        slug, film, talen = z["slug"], z.get("film"), ["nl"]
         if slug not in sleutels or (film and not film.get("lus")) or (not film and slug in b.ZONDER_GELUID):
             continue
         if film:
@@ -305,42 +306,46 @@ def maak_klanken(b, bronnen: list[tuple[str, dict]], posities: dict[str, int]) -
             schoon, y = _wand(b, z, per[slug]), posities.get(slug, 0)
             eigen = re.findall(rf"^    '?{re.escape(slug)}'?: .*$", tekst, re.M)
             sleutel = kort(f"{KLANK_VERSIE}|{LUS_VERSIE}|{y}|{_regel(slug)}|{eigen}|{schoon}")
-        if sleutels[slug].get("klank", {}).get("sleutel") != sleutel or not b.disk(_klank_rel(slug)).is_file():
-            werk.append((slug, sleutel, film, schoon, y))
+            if any("stem: true" in e for e in eigen):
+                talen, sleutel = list(b.LANGS), kort(sleutel + kort((HIER / "stem" / f"{slug}.json").read_bytes()))
+        if sleutels[slug].get("klank", {}).get("sleutel") != sleutel or not all(b.disk(_klank_rel(slug, l)).is_file() for l in talen):
+            werk.append((slug, sleutel, film, schoon, y, talen))
     ff, chrome = shutil.which("ffmpeg"), b.find_chrome()
     if werk and not (chrome and ff and shutil.which("node") and (HIER.parent / "node_modules" / "playwright-core").is_dir()):
         print(f"  ! geluid van {', '.join(w[0] for w in werk)} niet opgenomen: daarvoor zijn Chrome, ffmpeg, node en 'npm install' nodig")
         return
 
     def neem(taak):
-        slug, sleutel, film, schoon, y = taak
+        slug, lang, film, schoon, y = taak
         with tempfile.TemporaryDirectory() as td:
             bron, uit, fout = b.disk(film["bron"]) if film else Path(td) / "bron.html", Path(td) / "klank.mp3", ""
             for _keer in range(3):  # onder drukte haalt Chrome het soms niet binnen zijn halve minuut
                 if not film:
                     bron.write_text(schoon, encoding="utf-8")
                 try:
-                    r = subprocess.run(["node", str(LUSSEN), slug, "nl", str(bron), str(uit), str(y)], cwd=HIER.parent, timeout=120, capture_output=True, text=True,
+                    r = subprocess.run(["node", str(LUSSEN), slug, lang, str(bron), str(uit), str(y)], cwd=HIER.parent, timeout=120, capture_output=True, text=True,
                                        env={**os.environ, "NUNKI_CHROME": chrome, "NUNKI_KLANK": ",".join(map(str, film["lus"])) if film else "1"})
                 except subprocess.TimeoutExpired:
                     fout = "duurde te lang"
                     continue
                 fout = r.stderr.strip()
                 if r.returncode == 0 and uit.is_file():
-                    doel = b.disk(_klank_rel(slug))
+                    doel = b.disk(_klank_rel(slug, lang))
                     doel.parent.mkdir(parents=True, exist_ok=True)
                     shutil.move(str(uit), doel)
                     os.chmod(doel, 0o644)
-                    return slug, {"sleutel": sleutel, "duur": json.loads(r.stdout.strip().splitlines()[-1])["duur"]}
-        print(f"  ! geluid van {slug}: {fout[:400]}")
+                    return json.loads(r.stdout.strip().splitlines()[-1])["duur"]
+        print(f"  ! geluid van {slug} ({lang}): {fout[:400]}")
         return None
 
     if werk:
         print(f"  geluid: {len(werk)} opnieuw ({', '.join(w[0] for w in werk)})")
         with ThreadPoolExecutor(3) as ex:
-            for r in ex.map(neem, werk):
-                if r:
-                    sleutels[r[0]]["klank"] = r[1]
+            taken = [(w[0], l, *w[2:5]) for w in werk for l in w[5]]
+            gelukt = dict(zip([t[:2] for t in taken], ex.map(neem, taken)))
+        for slug, sleutel, *_, talen in werk:
+            if all(gelukt[slug, l] for l in talen):
+                sleutels[slug]["klank"] = {"sleutel": sleutel, "duur": gelukt[slug, "nl"], **({"talen": talen} if len(talen) > 1 else {})}
     wie = [z["slug"] if sleutels.get(z["slug"], {}).get("klank") and b.disk(_klank_rel(z["slug"])).is_file() else "" for z in Z]
     sleutel = kort(f"{KLANK_VERSIE}|{FLITS}|" + "|".join(s and kort(b.disk(_klank_rel(s)).read_bytes()) for s in wie))
     if ff and (sleutels.get("_flitsen") != sleutel or not b.disk("/geluid/flitsen.mp3").is_file()):
@@ -516,9 +521,9 @@ def _data(b, Z: list[dict], reg: dict, lang: str) -> list[dict]:
         elif not film and k["talen"] and b.disk(_lus_rel(z["slug"], bl)).is_file():
             rel = _lus_rel(z["slug"], bl)
             d["lus"] = f"{rel}?v={kort(b.disk(rel).read_bytes())[:6]}"
-        kl = b.disk(_klank_rel(z["slug"]))
-        if k.get("klank") and kl.is_file():
-            d["klank"], d["duur"] = f"{_klank_rel(z['slug'])}?v={kort(kl.read_bytes())[:6]}", k["klank"]["duur"]
+        rel = _klank_rel(z["slug"], lang if lang in k.get("klank", {}).get("talen", []) else "nl")
+        if k.get("klank") and b.disk(rel).is_file():
+            d["klank"], d["duur"] = f"{rel}?v={kort(b.disk(rel).read_bytes())[:6]}", k["klank"]["duur"]
         uit.append(d)
     return uit
 
