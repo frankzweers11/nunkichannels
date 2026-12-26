@@ -11,10 +11,15 @@
   var WANDEN = ["zelfportret-fable-5","getij","ringen","velden","zelfportret-haiku-5-5","zelfportret-sonnet-5-5","zelfportret-opus-5-5","patronen","adem","vuur","hart","zelfportret-claude","zelfportret-fable-5-2","cel","scherf","zelfportret-opus-5-6","zelfportret-sonnet-5-6","zelfportret-opus-5-6-luisteraar","zelfportret-opus-5-6-neiging"], D = document.documentElement, buiten = null;
   try { if (parent !== window && parent.NUNKI_OPEN) buiten = parent; } catch (e) {}
   function delen(u) { var d = u.pathname.split('/').filter(Boolean); if (d[0] === 'en') d.shift(); return d; }
-  function isThuis(u) { u = new URL(u, location.href); return u.origin === location.origin && !delen(u).length; }
+  // de homepage is de zoeker, en die heeft per zender een adres: /zender/<slug>/
+  function thuisPad(u) { var d = delen(u); return !d.length || d.length === 2 && d[0] === 'zender'; }
+  function isThuis(u) { u = new URL(u, location.href); return u.origin === location.origin && thuisPad(u); }
+  function wortel(u) { return /^\/en(\/|$)/.test(u.pathname) ? '/en/' : '/'; }
+  // welke pagina het is: de homepage blijft dezelfde als je naar een andere zender draait
+  function wie(u) { u = new URL(u, location.href); return isThuis(u) ? wortel(u) : u.pathname; }
   function kan(u) {
     u = new URL(u, location.href); var d = delen(u);
-    return location.protocol !== 'file:' && u.origin === location.origin && (!d.length || d.length === 1 && WANDEN.indexOf(d[0]) >= 0);
+    return location.protocol !== 'file:' && u.origin === location.origin && (thuisPad(u) || d.length === 1 && WANDEN.indexOf(d[0]) >= 0);
   }
   // voor een klik op een link naar een wand: true als hij hier opengaat
   window.NUNKI_KLIK = function (e, u) {
@@ -28,7 +33,7 @@
   addEventListener('click', function (e) {
     var a = e.composedPath().filter(function (n) { return n.tagName === 'A' && n.href; })[0];
     if (!a || a.target || !isThuis(a.href) || isThuis(location.href)) return;
-    var u = new URL(a.href), d = delen(location); if (!u.hash && d.length && d[0] !== 'gids') u.hash = d[0];
+    var u = new URL(a.href), d = delen(location); if (!u.hash && !delen(u).length && d.length && d[0] !== 'gids') u.pathname = wortel(u) + 'zender/' + d[0] + '/';
     window.NUNKI_KLIK(e, u.href);
   }, true);
 
@@ -44,7 +49,7 @@
     return;
   }
 
-  var eigen = location.pathname, nu = null, alle = [], leen = null, reserve = [], was = null;
+  var eigen = wie(location.href), nu = null, alle = [], leen = null, reserve = [], was = null;
   function kanaal() {
     var A = window.NUNKI_AC || window.AudioContext || window.webkitAudioContext;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -54,7 +59,7 @@
   window.NUNKI_VOORRAAD = function () { return reserve.pop() || null; };
   window.NUNKI_ADRES = function (h, w) { if (nu ? w === nu.f.contentWindow : !w) history.replaceState(history.state, '', h); };
   window.NUNKI_OPEN = function (u) {
-    if (nu && isThuis(u) && new URL(u).pathname === eigen) { history.pushState(null, '', u); dicht(); return; }
+    if (nu && isThuis(u) && wie(u) === eigen) { history.pushState(null, '', u); dicht(); return; }
     var c = kanaal();
     // een paar op voorraad: terug naar een vorige wand is geen klik in de pagina
     var r = reserve.length < 3 && kanaal();
@@ -74,7 +79,7 @@
     if (!vorig) [].forEach.call(document.querySelectorAll('video:not([muted])'), function (v) { v.pause(); });
     f.allow = 'autoplay; fullscreen; accelerometer; gyroscope; magnetometer';
     f.style.cssText = 'position:fixed;z-index:2147483000;inset:0;width:100%;height:100%;border:0;margin:0;opacity:0;pointer-events:none;transition:opacity .4s';
-    nu = { f: f, c: c, pad: new URL(u, location.href).pathname, thuis: isThuis(u) }; alle.push(nu); leen = c;
+    nu = { f: f, c: c, wie: wie(u), thuis: isThuis(u) }; alle.push(nu); leen = c;
     f.addEventListener('load', function () {
       if (!nu || nu.f !== f) return;
       var d = null; try { d = f.contentDocument; if (!f.contentWindow.NUNKI_LANG) d = null; } catch (e) {}
@@ -101,9 +106,9 @@
     slaap(k); k.f.style.opacity = 0; k.f.style.pointerEvents = 'none'; setTimeout(ruim, 420);
   }
   addEventListener('popstate', function () {
-    if (location.pathname === eigen) dicht();
+    if (wie(location.href) === eigen) dicht();
     else if (!kan(location.href)) location.reload();
-    else if (!nu || nu.pad !== location.pathname) { var c = reserve.pop() || null; if (c) c.resume(); toon(location.href, c); }
+    else if (!nu || nu.wie !== wie(location.href)) { var c = reserve.pop() || null; if (c) c.resume(); toon(location.href, c); }
   });
 })();
 /* De zoeker, gemaakt door scripts/build.py uit scripts/site/zender.js en scripts/zenders.json.
@@ -548,7 +553,7 @@
     try { taal.href = window.NUNKI_HREF(o); } catch (e) {}
     taal.addEventListener('click', function (e) {
       if (!window.NUNKI_SETLANG || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); window.NUNKI_SETLANG(o);
+      e.preventDefault(); if (opt.voet) window.NUNKI_SETLANG(o); else window.NUNKI_GA(taal.href); // op de homepage houdt 'vast' dat adres bij
     });
 
     function meet() {
@@ -578,23 +583,37 @@
   // ---- de homepage ----
   var thuis = document.querySelector('[data-zoeker]');
   if (thuis) {
-    var start = nrVan(decodeURIComponent(location.hash.slice(1)));
+    // elke zender heeft hier een eigen adres, /zender/<slug>/, met zijn eigen kaart als je het deelt. /#<slug> van vroeger werkt ook nog
+    var EN = /^\/en(\/|$)/.test(location.pathname), adres = function (en, slug) { return (en ? '/en/' : '/') + (slug ? 'zender/' + slug + '/' : ''); };
+    var zenderIn = function (u) { var d = u.pathname.split('/').filter(Boolean); if (d[0] === 'en') d.shift(); return d[0] === 'zender' ? d[1] : ''; };
+    var inAdres = function () { return nrVan(decodeURIComponent(location.hash.slice(1))) || nrVan(zenderIn(location)); };
+    // ligt er een wand overheen, dan is het adres van die wand
+    var mijn = function () { return location.pathname === adres(EN) || location.pathname.indexOf(adres(EN) + 'zender/') === 0; };
+    var start = inAdres();
     // wie van een wand komt, vindt de naald nog op die wand
-    if (!start) try { var r = new URL(document.referrer); if (r.origin === location.origin) start = nrVan(slugIn(r.pathname)); } catch (e) {}
+    if (!start) try { var r = new URL(document.referrer); if (r.origin === location.origin) start = nrVan(zenderIn(r) || slugIn(r.pathname)); } catch (e) {}
     var kleur = document.querySelector('meta[name=theme-color]'), boven = null;
     try { if (parent !== window && parent.NUNKI_OPEN) boven = parent; } catch (e) {}
     // in een venster: hier slaapt en waakt de radio als er een wand overheen komt
     if (boven) window.NUNKI = { slaap: function () { dispatchEvent(new CustomEvent('nunki:weg')); }, wek: function () { dispatchEvent(new CustomEvent('nunki:terug')); } };
+    var taal = thuis.querySelector('.zk-taal');
     var z = Zoeker(thuis, {
       start: start || N,
-      terug: function () { return nrVan(decodeURIComponent(location.hash.slice(1))); },
+      terug: inAdres,
       balkkleur: function (c) { if (kleur && kleur.content !== c) kleur.content = c; document.documentElement.style.background = c; if (boven && boven.document.title === document.title) boven.document.documentElement.style.background = c; },
-      vast: function (z) { if (slugIn(location.pathname)) return; if (!location.hash && z.nr === (start || N)) return; var h = z.slug ? '#' + z.slug : location.pathname + location.search; if (location.hash !== (z.slug ? h : '')) try { history.replaceState(history.state, '', h); if (boven) window.NUNKI_ADRES(h); } catch (e) {} }
+      vast: function (z) {
+        if (!mijn()) return;
+        var kaal = !inAdres() && z.nr === (start || N); // net binnen op /: dat adres blijft zo
+        taal.href = adres(!EN, kaal && z.nr === N ? '' : z.slug);
+        if (kaal) return;
+        var h = adres(EN, z.slug);
+        if (location.pathname + location.hash !== h) try { history.replaceState(history.state, '', h); if (boven) window.NUNKI_ADRES(h); } catch (e) {}
+      }
     });
     window.NUNKI_ZOEKER = z;
     // 'nunkichannels' op de homepage zelf: de band terug naar de nieuwste, en de radio speelt door
     thuis.querySelector('.zk-thuis').addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); z.ga(N); });
-    addEventListener('hashchange', function () { var n = nrVan(decodeURIComponent(location.hash.slice(1))); if (n && n !== Math.round(z.pos())) z.ga(n); });
+    ['hashchange', 'popstate'].forEach(function (s) { addEventListener(s, function () { var n = mijn() && inAdres(); if (n && n !== Math.round(z.pos())) z.ga(n); }); });
     addEventListener('keydown', function (e) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input'))) return;
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;

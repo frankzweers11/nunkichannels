@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Test alles buiten de wanden (zoeker, gids, filmspeler, voet onder een wand) in WebKit.
 //
-//   node scripts/test-site.mjs [--url https://nunkichannels.test] [--out .cache/test] [--alleen zoeker,ruis,meeloop,lussen,gids,film,geluid,thuis,wissel,knoppen,balk,voet,telefoon]
+//   node scripts/test-site.mjs [--url https://nunkichannels.test] [--out .cache/test] [--alleen zoeker,adres,ruis,meeloop,lussen,gids,film,geluid,thuis,wissel,knoppen,balk,voet,telefoon]
 //
 // Draait op de lokale preview (Herd). Schrijft screenshots en zegt per stap goed of FOUT.
 import { webkit } from 'playwright-core';
@@ -36,7 +36,7 @@ const naam = p => p.evaluate(() => NUNKI_ZOEKER.el.querySelector('.zk-naam').tex
 const delen = {
   async zoeker() {
     const p = await blad('/');
-    zeg('homepage staat op de nieuwste', await pos(p) === N, await naam(p)); zeg('adres blijft kaal', !(await p.evaluate(() => location.hash)));
+    zeg('homepage staat op de nieuwste', await pos(p) === N, await naam(p)); zeg('adres blijft kaal', await p.evaluate(() => location.pathname + location.hash) === '/');
     await foto(p, 'zoeker');
     const s = await p.locator('.zk-schaal').boundingBox();
     await p.mouse.move(700, s.y + 60); await p.mouse.down(); await p.mouse.move(760, s.y + 60, { steps: 6 }); await foto(p, 'zoeker-ruis'); await p.mouse.move(850, s.y + 60, { steps: 6 }); await p.mouse.up();
@@ -46,7 +46,7 @@ const delen = {
     await p.mouse.move(cx + 50, cy); await p.mouse.down(); for (let a = 0; a <= 130; a += 8) await p.mouse.move(cx + 50 * Math.cos(a * Math.PI / 180), cy - 50 * Math.sin(a * Math.PI / 180)); await p.mouse.up();
     q = await rust(p); zeg('knop linksom: een terug', q === q2 - 1, q);
     await p.locator('.zk-balk a').nth(7).click(); q = await rust(p); zeg('kleur aanklikken springt', q === 8 && await naam(p) === 'patronen', await naam(p)); await foto(p, 'zoeker-patronen');
-    zeg('adres volgt', await p.evaluate(() => location.hash) === '#patronen');
+    zeg('adres volgt', await p.evaluate(() => location.pathname + location.hash) === '/zender/patronen/');
     await p.keyboard.press('ArrowRight'); q = await rust(p, 900); zeg('pijl naar rechts', q === 9, q);
     await p.mouse.move(600, 300); await p.mouse.wheel(0, 700); q = await rust(p, 1200); zeg('scrollwiel', q === 10, q);
     await p.evaluate(() => NUNKI_ZOEKER.ga(99)); q = await rust(p, 3200); zeg('nog vrij', q === N + 1, await naam(p)); await foto(p, 'zoeker-vrij');
@@ -61,6 +61,22 @@ const delen = {
     await p.goBack(); await p.waitForTimeout(900); zeg('terug: de naald staat nog goed', await pos(p) === nr('lieve-nunki'), await naam(p));
     await p.locator('.zk-taal').click(); await p.waitForTimeout(1200); zeg('engels, zelfde zender', p.url().includes('/en/') && await naam(p.frames().find(f => f !== p.mainFrame()) || p) === 'dear nunki', p.url());
     zeg('geen fouten', !p.fouten.length, p.fouten.join(' | '));
+  },
+  // elke zender heeft een eigen adres met zijn eigen kaart, en dat adres loopt mee
+  async adres() {
+    const mis = [], c = await browser.newContext({ ignoreHTTPSErrors: true });
+    for (const z of Z) for (const l of ['', '/en']) {
+      const pad = `${l}/zender/${z.slug}/`, r = await c.request.get(U + pad), h = await r.text(), van = q => (h.match(new RegExp(q + '[^>]*?(?:content|href)="([^"]*)"')) || [])[1] || '';
+      const kaart = `/images/og${l}/${z.slug}.jpg`, og = await c.request.get(U + kaart);
+      if (!r.ok() || !og.ok() || !van('property="og:image"').endsWith(kaart) || !van('property="og:url"').endsWith(pad) || !van('rel="canonical"').endsWith(`${l}/${z.slug}/`) || !h.includes(`data-nr="${nr(z.slug)}"`)) mis.push(pad);
+    }
+    zeg('elke zender: eigen adres, eigen kaart, canonical naar de wand', !mis.length, mis.join(', '));
+    const p = await blad('/zender/patronen/'), pad = () => p.evaluate(() => location.pathname + location.hash); zeg('binnen op het adres van patronen', await naam(p) === 'patronen' && await pad() === '/zender/patronen/', await pad()); await foto(p, 'adres-patronen');
+    await p.evaluate(n => NUNKI_ZOEKER.ga(n), nr('hart')); await rust(p, 3200); zeg('draaien: adres en taalknop gaan mee', await pad() === '/zender/hart/' && await p.locator('.zk-taal').getAttribute('href') === '/en/zender/hart/', await pad());
+    await p.evaluate(() => NUNKI_ZOEKER.ga(99)); await rust(p, 3200); zeg('nog vrij: het gewone adres', await pad() === '/', await pad());
+    const o = await blad('/#patronen'); await o.waitForTimeout(600); zeg('oude link met #: goede zender, nieuw adres', await naam(o) === 'patronen' && o.url() === U + '/zender/patronen/', o.url());
+    await o.evaluate(() => { location.hash = 'cel'; }); await rust(o, 3200); zeg('en een # erachter typen werkt ook', await naam(o) === 'cel' && o.url() === U + '/zender/cel/', o.url());
+    const f = await blad('/zender/patronen/?fbclid=x'); zeg('met een staartje van facebook', await naam(f) === 'patronen'); zeg('geen fouten', ![p, o, f].some(x => x.fouten.length), [p, o, f].flatMap(x => x.fouten).join(' | '));
   },
   // de radio: ruis na de eerste klik, langer naarmate je verder draait, en nooit vanzelf naar de lege zender
   async ruis() {
@@ -167,7 +183,7 @@ const delen = {
         await p.keyboard.press('ArrowRight'); const db = await meet; await foto(p, 'wand-' + s);
         await druk(p, f, '.nunki-snd'); await p.waitForTimeout(500); k = await klank(f); const uit = !k.loopt && k.knop === 'geluid aan'; await p.mouse.click(500, 500); await p.waitForTimeout(300); const blijft = !(await klank(f)).loopt;
         await druk(p, f, '.nunki-snd'); await p.waitForTimeout(400); k = await klank(f); const weer = k.loopt && k.knop === 'geluid uit';
-        await p.goBack(); await p.waitForTimeout(700); const terug = !venster(p) && p.url().includes('#' + s) && await p.title() === 'nunkichannels';
+        await p.goBack(); await p.waitForTimeout(700); const terug = !venster(p) && p.url().endsWith('/zender/' + s + '/') && await p.title() === 'nunkichannels';
         zeg('geluid ' + s, open && titel && db > -75 && uit && blijft && weer && terug && !p.fouten.length, db + ' dB ' + JSON.stringify({ open, titel, uit, blijft, weer, terug }) + p.fouten.join(' | ')); await p.context().close();
       }
     }));
@@ -226,17 +242,17 @@ const delen = {
     const open = async p => { await hier(p).locator('.zk-knop:not(.zk-knop-2)').click(); await p.waitForTimeout(2500); }, label = p => hier(p).locator('.nunki-mark').click();
     const klinkt = p => hier(p).evaluate(() => NUNKI.ctx.some(k => k.c.state === 'running')), meld = (n, k, extra = true) => zeg(n, k.goed && extra, JSON.stringify(k));
     await Promise.all([async () => {
-      const p = await blad('/#hart'); await open(p); await label(p); let k = await radio(p, 'hart'); meld('label: terug op de homepage, met geluid', k, k.url === '/#hart' && !venster(p));
-      await open(p); for (let i = 0; i < 2; i++) { await hier(p).evaluate(() => scrollTo(0, 9e9)); await p.waitForTimeout(900); } await open(p); await label(p); k = await radio(p, 'zelfportret-claude'); meld('twee wanden verder: de naald gaat mee', k, k.url === '/#zelfportret-claude');
+      const p = await blad('/#hart'); await open(p); await label(p); let k = await radio(p, 'hart'); meld('label: terug op de homepage, met geluid', k, k.url === '/zender/hart/' && !venster(p));
+      await open(p); for (let i = 0; i < 2; i++) { await hier(p).evaluate(() => scrollTo(0, 9e9)); await p.waitForTimeout(900); } await open(p); await label(p); k = await radio(p, 'zelfportret-claude'); meld('twee wanden verder: de naald gaat mee', k, k.url === '/zender/zelfportret-claude/');
       await open(p); await druk(p, hier(p), '.nunki-snd'); await label(p); k = await radio(p, 'zelfportret-claude', false); meld('uit op de wand is uit op de homepage', k, !p.fouten.length); await p.context().close();
     }, async () => {
-      const p = await blad('/en/cel/'); await p.mouse.click(700, 420); await p.waitForTimeout(500); await label(p); let k = await radio(p, 'cel'); meld('rechtstreeks op een wand, dan naar huis', k, k.url === '/en/#cel' && await p.title() === 'nunkichannels'); await foto(p, 'thuis-venster');
-      await hier(p).evaluate(() => NUNKI_ZOEKER.ga(11)); k = await radio(p, 'hart'); meld('het adres volgt de naald', k, k.url === '/en/#hart');
+      const p = await blad('/en/cel/'); await p.mouse.click(700, 420); await p.waitForTimeout(500); await label(p); let k = await radio(p, 'cel'); meld('rechtstreeks op een wand, dan naar huis', k, k.url === '/en/zender/cel/' && await p.title() === 'nunkichannels'); await foto(p, 'thuis-venster');
+      await hier(p).evaluate(() => NUNKI_ZOEKER.ga(11)); k = await radio(p, 'hart'); meld('het adres volgt de naald', k, k.url === '/en/zender/hart/');
       await open(p); zeg('van daar een wand open, met geluid', await klinkt(p) && p.url().endsWith('/en/hart/') && p.frames().length === 2, p.url());
-      await p.goBack(); k = await radio(p, 'hart'); meld('terug: de homepage, met geluid', k, k.url === '/en/#hart'); await p.goBack(); await p.waitForTimeout(1500); zeg('nog eens terug: de eerste wand', p.url().endsWith('/en/cel/') && !venster(p) && await klinkt(p) && !p.fouten.length, p.url() + p.fouten.join(' | ')); await p.context().close();
+      await p.goBack(); k = await radio(p, 'hart'); meld('terug: de homepage, met geluid', k, k.url === '/en/zender/hart/'); await p.goBack(); await p.waitForTimeout(1500); zeg('nog eens terug: de eerste wand', p.url().endsWith('/en/cel/') && !venster(p) && await klinkt(p) && !p.fouten.length, p.url() + p.fouten.join(' | ')); await p.context().close();
     }, async () => {
-      const p = await blad('/#vuur'); await p.mouse.click(700, 700); await p.waitForTimeout(800); await p.locator('.zk-taal').click(); let k = await radio(p, 'vuur'); meld('taalwissel op de homepage, met geluid', k, k.url === '/en/#vuur');
-      await open(p); await label(p); k = await radio(p, 'vuur'); meld('engelse wand, en naar huis', k, k.url === '/en/#vuur'); await hier(p).locator('.zk-taal').click(); k = await radio(p, 'vuur'); meld('en weer nederlands', k, k.url === '/#vuur' && !venster(p));
+      const p = await blad('/#vuur'); await p.mouse.click(700, 700); await p.waitForTimeout(800); await p.locator('.zk-taal').click(); let k = await radio(p, 'vuur'); meld('taalwissel op de homepage, met geluid', k, k.url === '/en/zender/vuur/');
+      await open(p); await label(p); k = await radio(p, 'vuur'); meld('engelse wand, en naar huis', k, k.url === '/en/zender/vuur/'); await hier(p).locator('.zk-taal').click(); k = await radio(p, 'vuur'); meld('en weer nederlands', k, k.url === '/zender/vuur/' && !venster(p));
       await p.locator('.zk-thuis').click(); k = await radio(p, Z[N - 1].slug, false); zeg('nunkichannels op de homepage: naar de nieuwste, radio blijft aan', k.pos === N && k.stem === 'geluid uit' && !p.fouten.length, JSON.stringify(k) + p.fouten.join(' | ')); await p.context().close();
     }, async () => {
       // de radio uitgezet, daarna een wand met geluid: dan klinkt het thuis ook weer. en andersom: thuis aan is aan op de volgende wand
@@ -261,7 +277,7 @@ const delen = {
     await druk(p, venster(p), '.nunki-snd'); await verder(); k = await klank(venster(p)); zeg('uit blijft uit', p.url().endsWith('/en/zelfportret-fable-5-2/') && !k.loopt && k.knop === 'sound on', p.url());
     await p.goBack(); await p.goBack(); await p.waitForTimeout(2500); zeg('twee terug', p.url().endsWith('test/zelfportret-claude/') && await venster(p).title() === await p.title(), p.url());
     await p.reload(); await p.waitForTimeout(1500); await p.goBack(); await p.waitForTimeout(2500); zeg('herladen en dan terug', new URL(p.url()).pathname === '/hart/' && (await p.title()).startsWith('hart') && !p.fouten.length, p.url() + p.fouten.join(' | '));
-    await (venster(p) || p).locator('.nunki-mark').click(); await p.waitForTimeout(1500); zeg('label gaat naar huis', new URL(p.url()).pathname === '/' && await (venster(p) || p).evaluate(() => !!document.querySelector('main [data-zoeker]')), p.url()); await p.context().close();
+    await (venster(p) || p).locator('.nunki-mark').click(); await p.waitForTimeout(1500); zeg('label gaat naar huis', new URL(p.url()).pathname === '/zender/hart/' && await (venster(p) || p).evaluate(() => !!document.querySelector('main [data-zoeker]')), p.url()); await p.context().close();
     // rechtstreeks op het adres: geluid bij de eerste aanraking. en de gids
     p = await blad('/hart/'); const voor = await klank(p); await p.mouse.click(700, 420); await p.waitForTimeout(600); k = await klank(p); zeg('rechtstreeks: bij de eerste klik', !voor.loopt && voor.knop === 'geluid aan' && k.loopt && k.knop === 'geluid uit'); await p.context().close();
     p = await blad('/gids/'); await p.locator('li a[href="/vuur/"]').click(); await p.waitForTimeout(2500); k = await klank(venster(p)); await p.goBack(); await p.waitForTimeout(700); zeg('vanuit de gids', k.loopt && p.url().endsWith('/gids/') && !venster(p) && !p.fouten.length); await p.context().close();

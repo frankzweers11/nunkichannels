@@ -8,6 +8,7 @@ Statische site (nunkichannels.nl): een verzameling scrollende "wanden", elk éé
 httpdocs/            wat live gaat (rsync-doel)
   <slug>/index.html  één wand (de bron, en de Nederlandse pagina op /<slug>/)
   index.html         gegenereerd: de homepage, de zoeker
+  zender/<slug>/     gegenereerd: de zoeker op één zender, om te delen, met de OG-kaart van die zender
   gids/index.html    gegenereerd: de gids, alles op een rij met een zin als filter
   <slug>/film/       gegenereerd: de filmspeler, met de strook beeldjes en de stille lus
   404.html           de pagina voor een adres dat niet bestaat; met de hand geschreven, één bestand, beide talen
@@ -55,7 +56,7 @@ film/                films uit code (Blender + Python); beelden in .cache/, de m
 
 Alles op de site is een zender op één schaal. De plaats in `scripts/zenders.json` is het nummer, op volgorde van verschijnen: een nieuwe zender komt onderaan en een nummer verandert nooit (één keer wel, op 23 december 2026: Fable 5 is het oudste portret en ging naar 1). Is een wand elders begonnen, dan staat dat als `herkomst` (`naam`, `url`) in zijn regel: de zoeker, de gids en een strook onder de wand noemen die maker, met een link. Het logo is de draaiknop. De site heeft geen eigen kleur: grond en inkt komen van de zender waar de naald op staat.
 
-- **De zoeker** is de homepage en staat ook onder elke wand (`nav.js` maakt hem daar in een schaduwboom, afgestemd op de volgende). Tussen twee zenders schuiven de beelden in repen door elkaar. `/#hart` begint op hart, en wie van een wand komt begint op die wand.
+- **De zoeker** is de homepage en staat ook onder elke wand (`nav.js` maakt hem daar in een schaduwboom, afgestemd op de volgende). Tussen twee zenders schuiven de beelden in repen door elkaar. Elke zender heeft er een eigen adres, `/zender/hart/` (Engels `/en/zender/hart/`), en de adresbalk loopt mee als je draait. Dat is het adres om te delen: het geeft de OG-kaart van hart en opent de zoeker op hart. Een `#` kan dat niet, want die stuurt een browser of Facebook nooit mee; oude links als `/#hart` werken nog en springen naar het nieuwe adres. Voor zoekmachines blijft de wand het hoofdadres: de canonical van `/zender/hart/` is `/hart/`, en de sitemap noemt alleen de wand. Wie van een wand komt, begint op die wand.
 - **De gids** (`/gids/`) toont alles op een rij. De keuze staat in het adres: `/gids/?maker=opus&over=water`.
 - **De filmspeler** (`/<slug>/film/`) gebruikt dezelfde schaal als tijdlijn, met scènes.
 
