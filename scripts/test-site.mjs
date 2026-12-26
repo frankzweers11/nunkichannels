@@ -76,6 +76,7 @@ const delen = {
     await p.evaluate(() => NUNKI_ZOEKER.ga(99)); await rust(p, 3200); zeg('nog vrij: het gewone adres', await pad() === '/', await pad());
     const o = await blad('/#patronen'); await o.waitForTimeout(600); zeg('oude link met #: goede zender, nieuw adres', await naam(o) === 'patronen' && o.url() === U + '/zender/patronen/', o.url());
     await o.evaluate(() => { location.hash = 'cel'; }); await rust(o, 3200); zeg('en een # erachter typen werkt ook', await naam(o) === 'cel' && o.url() === U + '/zender/cel/', o.url());
+    for (const l of ['', '/en']) { const k = await blad(l + '/zender/'); await k.waitForFunction(() => window.NUNKI_ZOEKER); zeg(l + '/zender/ zonder naam: naar huis', k.url() === U + l + '/' && await pos(k) === N && !k.fouten.length, k.url() + k.fouten.join(' | ')); }
     const f = await blad('/zender/patronen/?fbclid=x'); zeg('met een staartje van facebook', await naam(f) === 'patronen'); zeg('geen fouten', ![p, o, f].some(x => x.fouten.length), [p, o, f].flatMap(x => x.fouten).join(' | '));
   },
   // de radio: ruis na de eerste klik, langer naarmate je verder draait, en nooit vanzelf naar de lege zender
