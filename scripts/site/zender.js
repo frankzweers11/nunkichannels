@@ -440,7 +440,7 @@
     try { taal.href = window.NUNKI_HREF(o); } catch (e) {}
     taal.addEventListener('click', function (e) {
       if (!window.NUNKI_SETLANG || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); window.NUNKI_SETLANG(o);
+      e.preventDefault(); if (opt.voet) window.NUNKI_SETLANG(o); else window.NUNKI_GA(taal.href); // op de homepage houdt 'vast' dat adres bij
     });
 
     function meet() {
@@ -470,23 +470,37 @@
   // ---- de homepage ----
   var thuis = document.querySelector('[data-zoeker]');
   if (thuis) {
-    var start = nrVan(decodeURIComponent(location.hash.slice(1)));
+    // elke zender heeft hier een eigen adres, /zender/<slug>/, met zijn eigen kaart als je het deelt. /#<slug> van vroeger werkt ook nog
+    var EN = /^\/en(\/|$)/.test(location.pathname), adres = function (en, slug) { return (en ? '/en/' : '/') + (slug ? 'zender/' + slug + '/' : ''); };
+    var zenderIn = function (u) { var d = u.pathname.split('/').filter(Boolean); if (d[0] === 'en') d.shift(); return d[0] === 'zender' ? d[1] : ''; };
+    var inAdres = function () { return nrVan(decodeURIComponent(location.hash.slice(1))) || nrVan(zenderIn(location)); };
+    // ligt er een wand overheen, dan is het adres van die wand
+    var mijn = function () { return location.pathname === adres(EN) || location.pathname.indexOf(adres(EN) + 'zender/') === 0; };
+    var start = inAdres();
     // wie van een wand komt, vindt de naald nog op die wand
-    if (!start) try { var r = new URL(document.referrer); if (r.origin === location.origin) start = nrVan(slugIn(r.pathname)); } catch (e) {}
+    if (!start) try { var r = new URL(document.referrer); if (r.origin === location.origin) start = nrVan(zenderIn(r) || slugIn(r.pathname)); } catch (e) {}
     var kleur = document.querySelector('meta[name=theme-color]'), boven = null;
     try { if (parent !== window && parent.NUNKI_OPEN) boven = parent; } catch (e) {}
     // in een venster: hier slaapt en waakt de radio als er een wand overheen komt
     if (boven) window.NUNKI = { slaap: function () { dispatchEvent(new CustomEvent('nunki:weg')); }, wek: function () { dispatchEvent(new CustomEvent('nunki:terug')); } };
+    var taal = thuis.querySelector('.zk-taal');
     var z = Zoeker(thuis, {
       start: start || N,
-      terug: function () { return nrVan(decodeURIComponent(location.hash.slice(1))); },
+      terug: inAdres,
       balkkleur: function (c) { if (kleur && kleur.content !== c) kleur.content = c; document.documentElement.style.background = c; if (boven && boven.document.title === document.title) boven.document.documentElement.style.background = c; },
-      vast: function (z) { if (slugIn(location.pathname)) return; if (!location.hash && z.nr === (start || N)) return; var h = z.slug ? '#' + z.slug : location.pathname + location.search; if (location.hash !== (z.slug ? h : '')) try { history.replaceState(history.state, '', h); if (boven) window.NUNKI_ADRES(h); } catch (e) {} }
+      vast: function (z) {
+        if (!mijn()) return;
+        var kaal = !inAdres() && z.nr === (start || N); // net binnen op /: dat adres blijft zo
+        taal.href = adres(!EN, kaal && z.nr === N ? '' : z.slug);
+        if (kaal) return;
+        var h = adres(EN, z.slug);
+        if (location.pathname + location.hash !== h) try { history.replaceState(history.state, '', h); if (boven) window.NUNKI_ADRES(h); } catch (e) {}
+      }
     });
     window.NUNKI_ZOEKER = z;
     // 'nunkichannels' op de homepage zelf: de band terug naar de nieuwste, en de radio speelt door
     thuis.querySelector('.zk-thuis').addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); z.ga(N); });
-    addEventListener('hashchange', function () { var n = nrVan(decodeURIComponent(location.hash.slice(1))); if (n && n !== Math.round(z.pos())) z.ga(n); });
+    ['hashchange', 'popstate'].forEach(function (s) { addEventListener(s, function () { var n = mijn() && inAdres(); if (n && n !== Math.round(z.pos())) z.ga(n); }); });
     addEventListener('keydown', function (e) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input'))) return;
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;

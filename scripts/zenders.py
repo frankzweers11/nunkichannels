@@ -2,7 +2,7 @@
 
 Elke wand, elk portret en elke film is een zender, met een vast nummer: de plaats in
 scripts/zenders.json. Hieruit komen de homepage (de zoeker), dezelfde zoeker onder elke
-wand (nav.js, nav.css), de gids (/gids/), de filmspelers (/<slug>/film/) en de beelden
+wand (nav.js, nav.css), de zoeker per zender (/zender/<slug>/), de gids (/gids/), de filmspelers (/<slug>/film/) en de beelden
 (images/zenders). De vorm staat in scripts/site/, de teksten in scripts/i18n.json.
 build.py roept maak_beelden() en schrijf() aan en geeft zichzelf mee als b.
 """
@@ -534,8 +534,13 @@ def _maand(k: str, t: dict, eerste: bool) -> str:
     return f"{naam} {j}" if eerste or m == "01" else naam
 
 
-def _zoeker(b, D: list[dict], reg: dict, lang: str, nr: int, kop: str) -> str:
-    """De zoeker als HTML, afgestemd op nummer nr. Zonder JavaScript zijn het gewone links."""
+def _deel(slug: str) -> str:
+    """Het adres van de zoeker op een zender. Een # ziet geen enkele site die een kaart ophaalt, een pad wel."""
+    return f"/zender/{slug}/"
+
+
+def _zoeker(b, D: list[dict], reg: dict, lang: str, nr: int, kop: str, pad: str = "/") -> str:
+    """De zoeker als HTML, afgestemd op nummer nr. Zonder JavaScript zijn het gewone links. pad = het adres van deze pagina."""
     t, esc = b.I18N["site"][lang], b.esc
     rij = {s["id"]: i for i, s in enumerate(reg["series"])}
     nu = D[nr - 1]
@@ -551,7 +556,7 @@ def _zoeker(b, D: list[dict], reg: dict, lang: str, nr: int, kop: str) -> str:
         "url": nu["url"], "open": esc(nu["open"]), "scenes": nu.get("scenes", ""), "scenes_weg": "" if nu.get("scenes") else " hidden",
         "per_scene": esc(t["per_scene"]), "img": nu["img"]["m"], "fx": round(nu["fx"] * 100, 1), "fy": round(nu["fy"] * 100, 1),
         "home": b.lang_path("/", lang), "gids_url": b.lang_path("/gids/", lang), "gids": esc(t["gids"]), "ruis": esc(t["ruis_aan"]),
-        "ander": esc(t["ander"]), "ander_taal": b.other_lang(lang), "ander_url": b.lang_path("/", b.other_lang(lang)),
+        "ander": esc(t["ander"]), "ander_taal": b.other_lang(lang), "ander_url": b.lang_path(pad, b.other_lang(lang)),
         "volgende": esc(t["volgende"]), "shuffle": esc(t["shuffle"]), "shuffle_l": esc(t["shuffle_l"]), "stem": esc(t["stem"]), "logo": b.LOGO_SVG, "nr": nr, "max": len(D) + 1, "rijen": len(reg["series"]),
         "maanden": "".join(maanden),
         "namen": "".join(f'<a{aan(d)} href="{d["url"]}" tabindex="-1" draggable="false" style="--i:{d["nr"]};--r:{rij[d["serie"]]}"><i>{d["nr"]}</i>{esc(d["naam"])}</a>' for d in D),
@@ -606,11 +611,17 @@ def schrijf(b, pages: list[dict], site: dict) -> list[str]:
         gemeen = {"lang": lang, "ander_taal": b.other_lang(lang), "ander": b.esc(t["ander"]), "home": b.lang_path("/", lang), "gids_url": b.lang_path("/gids/", lang),
                   "gids": b.esc(t["gids"]), "logo": b.LOGO_SVG, "css": f"/nav.css?v={v_css}", "js": f"/nav.js?v={v_js}", "font": f"/fonts/archivo.woff2?v={v_font}"}
 
-        # de homepage: de zoeker, afgestemd op de nieuwste
-        b.write_lang_file("index.html", lang, _vul(_vorm("home.html"), {
-            **gemeen, "bg": D[-1]["bg"], "ink": D[-1]["ink"], "taal_js": kop("/"), "beeld": D[-1]["img"]["m"],
-            "social": b.social_block({"path": "/", "og": og_home}, site, lang, is_home=True),
-            "zoeker": _zoeker(b, D, reg, lang, n, "h1")}))
+        # de homepage: de zoeker, afgestemd op de nieuwste. en dezelfde pagina per zender, om te delen:
+        # met de OG-kaart van die zender. voor zoekmachines blijft de wand zelf het hoofdadres (canonical)
+        descs = json.loads(b.DESC_JSON.read_text(encoding="utf-8"))
+        def thuis(pad: str, d: dict, social: str) -> None:
+            b.write_lang_file(pad.lstrip("/") + "index.html", lang, _vul(_vorm("home.html"), {
+                **gemeen, "bg": d["bg"], "taal_js": kop(pad), "social": social, "zoeker": _zoeker(b, D, reg, lang, d["nr"], "h1", pad)}))
+        thuis("/", D[-1], b.social_block({"path": "/", "og": og_home}, site, lang, is_home=True))
+        for z, d in zip(Z, D):
+            pad = _deel(d["slug"])
+            thuis(pad, d, b.social_lines(site, lang, d["naam"], d["onder"] or site["name"], b.text_for(descs, d["slug"], lang, z["page"].get("wallLang", "nl")) or d["onder"] or site["name"],
+                                         b.alt_paths(z["page"]["path"]), z["page"]["l"][lang]["ogImage"], "CreativeWork", deel=b.lang_path(pad, lang)))
 
         # de gids: alles op een rij, met een zin als filter
         nieuwst = D[::-1]
@@ -641,7 +652,7 @@ def schrijf(b, pages: list[dict], site: dict) -> list[str]:
                 **gemeen, **{k: b.esc(t[k]) for k in ("speel", "terug", "filmpagina", "geluid_uit", "vol", "spoel", "knop_film", "film_fout")},
                 "titel": b.esc(f"{titel} · {site['name']}"), "naam": b.esc(naam), "n": len(naam), "bg": z["bg"], "ink": z["ink"], "taal_js": kop(pad),
                 "ander_url": b.lang_path(pad, b.other_lang(lang)), "eigen": d["url"], "eigen_weg": " hidden" if z.get("los") else "", "bron": film["bron"], "poster": d["img"]["m"],
-                "terug_url": b.lang_path("/", lang) + "#" + z["slug"], "duur": film["duur"], "klok": _klok(film["duur"]),
+                "terug_url": b.lang_path(_deel(z["slug"]), lang), "duur": film["duur"], "klok": _klok(film["duur"]),
                 "social": b.social_lines(site, lang, titel, d["onder"], b.text_for(json.loads(b.DESC_JSON.read_text(encoding="utf-8")), z["slug"], lang) or d["onder"],
                                          b.alt_paths(pad), z["page"]["l"][lang]["ogImage"], "VideoObject",
                                          {"contentUrl": b.abs_url(site, film["bron"]), "thumbnailUrl": b.abs_url(site, z["page"]["l"][lang]["ogImage"]),

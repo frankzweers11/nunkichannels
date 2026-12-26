@@ -34,7 +34,7 @@ SHOTS_JSON = ROOT / "scripts" / "shots.json"
 CACHE_DIR = ROOT / ".cache" / "shots"
 SHOT_VERSION = "2"  # ophogen om alle screenshots opnieuw te maken
 # "zelfportret" is de oude URL van de fable-wand: alleen een doorverwijzing
-SKIP_DIRS = {"images", "css", "js", "assets", "fonts", "gids", "zelfportret", "en"}
+SKIP_DIRS = {"images", "css", "js", "assets", "fonts", "gids", "zender", "zelfportret", "en"}
 
 # Elke pagina bestaat in twee talen, uit één bron: Nederlands op /<slug>/ (het
 # bronbestand zelf), Engels op /en/<slug>/ (gegenereerd, niet bewerken).
@@ -738,8 +738,9 @@ def social_block(page: dict, site: dict, lang: str, *, is_home: bool = False) ->
     return social_lines(site, lang, b["title"], b["subtitle"] or site["name"], desc, alt_paths(page["path"]), page["l"][lang]["ogImage"], "CreativeWork")
 
 
-def social_lines(site: dict, lang: str, title: str, sub: str, desc: str, alt: dict, og: str, kind: str, extra: dict | None = None) -> str:
-    """De kop van een pagina in een taal: description, canonical naar zichzelf, hreflang naar beide talen, OG/Twitter en JSON-LD."""
+def social_lines(site: dict, lang: str, title: str, sub: str, desc: str, alt: dict, og: str, kind: str, extra: dict | None = None, deel: str = "") -> str:
+    """De kop van een pagina in een taal: description, canonical naar zichzelf, hreflang naar beide talen, OG/Twitter en JSON-LD.
+    deel = het eigen adres (og:url) van een pagina die voor zoekmachines bij alt hoort: /zender/<slug>/ hoort bij de wand."""
     img = abs_url(site, og)
     alt_text = f"{title} — {sub}"
     url = abs_url(site, alt[lang])
@@ -778,7 +779,7 @@ def social_lines(site: dict, lang: str, title: str, sub: str, desc: str, alt: di
         '<meta property="og:type" content="website">',
         f'<meta property="og:locale" content="{locale}">',
         locale_alt,
-        f'<meta property="og:url" content="{esc(url)}">',
+        f'<meta property="og:url" content="{esc(abs_url(site, deel) if deel else url)}">',
         f'<meta property="og:image" content="{esc(img)}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
