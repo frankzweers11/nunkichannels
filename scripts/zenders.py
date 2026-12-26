@@ -623,6 +623,27 @@ def schrijf(b, pages: list[dict], site: dict) -> list[str]:
             thuis(pad, d, b.social_lines(site, lang, d["naam"], d["onder"] or site["name"], b.text_for(descs, d["slug"], lang, z["page"].get("wallLang", "nl")) or d["onder"] or site["name"],
                                          b.alt_paths(z["page"]["path"]), z["page"]["l"][lang]["ogImage"], "CreativeWork", deel=b.lang_path(pad, lang)))
 
+        # /zender/ zonder naam erachter: door naar de homepage
+        huis = b.lang_path("/", lang)
+        b.write_lang_file("zender/index.html", lang, f'''<!doctype html>
+<html lang="{lang}">
+<!-- Gemaakt door scripts/build.py: /zender/ zonder naam gaat naar de homepage. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{b.esc(b.abs_url(site, huis))}">
+<meta http-equiv="refresh" content="0; url={huis}">
+<title>nunkichannels</title>
+<style>html{{background:{D[-1]["bg"]}}}a{{color:{D[-1]["ink"]}}}</style>
+<script>location.replace('{huis}' + location.search + location.hash);</script>
+</head>
+<body>
+<p><a href="{huis}">nunkichannels</a></p>
+</body>
+</html>
+''')
+
         # de gids: alles op een rij, met een zin als filter
         nieuwst = D[::-1]
         opt = lambda paren: "".join(f'<option value="{b.esc(k)}">{b.esc(v)}</option>' for k, v in paren)
