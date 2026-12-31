@@ -13,6 +13,8 @@ Al het andere geluid op de wanden komt uit code. Past MOND, neem dan MOND: dat k
 
 ## Stralingsbewust stem (v4)
 
+De vaste werkwijze (instellingen, uitspraak, controleren, luisteren) staat ook in de gedeelde skill [`voorlezen`](../.claude/skills/voorlezen/SKILL.md). Hieronder staat wat bij de wanden hoort.
+
 De sleutel en het ID van de stem staan in `.env` (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`). Dat bestand staat niet in git, want deze repo is openbaar. De sleutel mag alleen spraak maken; stemmen, modellen of het tegoed opvragen geeft een 401.
 
 ```sh
