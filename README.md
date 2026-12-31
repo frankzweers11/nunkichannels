@@ -45,7 +45,7 @@ scripts/
   descriptions.json, seo.json   meta-beschrijving en SEO-tekst per wand, per taal ({nl, en})
   shots.json         screenshot-posities
 deploy/site.conf     wat bij deze site hoort: domein, doel op de VPS, build, preview en de paden om na te lopen
-.claude/skills/      rechtzetten en live-zetten: in elke site-repo gelijk, de bron staat in de nunkistar-repo
+.claude/skills/      rechtzetten, live-zetten en voorlezen (ElevenLabs): gedeeld met de andere repo's, de bron staat in de nunkistar-repo
 documentatie/        achtergrondmateriaal per wand (cel, film, one-6gmatrix, oude veld-wand), stemmen.md (de twee vaste stemmen)
 film/                films uit code (Blender + Python); beelden in .cache/, de mp4 staat niet in git
 ```
